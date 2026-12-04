@@ -1,0 +1,15 @@
+{
+  "name": "ai-skills-project-bootstrap",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic project type detection for AI-SKILLS bootstrap",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "bootstrap": "node src/cli.mjs",
+    "check": "node --check src/detect-project.mjs && node --check src/plan-bootstrap.mjs && node --check src/resolve-templates.mjs && node --check src/apply-bootstrap.mjs && node --check src/validate-project.mjs && node --check src/init-git.mjs && node --check src/cli.mjs && node --check test/detect-project.test.mjs && node --check test/plan-bootstrap.test.mjs && node --check test/resolve-templates.test.mjs && node --check test/apply-bootstrap.test.mjs && node --check test/validate-project.test.mjs && node --check test/cli.test.mjs && node --check test/end-to-end.test.mjs && node --check test/git-test-env.mjs"
+  }
+}

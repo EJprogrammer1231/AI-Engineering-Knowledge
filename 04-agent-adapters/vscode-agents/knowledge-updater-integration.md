@@ -1,0 +1,9 @@
+# VS Code AI Assistant Integration
+
+AI-SKILLS provides standard Agent Skills under `.agents/skills/`, always-on project instructions in `.github/copilot-instructions.md`, and a local MCP server for knowledge search, evidence-gated updates, and rollback. Open the AI-SKILLS folder as the workspace. Current VS Code Copilot reads shared workspace MCP servers from the root `.mcp.json` portable format; after starting a new Copilot session, confirm `search_knowledge`, `capture_verified_knowledge`, and `rollback_knowledge_update` are available. Agent Skill support and MCP availability depend on the selected Copilot harness, VS Code version, workspace trust, and organization policy.
+
+The portable skill is `.agents/skills/knowledge-updater/SKILL.md`. Compatible assistants can follow it and call the local CLI when no MCP tool connection is available. Run `node knowledge-updater/src/cli.mjs search "query"` to retrieve relevant guidance. To capture a lesson, create a JSON file following the skill's schema and run `node knowledge-updater/src/cli.mjs capture path-to-record.json`. Updates are limited to existing canonical Markdown in approved knowledge categories.
+
+The updater never reads assistant transcripts. An assistant submits a structured summary, observed evidence, and verification results through the tool or CLI. The updater checks required fields, applicability, minimum quality, duplicate text, path boundaries, and secret-like content; those deterministic checks cannot independently confirm that supplied evidence is true. Do not submit private prompts, transcripts, credentials, or personal data.
+
+Use `node knowledge-updater/src/cli.mjs watch` to monitor canonical Markdown changes and refresh the lexical retrieval index. Search always reads the current Markdown and rebuilds stale index data. Before relying on a provider integration, run the updater tests and verify the MCP tools or CLI in that exact assistant and workspace.

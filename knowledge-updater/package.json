@@ -1,0 +1,13 @@
+{
+  "name": "ai-skills-knowledge-updater",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent local Markdown knowledge search and evidence-gated updater",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "watch": "node src/cli.mjs watch",
+    "mcp": "node src/mcp-server.mjs"
+  }
+}

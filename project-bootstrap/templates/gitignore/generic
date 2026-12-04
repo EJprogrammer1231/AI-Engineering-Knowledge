@@ -1,0 +1,10 @@
+# Local environment and secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+!.env.*.example
+
+# Common operating-system metadata
+.DS_Store
+Thumbs.db

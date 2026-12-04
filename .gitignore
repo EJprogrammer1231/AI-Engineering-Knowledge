@@ -1,0 +1,34 @@
+.knowledge-updater/
+
+# Local updater snapshots and journals; canonical knowledge remains tracked.
+12-archive/knowledge-updater-history/
+
+# Retained legacy runtime data and transient files are not source content.
+12-archive/mopa-history/runtime-state/
+*.tmp
+*.log
+
+# Dependencies, generated build output, and local caches.
+node_modules/
+coverage/
+dist/
+build/
+.cache/
+
+# Environment files and private key material.
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.p12
+*.pfx
+*.key
+*.keystore
+
+# Generated document exports; their Markdown sources and diagrams are retained.
+**/documentation-pack/exports/
+
+# Common operating-system metadata.
+.DS_Store
+Thumbs.db
