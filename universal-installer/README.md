@@ -1,6 +1,6 @@
 # Universal Installer
 
-The installer creates a project and a sibling `AI-SKILLS/` knowledge copy without overwriting existing project files.
+The installer creates a project and a project-local `AI-SKILLS/` knowledge copy without overwriting existing project files.
 
 ## First-time setup
 
@@ -11,7 +11,7 @@ node src/cli.mjs setup --workspace C:\work --project-name demo --knowledge-sourc
 The command creates:
 
 - `<workspace>\<project-name>\`
-- `<workspace>\AI-SKILLS\`
+- `<workspace>\<project-name>\AI-SKILLS\`
 - Project guidance only when the target files do not already exist.
 - Optional adapter guidance for agents detected on the machine.
 

@@ -9,7 +9,7 @@ import { setupWorkspace, connectProject } from "../src/setup.mjs";
 import { planSync, applySync, rollbackSync, validateSyncCandidate, verifySync } from "../src/sync.mjs";
 import { verifyAgents } from "../src/verify-agents.mjs";
 
-test("first-time setup creates a project and sibling knowledge copy without overwriting", async () => {
+test("first-time setup creates a project and project-local knowledge copy without overwriting", async () => {
   const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-installer-"));
   const workspace = path.join(root, "workspace");
   const source = path.join(root, "source");
@@ -33,7 +33,7 @@ test("first-time setup creates a project and sibling knowledge copy without over
     });
     assert.equal(result.status, "SUCCEEDED");
     assert.equal(await readFile(path.join(workspace, "demo", "README.md"), "utf8"), "Keep existing README\n");
-    assert.equal(await readFile(path.join(workspace, "AI-SKILLS", "00-core", "contract.md"), "utf8"), "# Contract\n");
+    assert.equal(await readFile(path.join(workspace, "demo", "AI-SKILLS", "00-core", "contract.md"), "utf8"), "# Contract\n");
     assert.equal(await readFile(path.join(workspace, "demo", "AGENTS.md"), "utf8").then((value) => value.includes("AI-SKILLS")), true);
   } finally {
     await rm(root, { recursive: true, force: true });

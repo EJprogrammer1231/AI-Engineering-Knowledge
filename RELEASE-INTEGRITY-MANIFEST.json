@@ -6,7 +6,7 @@
   "remote_verification": "not performed: gh authentication unavailable; remote main/tag observed by git ls-remote",
   "inventory_scope": "Regular candidate files, excluding .git/** and this manifest itself.",
   "file_count": 149,
-  "total_bytes": 515335,
+  "total_bytes": 518115,
   "self_hash_note": "A file cannot contain its own final SHA-256 without a recursive self-reference. This manifest file SHA-256 is reported separately in the review report.",
   "required_runtime_and_documentation_files": [
     "README.md",
@@ -773,8 +773,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 3226,
-      "sha256": "388f5bceaf1f9fcfc962bf656c351f63f652856d82d0b5b6c444bbc0a7d6e8a9"
+      "size_bytes": 5945,
+      "sha256": "cb50516ab31ee9b43afa22cc549874869e291d7e7228f50fa5c0bbca41004788"
     },
     {
       "path": "ROADMAP.md",
@@ -793,8 +793,8 @@
     },
     {
       "path": "universal-installer/README.md",
-      "size_bytes": 1898,
-      "sha256": "5cc2227a730da6927a37e1890c197fd7fe0555964818c8b3ac9b64904212124d"
+      "size_bytes": 1919,
+      "sha256": "588cc1492fb180172091a37ee141ddc47ee63dd8494c02d658c66c1c49bd73c9"
     },
     {
       "path": "universal-installer/src/cli.mjs",
@@ -808,8 +808,8 @@
     },
     {
       "path": "universal-installer/src/setup.mjs",
-      "size_bytes": 6149,
-      "sha256": "3ea70d6ac2ee88178b136d2cb8d598e2906a5cc6f45722286b4085cc77b266a1"
+      "size_bytes": 6175,
+      "sha256": "532ace8e701119f68dce30c68d5740e13f7669e78b375f2d2f4fab870eb36c10"
     },
     {
       "path": "universal-installer/src/sync.mjs",
@@ -823,8 +823,8 @@
     },
     {
       "path": "universal-installer/test/setup.test.mjs",
-      "size_bytes": 8670,
-      "sha256": "5f859c7f39985b17a375d922f6f6821418b59e09a79312094c65c1e1485f29db"
+      "size_bytes": 8684,
+      "sha256": "31645af4f3a89ac4ee54c676006b5fc9e667600721a2d6b41ea2a57439a01605"
     }
   ]
 }

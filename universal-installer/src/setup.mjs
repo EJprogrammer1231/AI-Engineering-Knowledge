@@ -61,7 +61,7 @@ export function validateSetupInput({ workspace, projectName, knowledgeSource }) 
     projectName,
     knowledgeSource: path.resolve(knowledgeSource),
     projectDirectory: path.resolve(workspace, projectName),
-    aiSkillsDirectory: path.resolve(workspace, "AI-SKILLS")
+    aiSkillsDirectory: path.resolve(workspace, projectName, "AI-SKILLS")
   };
 }
 
@@ -76,11 +76,11 @@ export async function setupWorkspace(input, { confirm = false, agents = {} } = {
   const projectReport = [];
   projectReport.push(await writeMissing(
     path.join(resolved.projectDirectory, "README.md"),
-    `# ${resolved.projectName}\n\nThis project is connected to the sibling \`AI-SKILLS/\` knowledge source.\n`
+    `# ${resolved.projectName}\n\nThis project includes a project-local \`AI-SKILLS/\` knowledge copy.\n`
   ));
   projectReport.push(await writeMissing(
     path.join(resolved.projectDirectory, "AGENTS.md"),
-    `# AGENTS.md\n\nStart with \`../AI-SKILLS/AGENTS.md\` for repository-wide engineering guidance.\nKeep project-specific rules in this project and reusable AI-SKILLS guidance in the sibling knowledge source only after verification and scope review.\n`
+    `# AGENTS.md\n\nStart with \`./AI-SKILLS/AGENTS.md\` for repository-wide engineering guidance.\nKeep project-specific rules in this project and reusable AI-SKILLS guidance in the project-local knowledge copy only after verification and scope review.\n`
   ));
 
   const adapterReport = [];
@@ -89,19 +89,19 @@ export async function setupWorkspace(input, { confirm = false, agents = {} } = {
     await ensureDirectory(githubDirectory);
     adapterReport.push(await writeMissing(
       path.join(githubDirectory, "copilot-instructions.md"),
-      "# Copilot Instructions\n\nUse the sibling `../AI-SKILLS/` knowledge source and treat project-local rules as project-specific context.\n"
+      "# Copilot Instructions\n\nUse the project-local `./AI-SKILLS/` knowledge source and treat project-specific rules as project-local context.\n"
     ));
   }
   if (agents.codex?.detected) adapterReport.push(await writeMissing(
     path.join(resolved.projectDirectory, "AGENTS.md"),
-    `# AGENTS.md\n\nUse the sibling \`../AI-SKILLS/AGENTS.md\` guidance. Codex integration is detected but not independently verified.\n`
+    `# AGENTS.md\n\nUse the project-local \`./AI-SKILLS/AGENTS.md\` guidance. Codex integration is detected but not independently verified.\n`
   ));
   if (agents.claude?.detected) {
     const claudeDirectory = path.join(resolved.projectDirectory, ".claude");
     await ensureDirectory(claudeDirectory);
     adapterReport.push(await writeMissing(
       path.join(claudeDirectory, "CLAUDE.md"),
-      "# Claude Code Instructions\n\nUse the sibling `../AI-SKILLS/` knowledge source and preserve project-specific context locally.\n"
+      "# Claude Code Instructions\n\nUse the project-local `./AI-SKILLS/` knowledge source and preserve project-specific context locally.\n"
     ));
   }
   return {
