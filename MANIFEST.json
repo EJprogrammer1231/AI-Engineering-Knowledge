@@ -5,7 +5,7 @@
   "updated_date": "2026-12-05",
   "status": "release-candidate",
   "license": "MIT",
-  "purpose": "Reusable engineering knowledge, workflows, Agent Skills, and local tools for coding agents",
+  "purpose": "A provider-agnostic engineering knowledge base with reusable skills, workflows, project setup tools, and privacy-guarded knowledge updates for AI coding agents",
   "runtime_requirements": {
     "node": ">=20",
     "external_runtime_dependencies": []

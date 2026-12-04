@@ -1,6 +1,6 @@
 # AI-SKILLS
 
-AI-SKILLS is a portable engineering knowledge base for coding agents. It includes reusable engineering guidance, workflows, templates, local tools, and Agent Skills.
+AI-SKILLS is a practical, provider-agnostic engineering knowledge base for AI coding agents. It brings reusable skills, engineering workflows, project setup tools, and privacy-guarded knowledge updates into one repository—so teams can give agents consistent guidance without silently publishing private project data.
 
 ## Release status
 

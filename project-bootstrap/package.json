@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Deterministic project type detection for AI-SKILLS bootstrap",
+  "description": "Review-first project bootstrap CLI that detects JavaScript and TypeScript stacks and safely creates guidance files",
   "engines": {
     "node": ">=20"
   },

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Provider-agnostic intelligence lifecycle and proposal engine",
+  "description": "Provider-agnostic lifecycle tools for evaluating engineering knowledge proposals while preserving owner-approval safeguards",
   "engines": { "node": ">=20" },
   "scripts": {
     "test": "node --test",

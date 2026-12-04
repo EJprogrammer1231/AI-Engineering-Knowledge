@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Non-destructive workspace setup and coding-agent discovery for AI-SKILLS",
+  "description": "Set up project-local AI-SKILLS copies, discover coding agents, and sync reusable knowledge with explicit privacy and authorization safeguards",
   "engines": {
     "node": ">=20"
   },
