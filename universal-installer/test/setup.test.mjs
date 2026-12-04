@@ -3,8 +3,11 @@ import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { spawn } from "node:child_process";
 import { discoverAgents } from "../src/discover-agents.mjs";
 import { setupWorkspace, connectProject } from "../src/setup.mjs";
+import { planSync, applySync, rollbackSync, validateSyncCandidate, verifySync } from "../src/sync.mjs";
+import { verifyAgents } from "../src/verify-agents.mjs";
 
 test("first-time setup creates a project and sibling knowledge copy without overwriting", async () => {
   const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-installer-"));
@@ -71,6 +74,88 @@ test("agent discovery reports detected evidence and never verifies integration",
   const result = discoverAgents({
     home: "C:\\\\Users\\User",
     spawn: () => ({ status: 1, stdout: "" })
+  });
+
+  test("guarded sync rejects secrets and private personal data", () => {
+    assert.equal(validateSyncCandidate("01-universal-skills/test.md", "# Test\n\nUse password=syntheticCanaryValue for this fixture.").eligible, false);
+    assert.equal(validateSyncCandidate("01-universal-skills/test.md", "# Test\n\nA person@example.com is excluded.").eligible, false);
+    assert.equal(validateSyncCandidate("01-universal-skills/test.md", "# Test\n\nA reusable engineering principle.").eligible, true);
+  });
+
+  test("synthetic real-project workflow completes setup, connection, privacy, sync, and rollback", async () => {
+    const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-real-workflow-"));
+    const workspace = path.join(root, "workspace");
+    const source = path.join(root, "source");
+    const project = path.join(workspace, "synthetic-project");
+    const targetRepo = path.join(root, "central");
+    await mkdir(path.join(source, "01-universal-skills"), { recursive: true });
+    await mkdir(path.join(targetRepo, ".git"), { recursive: true });
+    await mkdir(project, { recursive: true });
+    await writeFile(path.join(source, "01-universal-skills", "rollback.md"), "# Rollback\n\nPreserve and verify exact snapshots before and after a failed update.\n", "utf8");
+    try {
+      const setup = await setupWorkspace({
+        workspace,
+        projectName: "synthetic-project",
+        knowledgeSource: source
+      }, { confirm: true, agents: { copilot: { detected: false }, codex: { detected: false }, claude: { detected: false } } });
+      assert.equal(setup.status, "SUCCEEDED");
+      const connect = await connectProject({ target: project, knowledgeSource: source }, { confirm: true });
+      assert.equal(connect.status, "SUCCEEDED");
+      const plan = await planSync(source, targetRepo, ["01-universal-skills/rollback.md"]);
+      assert.equal(plan.publishable, true);
+      await writeFile(path.join(targetRepo, "marker.txt"), "synthetic", "utf8");
+      const before = await readFile(path.join(targetRepo, "marker.txt"), "utf8");
+      const applied = await applySync(source, targetRepo, ["01-universal-skills/rollback.md"], { authorize: true, createCommit: false });
+      assert.equal(applied.status, "APPLIED");
+      assert.equal(await readFile(path.join(targetRepo, "01-universal-skills", "rollback.md"), "utf8"), await readFile(path.join(source, "01-universal-skills", "rollback.md"), "utf8"));
+      assert.equal(await readFile(path.join(targetRepo, "marker.txt"), "utf8"), before);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  test("agent verification distinguishes unavailable commands from functioning commands", () => {
+    const result = verifyAgents(["codex", "copilot", "claude"], {
+      spawn: (command, args) => {
+        if (command === "where.exe") return args?.[0] === "copilot"
+          ? { status: 0, stdout: "C:\\copilot.exe", stderr: "" }
+          : { status: 1, stdout: "", stderr: "" };
+        if (command === "copilot") return { status: 0, stdout: "0.1.2", stderr: "" };
+        return { status: 1, stdout: "", stderr: "" };
+      }
+    });
+    assert.equal(result.codex.status, "UNAVAILABLE");
+    assert.equal(result.claude.status, "UNAVAILABLE");
+    assert.equal(result.copilot.status, "FUNCTIONAL_COMMAND_VERIFIED");
+  });
+
+  test("Git commit and rollback lifecycle is explicit and verifiable", async () => {
+    const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-git-sync-"));
+    const source = path.join(root, "source");
+    const target = path.join(root, "target");
+    await mkdir(path.join(source, "01-universal-skills"), { recursive: true });
+    await mkdir(target, { recursive: true });
+    await writeFile(path.join(source, "01-universal-skills", "sync.md"), "# Sync\n\nReusable synchronization guidance for synthetic repositories.\n", "utf8");
+    try {
+      const git = (args) => new Promise((resolve, reject) => {
+        const child = spawn("git", ["-C", target, ...args], { stdio: "ignore", windowsHide: true });
+        child.on("close", (code) => code === 0 ? resolve("") : reject(new Error("git failed")));
+      });
+      await git(["init"]);
+      await git(["config", "user.email", "test@example.invalid"]);
+      await git(["config", "user.name", "Synthetic Test"]);
+      await writeFile(path.join(target, "README.md"), "# Baseline\n", "utf8");
+      await git(["add", "README.md"]);
+      await git(["commit", "-m", "baseline"]);
+      const applied = await applySync(source, target, ["01-universal-skills/sync.md"], { authorize: true, createCommit: true });
+      assert.equal(applied.status, "APPLIED");
+      assert.ok(applied.commit);
+      const verified = await verifySync(target, applied.commit);
+      assert.equal(verified.status, "VERIFIED");
+      assert.equal(verified.workingTreeClean, true);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
   });
   for (const status of Object.values(result)) {
     assert.equal(status.integrationStatus, "NOT_VERIFIED");

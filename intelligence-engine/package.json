@@ -1,0 +1,12 @@
+{
+  "name": "ai-skills-intelligence-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Provider-agnostic intelligence lifecycle and proposal engine",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/lifecycle.mjs"
+  }
+}

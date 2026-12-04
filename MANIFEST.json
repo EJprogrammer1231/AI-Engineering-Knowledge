@@ -1,6 +1,6 @@
 {
   "name": "AI-SKILLS",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "published_releases": ["v1.0.0"],
   "updated_date": "2026-12-05",
   "status": "release-candidate",
@@ -36,6 +36,8 @@
     "09-shared-knowledge/skill-index.md",
     "docs/PRIVACY.md",
     "docs/PROVENANCE.md",
+    "ROADMAP.md",
+    "universal-installer/README.md",
     "RELEASE-INTEGRITY-MANIFEST.json"
   ],
   "integrity_manifest": "RELEASE-INTEGRITY-MANIFEST.json",
@@ -43,11 +45,13 @@
     "node scripts/validate-knowledge.mjs",
     "npm test and npm run validate in knowledge-updater/",
     "npm test and npm run check in project-bootstrap/",
-    "npm test and npm run check in universal-installer/"
+    "npm test and npm run check in universal-installer/",
+    "npm test and npm run check in intelligence-engine/"
   ],
   "integration_status": {
-    "codex": "documented; host discovery not guaranteed",
-    "github_copilot": "documented; host discovery not verified",
+    "codex": "documented; unavailable on this host",
+    "github_copilot": "documented; command shim present but live CLI behavior not verified",
+    "claude": "documented; unavailable on this host",
     "other_agents": "integration contract only"
   }
 }

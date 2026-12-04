@@ -4,7 +4,7 @@ AI-SKILLS is a portable engineering knowledge base for coding agents. It include
 
 ## Release status
 
-This release is `v1.1.0`, extending the published `v1.0.0` baseline with additional validated installer and knowledge-governance capabilities.
+This release is `v1.2.0`, extending the published baseline with guarded synchronization, live capability discovery, an intelligence lifecycle engine, and synthetic end-to-end workflow evidence.
 
 ## Contents
 

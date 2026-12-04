@@ -5,8 +5,8 @@
   "candidate_status": "unreleased-candidate-blocked",
   "remote_verification": "not performed: gh authentication unavailable; remote main/tag observed by git ls-remote",
   "inventory_scope": "Regular candidate files, excluding .git/** and this manifest itself.",
-  "file_count": 143,
-  "total_bytes": 487544,
+  "file_count": 149,
+  "total_bytes": 515335,
   "self_hash_note": "A file cannot contain its own final SHA-256 without a recursive self-reference. This manifest file SHA-256 is reported separately in the review report.",
   "required_runtime_and_documentation_files": [
     "README.md",
@@ -433,8 +433,8 @@
     },
     {
       "path": "08-governance/changelog.md",
-      "size_bytes": 833,
-      "sha256": "caff2702fa2ed6f787e43959c1720331f1ad34dfcbdaf54d6800ddd85a950374"
+      "size_bytes": 1498,
+      "sha256": "3f4722bdf0fd6eafc55fa693b9a00fe4a8675967231b63cbb21a599efa915f2f"
     },
     {
       "path": "08-governance/knowledge-conflict-and-deprecation.md",
@@ -562,6 +562,21 @@
       "sha256": "3a8b48adec7d3498f51ff26eeb09f5f715666411b19f17f0522a51b2fd60b460"
     },
     {
+      "path": "intelligence-engine/package.json",
+      "size_bytes": 326,
+      "sha256": "31e982cd2f75ab70518445af2f0b8b0c6d2f3832f06ed06db5c0ad7d4d227a2a"
+    },
+    {
+      "path": "intelligence-engine/src/lifecycle.mjs",
+      "size_bytes": 4180,
+      "sha256": "91e6583a19768056dcae24a601388c42d4e2b4afb304f1953257738cd7589ff3"
+    },
+    {
+      "path": "intelligence-engine/test/lifecycle.test.mjs",
+      "size_bytes": 3076,
+      "sha256": "9e457fb54684f9f13ab3ee2c8e63eb668a74576f373b0e8c2734a785be02b23f"
+    },
+    {
       "path": "knowledge-updater/package.json",
       "size_bytes": 410,
       "sha256": "bafe740b2fec8baed393eb727ab735c17aff21fd89abda4635231be50cbf0a74"
@@ -618,8 +633,8 @@
     },
     {
       "path": "MANIFEST.json",
-      "size_bytes": 1749,
-      "sha256": "2340f13b567f5dc1641328b610ced29b24601e1195213a7ca1ea6fae01c4cbda"
+      "size_bytes": 1939,
+      "sha256": "d9e802069cb0374d490cfb7ba1eab174a8de341f54266664a2a15bbf7d8066b4"
     },
     {
       "path": "MASTER-PROMPT.md",
@@ -758,13 +773,13 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 3175,
-      "sha256": "bf2b0fbc7685c378aa7569332dc3f5f7801b03107dc7961f562d62ce5d2b44f0"
+      "size_bytes": 3226,
+      "sha256": "388f5bceaf1f9fcfc962bf656c351f63f652856d82d0b5b6c444bbc0a7d6e8a9"
     },
     {
       "path": "ROADMAP.md",
-      "size_bytes": 2185,
-      "sha256": "8c6536635f8aa68cbc316c3c782a52ed6cc699b0c306e9640ca5fc5e19a55758"
+      "size_bytes": 3565,
+      "sha256": "48d2fbae1c23eb3069068967d9716305dae6760daa95fc722d5ebda6d057cf91"
     },
     {
       "path": "scripts/validate-knowledge.mjs",
@@ -773,13 +788,18 @@
     },
     {
       "path": "universal-installer/package.json",
-      "size_bytes": 410,
-      "sha256": "090788f6dbe3e64175988970259afc15bdeab60c653a5781c1fdef34d56bffa5"
+      "size_bytes": 477,
+      "sha256": "3724cb964bf41aa5c3a2e0ce9f773fa668510fa9aa01a4d9625f605c3e89b0bb"
+    },
+    {
+      "path": "universal-installer/README.md",
+      "size_bytes": 1898,
+      "sha256": "5cc2227a730da6927a37e1890c197fd7fe0555964818c8b3ac9b64904212124d"
     },
     {
       "path": "universal-installer/src/cli.mjs",
-      "size_bytes": 3364,
-      "sha256": "348d3e7b65554b673ee3b2a57593a4057d3efaed7d7d90a94cb516b1df89b065"
+      "size_bytes": 6181,
+      "sha256": "9d9f7185037d43b0631dffe2d368feacfa55f7616aac9c3227ab060350c6b99c"
     },
     {
       "path": "universal-installer/src/discover-agents.mjs",
@@ -792,9 +812,19 @@
       "sha256": "3ea70d6ac2ee88178b136d2cb8d598e2906a5cc6f45722286b4085cc77b266a1"
     },
     {
+      "path": "universal-installer/src/sync.mjs",
+      "size_bytes": 6425,
+      "sha256": "8452c84fc63e26a2572e1abc88b0df5cb2f6a9d532cf328aba5ed3c692e3f1fe"
+    },
+    {
+      "path": "universal-installer/src/verify-agents.mjs",
+      "size_bytes": 1493,
+      "sha256": "22df6b8b69568e38ed0df3ac4cb49ea61d158c8af0be5d64575d5d88ea752fe4"
+    },
+    {
       "path": "universal-installer/test/setup.test.mjs",
-      "size_bytes": 3447,
-      "sha256": "89a2c4c0f87aa877240fccb320052a126f87433a2ace33d1b5a16614dd622fbb"
+      "size_bytes": 8670,
+      "sha256": "5f859c7f39985b17a375d922f6f6821418b59e09a79312094c65c1e1485f29db"
     }
   ]
 }

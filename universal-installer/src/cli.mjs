@@ -3,11 +3,19 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { discoverAgents } from "./discover-agents.mjs";
 import { setupWorkspace, connectProject } from "./setup.mjs";
+import { verifyAgents } from "./verify-agents.mjs";
+import { applySync, planSync, rollbackSync, pushSync, verifySync } from "./sync.mjs";
 
 const USAGE = `Usage:
   node src/cli.mjs setup --workspace <absolute-path> --project-name <name> --knowledge-source <absolute-path> --confirm [--agents codex,copilot,claude]
   node src/cli.mjs connect --target <absolute-project-path> --knowledge-source <absolute-path> --confirm
-  node src/cli.mjs discover`;
+  node src/cli.mjs discover
+  node src/cli.mjs verify [codex,copilot,claude]
+  node src/cli.mjs sync-plan --source <absolute-source> --target <absolute-repository> --candidates <comma-separated-relative-paths>
+  node src/cli.mjs sync-apply --source <absolute-source> --target <absolute-repository> --candidates <comma-separated-relative-paths> --authorize [--commit]
+  node src/cli.mjs sync-rollback --target <absolute-repository> --commit <sha> --authorize
+  node src/cli.mjs sync-push --target <absolute-repository> --remote <name> --branch <name> --authorize
+  node src/cli.mjs sync-verify --target <absolute-repository> --commit <sha>`;
 
 function parse(argv) {
   if (argv[0] === "--help") return { help: true };
@@ -20,7 +28,7 @@ function parse(argv) {
     const equalAt = token.indexOf("=");
     const name = equalAt >= 0 ? token.slice(0, equalAt) : token;
     if (equalAt >= 0) options[name.slice(2)] = token.slice(equalAt + 1);
-    else if (token === "--confirm") options.confirm = true;
+    else if (["--confirm", "--authorize", "--commit"].includes(token)) options[token.slice(2)] = true;
     else {
       const value = argv[++index];
       if (!value || value.startsWith("--")) throw new Error(`Missing value for ${name}.`);
@@ -42,6 +50,45 @@ export async function runCli(argv = process.argv.slice(2), io = {
     }
     if (parsed.command === "discover") {
       io.stdout(`${JSON.stringify(discoverAgents(), null, 2)}\n`);
+      return 0;
+    }
+    if (parsed.command === "verify") {
+      const names = parsed.options.names ? parsed.options.names.split(",").map((item) => item.trim()) : ["codex", "copilot", "claude"];
+      io.stdout(`${JSON.stringify(verifyAgents(names), null, 2)}\n`);
+      return 0;
+    }
+    if (parsed.command === "sync-plan") {
+      const candidates = (parsed.options.candidates || "").split(",").map((item) => item.trim()).filter(Boolean);
+      const result = await planSync(parsed.options.source, parsed.options.target, candidates);
+      io.stdout(`${JSON.stringify(result, null, 2)}\n`);
+      return 0;
+    }
+    if (parsed.command === "sync-apply") {
+      if (!parsed.options.authorize) throw new Error("--authorize is required.");
+      const candidates = (parsed.options.candidates || "").split(",").map((item) => item.trim()).filter(Boolean);
+      const result = await applySync(parsed.options.source, parsed.options.target, candidates, { authorize: true, createCommit: Boolean(parsed.options.commit) });
+      io.stdout(`${JSON.stringify(result, null, 2)}\n`);
+      return 0;
+    }
+    if (parsed.command === "sync-rollback") {
+      if (!parsed.options.authorize) throw new Error("--authorize is required.");
+      const result = await rollbackSync(parsed.options.target, parsed.options.commit);
+      io.stdout(`${JSON.stringify(result, null, 2)}\n`);
+      return 0;
+    }
+    if (parsed.command === "sync-push") {
+      if (!parsed.options.authorize) throw new Error("--authorize is required.");
+      const result = await pushSync(parsed.options.target, {
+        authorize: true,
+        remote: parsed.options.remote || "origin",
+        branch: parsed.options.branch || "main"
+      });
+      io.stdout(`${JSON.stringify(result, null, 2)}\n`);
+      return 0;
+    }
+    if (parsed.command === "sync-verify") {
+      const result = await verifySync(parsed.options.target, parsed.options.commit);
+      io.stdout(`${JSON.stringify(result, null, 2)}\n`);
       return 0;
     }
     if (parsed.command === "setup") {
