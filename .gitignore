@@ -4,7 +4,6 @@
 12-archive/knowledge-updater-history/
 
 # Retained legacy runtime data and transient files are not source content.
-12-archive/mopa-history/runtime-state/
 *.tmp
 *.log
 

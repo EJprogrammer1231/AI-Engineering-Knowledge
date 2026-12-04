@@ -1,0 +1,50 @@
+# Approved Skill Index
+
+This index lists approved baseline guidance and Agent Skill entry points. Review each skill's applicability before use. New candidate guidance must not be listed as approved until human approval and verification.
+
+## Core
+- `00-core/brain-operating-contract.md`
+- `00-core/knowledge-lifecycle-and-retrieval.md`
+- `00-core/skill-selection-and-routing.md`
+
+## Universal
+- `01-universal-skills/knowledge-retrieval-and-token-efficiency.md`
+- `01-universal-skills/persistent-project-memory.md`
+- `01-universal-skills/temporary-to-durable-learning.md`
+- `01-universal-skills/knowledge-freshness-and-invalidation.md`
+- `01-universal-skills/engineering-experience-capture.md`
+
+## Specialized
+- `02-specialized-skills/system-design-and-architecture.md`
+- `02-specialized-skills/sdlc-and-change-management.md`
+- `02-specialized-skills/security-engineering.md`
+- `02-specialized-skills/frontend-consistency-and-ui-ux.md`
+- `02-specialized-skills/testing-and-verification.md`
+- `02-specialized-skills/production-deployment-and-operations.md`
+- `02-specialized-skills/client-discovery-and-business-analysis.md`
+- `02-specialized-skills/requirements-intelligence-and-gap-analysis.md`
+- `02-specialized-skills/solution-expansion-and-feature-prioritization.md`
+- `02-specialized-skills/proposal-and-scope-management.md`
+
+## Technology adapters
+- `03-technology-adapters/javascript/javascript.md`
+- `03-technology-adapters/react/react.md`
+- `03-technology-adapters/node-express/node-express.md`
+- `03-technology-adapters/mongodb/mongodb.md`
+- `03-technology-adapters/deployment/deployment.md`
+
+## Workflows
+See `10-workflows/`. Workflow documents are procedures; they do not imply any step was executed.
+
+## Agent Skill entry points
+These are discoverable Agent Skills for compatible hosts. They link to the detailed guidance above rather than replacing it.
+- `.agents/skills/knowledge-updater/SKILL.md` — retrieve guidance and capture evidence-backed reusable knowledge through the independent updater.
+- `.agents/skills/agent-skill-builder/SKILL.md` — create focused Agent Skills from canonical Markdown guidance.
+
+## Candidate Agent Skill entry points
+These five skills are classified as candidates and are not approved baseline guidance. They remain under `.agents/skills/`, so compatible hosts may discover and load them. Discovery does not grant approval; review their status before relying on them as repository policy.
+- `.agents/skills/web-typography/SKILL.md` - choose and implement readable, accessible typography for web interfaces; activate for font choice/pairing, type scales, responsive sizing, font loading, multilingual text, or typography accessibility work. Includes framework-neutral guidance and HTML/CSS, React, Tailwind, and Next.js patterns. Upstream research and licensing boundaries are recorded in `.agents/skills/web-typography/SOURCES.md`.
+- `.agents/skills/web-color-system/SKILL.md` - select, build, evaluate, and implement accessible semantic color systems for web applications, dashboards, themes, and charts. Upstream revision and license findings are recorded in `.agents/skills/web-color-system/SOURCES.md`.
+- `.agents/skills/web-responsive-design/SKILL.md` - design and verify responsive layouts and components across phone, tablet, and desktop widths, including navigation, dashboards, tables, forms, dialogs, grids, and overflow. Upstream research and licensing boundaries are recorded in `.agents/skills/web-responsive-design/references/SOURCES-AND-ATTRIBUTION.md`.
+- `.agents/skills/web-content-clarity/SKILL.md` - clarify web interface copy, icon use, visual hierarchy, and information density while preserving useful information and accessibility. Upstream research and license findings are recorded in `.agents/skills/web-content-clarity/SOURCES-AND-ATTRIBUTION.md`.
+- `.agents/skills/project-evidence-documentation/SKILL.md` — maintain evidence-based project context and implementation documentation for active projects.

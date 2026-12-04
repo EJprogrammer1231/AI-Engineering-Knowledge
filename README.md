@@ -1,73 +1,62 @@
 # AI-SKILLS
 
-A reusable engineering knowledge base designed to help AI coding agents work with consistent engineering practices, structured workflows, and reusable technical guidance.
+AI-SKILLS is a portable engineering knowledge base for coding agents. It includes reusable engineering guidance, workflows, templates, local tools, and Agent Skills.
 
-AI-SKILLS provides organized skills, development workflows, engineering templates, and supporting tools that can be used across different software projects.
+## Release status
 
-## What's Included
+This release is `v1.1.0`, extending the published `v1.0.0` baseline with additional validated installer and knowledge-governance capabilities.
 
-### Reusable Engineering Knowledge
+## Contents
 
-A collection of reusable guidance covering:
+- Core, general, specialized, and technology-specific engineering guidance.
+- Workflows, review procedures, evaluations, and templates.
+- Two approved Agent Skills: `agent-skill-builder` and `knowledge-updater`.
+- Five candidate Agent Skills: `project-evidence-documentation`, `web-color-system`, `web-content-clarity`, `web-responsive-design`, and `web-typography`.
+- Knowledge Updater, a local Markdown search and evidence-gated update tool with CLI and stdio MCP interfaces.
+- Project Bootstrap, a local tool for planning and creating a small set of project guidance files.
 
-- Software engineering principles and development workflows
-- System design and architecture
-- Requirements analysis and project planning
-- Frontend consistency and UI/UX practices
-- Security engineering
-- Testing and verification
-- Deployment and production operations
-- Knowledge capture, retrieval, and maintenance
+The five candidate skills are located under `.agents/skills/` and compatible hosts may discover them. Their discoverability does not mean they are approved. Use the approval status in `MANIFEST.json` and `09-shared-knowledge/skill-index.md`; do not treat candidate skills as approved baseline guidance.
 
-### Knowledge Updater
+## Requirements and use
 
-A Node.js utility for managing reusable engineering knowledge, including knowledge retrieval, update workflows, provenance tracking, and conflict handling.
+- Node.js 20 or newer.
+- No package installation is required; the included tools use Node.js built-ins.
+- Git is required only for Project Bootstrap's separately confirmed `init-git` command and related integration tests.
 
-### Project Bootstrap
+Open this repository in a compatible coding agent. Start with [`AGENTS.md`](AGENTS.md), [`MASTER-PROMPT.md`](MASTER-PROMPT.md), and the relevant entries in [`09-shared-knowledge/skill-index.md`](09-shared-knowledge/skill-index.md). Codex and GitHub Copilot guidance is included under `04-agent-adapters/`; other agents are covered by an integration contract. File presence and `.mcp.json` do not guarantee host discovery.
 
-A Node.js utility that helps initialize projects with consistent foundational files and project guidance.
-
-## Requirements
-
-- Node.js 20 or later
-- Git for workflows that require Git integration
-
-## Project Bootstrap
-
-Navigate to the Project Bootstrap directory:
-
-```text
-cd project-bootstrap
-```
-
-Run the tests:
+Knowledge Updater commands, from `knowledge-updater/`:
 
 ```text
 npm test
+npm run validate
 ```
 
-Run project checks:
+Project Bootstrap commands, from `project-bootstrap/`:
 
 ```text
+npm test
 npm run check
 ```
 
-## Knowledge Updater
+The root knowledge validator can be run with:
 
-The Knowledge Updater source is included in this release. Its automated test suite is not included in this distribution, so no complete test-suite coverage is claimed for the published package.
+```text
+node scripts/validate-knowledge.mjs
+```
 
-Refer to the source documentation for its available functionality and integration details.
+Project Bootstrap's dedicated `init-git.test.mjs` is withheld while the provenance of one mock Git diagnostic is unresolved. The included CLI and end-to-end suites still exercise confirmation, target boundaries, and initialization in temporary targets; they do not replace the withheld test's full coverage. `init-git` remains an explicit, separately confirmed operation.
 
-## Using AI-SKILLS
+## Policies and documentation
 
-You can use the knowledge and guidance in this repository with compatible AI coding agents.
+- [Contribution guidance](CONTRIBUTING.md)
+- [Privacy and Data Handling](docs/PRIVACY.md)
+- [Provenance and Rights](docs/PROVENANCE.md)
+- [Changelog](08-governance/changelog.md)
+- [Release integrity manifest](RELEASE-INTEGRITY-MANIFEST.json)
 
-Select the relevant skills and instructions for your development workflow. Review project-specific requirements before applying reusable guidance to an individual project.
-
-AI-SKILLS is designed as reusable engineering knowledge, not as a replacement for project-specific requirements, security reviews, or engineering judgment.
+Public issue forms are visible publicly; do not use them for sensitive security details, credentials, personal data, or confidential project information.
 
 ## License
 
-This release is distributed under the MIT License for the files covered by the included license.
-
-See LICENSE for details.
+This repository includes the MIT License in [`LICENSE`](LICENSE). See [`docs/PROVENANCE.md`](docs/PROVENANCE.md) for provenance limitations and owner-rights statements.

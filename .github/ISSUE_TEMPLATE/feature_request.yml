@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest a general improvement to the guidance or included tools.
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: "Keep the proposal generic. Do not include private project details, customer information, credentials, or confidential prompts."
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What reusable need or limitation would this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Describe the change and its expected effect.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and scope
+      description: Share generic examples, expected users, and limitations. Do not share confidential records.
+    validations:
+      required: false

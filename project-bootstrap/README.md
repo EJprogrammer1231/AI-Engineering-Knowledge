@@ -121,6 +121,8 @@ The utility has no MCP client or runtime MCP dependency. Its generated `AGENTS.m
 
 ## Known limitations
 
+- The dedicated `test/init-git.test.mjs` is not included while the provenance of one mock Git diagnostic remains unresolved. The included CLI and end-to-end tests still exercise confirmation, target boundaries, and initialization in temporary targets, but do not replace the withheld test's full coverage.
+
 - Symlink runtime tests were skipped on Windows where link creation returned `EPERM`; source inspection does not establish full runtime protection. Fixed template paths may follow symlinks.
 - Unreadable-file behavior has not been fully verified on Windows.
 - Filesystem path checks retain TOCTOU race windows. Mapped drives and mounted network filesystems cannot be reliably identified with portable Node.js checks.

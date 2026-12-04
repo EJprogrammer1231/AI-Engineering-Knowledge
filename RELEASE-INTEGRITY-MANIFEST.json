@@ -1,0 +1,800 @@
+{
+  "format": "AI-SKILLS release integrity inventory v1",
+  "generated_date": "2026-12-05",
+  "intended_repository": "EJprogrammer1231/AI-Engineering-Knowledge",
+  "candidate_status": "unreleased-candidate-blocked",
+  "remote_verification": "not performed: gh authentication unavailable; remote main/tag observed by git ls-remote",
+  "inventory_scope": "Regular candidate files, excluding .git/** and this manifest itself.",
+  "file_count": 143,
+  "total_bytes": 487544,
+  "self_hash_note": "A file cannot contain its own final SHA-256 without a recursive self-reference. This manifest file SHA-256 is reported separately in the review report.",
+  "required_runtime_and_documentation_files": [
+    "README.md",
+    "LICENSE",
+    "AGENTS.md",
+    "MASTER-PROMPT.md",
+    "MANIFEST.json",
+    "09-shared-knowledge/skill-index.md",
+    "08-governance/changelog.md",
+    "scripts/validate-knowledge.mjs",
+    "knowledge-updater/package.json",
+    "knowledge-updater/test/updater.test.mjs",
+    "project-bootstrap/package.json",
+    "docs/PRIVACY.md",
+    "docs/PROVENANCE.md"
+  ],
+  "skills": {
+    "discovered_count": 7,
+    "approved_baseline": [
+      ".agents/skills/agent-skill-builder/SKILL.md",
+      ".agents/skills/knowledge-updater/SKILL.md"
+    ],
+    "candidate_host_discoverable_not_approved": [
+      ".agents/skills/project-evidence-documentation/SKILL.md",
+      ".agents/skills/web-color-system/SKILL.md",
+      ".agents/skills/web-content-clarity/SKILL.md",
+      ".agents/skills/web-responsive-design/SKILL.md",
+      ".agents/skills/web-typography/SKILL.md"
+    ]
+  },
+  "validation_results": [
+    {
+      "command": "node scripts/validate-knowledge.mjs",
+      "status": "PASS",
+      "details": "34 indexed Markdown references; 99 Markdown files checked; 7 Agent Skills classified; manifest Unreleased."
+    },
+    {
+      "command": "knowledge-updater: npm test",
+      "status": "PASS",
+      "passed": 34,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "knowledge-updater: npm run validate",
+      "status": "PASS"
+    },
+    {
+      "command": "project-bootstrap: npm test",
+      "status": "PASS_WITH_SKIPS",
+      "passed": 129,
+      "failed": 0,
+      "skipped": 11,
+      "details": "Platform-dependent test cases skipped where symlink creation or filesystem permission semantics were unavailable."
+    },
+    {
+      "command": "project-bootstrap: npm run check",
+      "status": "PASS"
+    },
+    {
+      "command": "node --check *.mjs",
+      "status": "PASS"
+    },
+    {
+      "command": "internal Markdown links",
+      "status": "PASS",
+      "details": "Checked by root knowledge validator across 99 Markdown files."
+    },
+    {
+      "command": "secret and private-data scan",
+      "status": "PASS_WITH_REVIEW"
+    }
+  ],
+  "files": [
+    {
+      "path": ".agents/skills/agent-skill-builder/SKILL.md",
+      "size_bytes": 2225,
+      "sha256": "90a231ade0d312651f086941c61bcbf1bb3af12830a8e3f354ead3d3032a7a83"
+    },
+    {
+      "path": ".agents/skills/knowledge-updater/SKILL.md",
+      "size_bytes": 3310,
+      "sha256": "2dc26da867c879982ef1da02371e7b537eb7a84d5ae1d5b65c7d6185c7800de5"
+    },
+    {
+      "path": ".agents/skills/project-evidence-documentation/SKILL.md",
+      "size_bytes": 4516,
+      "sha256": "51d3fda41daf1a75e2b8ea1ad131526f82a07b2755c70e346ba307b965ff5cb6"
+    },
+    {
+      "path": ".agents/skills/web-color-system/eval/check-contrast.mjs",
+      "size_bytes": 1457,
+      "sha256": "cadfd9afc2c70b57ef589d1bd654b4939c9c5cdf880744ee476578126cc9bcb4"
+    },
+    {
+      "path": ".agents/skills/web-color-system/EVALUATION.md",
+      "size_bytes": 4816,
+      "sha256": "9608b16f9046a053e7602308c74b0c39642d2c645118fff418af6cab6fca055d"
+    },
+    {
+      "path": ".agents/skills/web-color-system/references/accessibility-and-charts.md",
+      "size_bytes": 3946,
+      "sha256": "c31f5f2fda9295ce38d3b7c2757de64c0a37552a69c84f5b57031671425023e8"
+    },
+    {
+      "path": ".agents/skills/web-color-system/references/palette-and-theme-method.md",
+      "size_bytes": 6346,
+      "sha256": "8f61fda0977f1850af5725ba123d0f94372192d9c4208478d00fbdffb9e66268"
+    },
+    {
+      "path": ".agents/skills/web-color-system/SKILL.md",
+      "size_bytes": 5198,
+      "sha256": "7c575a108e188ceaad455c5a9fd17cfa8dd0eb34129f8805f79e120b2f43f578"
+    },
+    {
+      "path": ".agents/skills/web-color-system/SOURCES.md",
+      "size_bytes": 6129,
+      "sha256": "e2d38d69a4674b3314e1b70229458e7d072e48626d9152991f6c4b15c62a63dc"
+    },
+    {
+      "path": ".agents/skills/web-content-clarity/references/accessibility.md",
+      "size_bytes": 1439,
+      "sha256": "20672ef60ebe93bcc65d675ff561aef77500a170c974767e8527e9cfa1919d98"
+    },
+    {
+      "path": ".agents/skills/web-content-clarity/references/EVALUATION.md",
+      "size_bytes": 4972,
+      "sha256": "bd5929366a1ef02faee1fead9e830e80f7f81115bc9fada121a8fdf8c1a5c75e"
+    },
+    {
+      "path": ".agents/skills/web-content-clarity/references/icon-discipline.md",
+      "size_bytes": 1126,
+      "sha256": "c7634e827f9acc613e5312ea97014a2214b74c1bee75f046729428e9625c3f07"
+    },
+    {
+      "path": ".agents/skills/web-content-clarity/references/information-density.md",
+      "size_bytes": 1363,
+      "sha256": "c4a098e4b2c2d7af585985a0f814aa4f0698eb8be582d1f109201f19f78b68e7"
+    },
+    {
+      "path": ".agents/skills/web-content-clarity/references/professional-ui-style.md",
+      "size_bytes": 1604,
+      "sha256": "6ab333c287c39452763dda951df197ffe86159941ad947eaf4d17b8b6b2372b2"
+    },
+    {
+      "path": ".agents/skills/web-content-clarity/references/text-discipline.md",
+      "size_bytes": 2339,
+      "sha256": "6d140dec7d155e1a7d83fe7f92b0f47f3fa421f22d423dcbf0e386407505d2ed"
+    },
+    {
+      "path": ".agents/skills/web-content-clarity/references/visual-hierarchy.md",
+      "size_bytes": 1267,
+      "sha256": "d65851354f7603115db016f6fa3f4e57a3297dcffb44abb2b64a35acab9b148a"
+    },
+    {
+      "path": ".agents/skills/web-content-clarity/SKILL.md",
+      "size_bytes": 6767,
+      "sha256": "3fb2eb130b873f419f3109a2458b1171f3def68cff281d7496fb58ffd58d640b"
+    },
+    {
+      "path": ".agents/skills/web-content-clarity/SOURCES-AND-ATTRIBUTION.md",
+      "size_bytes": 5884,
+      "sha256": "a1a0c654cc218637101da36ce8fded4b5f7d01f8ae3e49b80940bb15f1702339"
+    },
+    {
+      "path": ".agents/skills/web-responsive-design/references/EVALUATION.md",
+      "size_bytes": 3654,
+      "sha256": "9aab6a8a70791a5a6f8777978136f69997cc6384d7dc61160aa04898c2f9d384"
+    },
+    {
+      "path": ".agents/skills/web-responsive-design/references/framework-guidance.md",
+      "size_bytes": 1283,
+      "sha256": "1542b2004fccb9ba95c59d76b65112e1181f68a00542e64724d479fb54fcb2df"
+    },
+    {
+      "path": ".agents/skills/web-responsive-design/references/intrinsic-layouts.md",
+      "size_bytes": 1384,
+      "sha256": "be6c9eb1702a581185ffb627f7f6a33538f91ae662140d0748ef7e9b74c96857"
+    },
+    {
+      "path": ".agents/skills/web-responsive-design/references/mobile-first-design.md",
+      "size_bytes": 1374,
+      "sha256": "f8c0e0f31c73971c00b0bfda8448e2cd9a03cc7cc8b780122281c59a52de2ada"
+    },
+    {
+      "path": ".agents/skills/web-responsive-design/references/responsive-components.md",
+      "size_bytes": 2056,
+      "sha256": "0bf050833169303819647403d2ea8fbbcbcafed4f8141c2c309ae687ad85bf88"
+    },
+    {
+      "path": ".agents/skills/web-responsive-design/references/SOURCES-AND-ATTRIBUTION.md",
+      "size_bytes": 3196,
+      "sha256": "d7bb1f380d8e9ebfde9fa5406427982417d45c356537e1f92c3aa31adb7f4ec9"
+    },
+    {
+      "path": ".agents/skills/web-responsive-design/references/testing-and-verification.md",
+      "size_bytes": 1690,
+      "sha256": "f66e711000b94fe0ff7f3006706bc92d4b55480a686f445bcb41b6e609737ced"
+    },
+    {
+      "path": ".agents/skills/web-responsive-design/SKILL.md",
+      "size_bytes": 5801,
+      "sha256": "576e483f8329e643c07a2c29d79cf2238f058e42a872b8465069c2d0fe1009c2"
+    },
+    {
+      "path": ".agents/skills/web-typography/references/implementation-patterns.md",
+      "size_bytes": 5719,
+      "sha256": "3a6443d25239f2540e4023641e6134276b7d6f16c3a0056e1bfa3be251b6140c"
+    },
+    {
+      "path": ".agents/skills/web-typography/references/quality-checklist.md",
+      "size_bytes": 2973,
+      "sha256": "cd0715c16b48d0b31d952168677641f0a211dfe18ef84c7b9259dbe26799aac4"
+    },
+    {
+      "path": ".agents/skills/web-typography/SKILL.md",
+      "size_bytes": 5245,
+      "sha256": "e8aa47b062017213f7c9ba0d117d2b55b39712f80854175f8ac022dbeaaf553d"
+    },
+    {
+      "path": ".agents/skills/web-typography/SOURCES.md",
+      "size_bytes": 2571,
+      "sha256": "9698f516b8d7cdc1cf13ab504baaa7f73c07cd91dcaf8c8fe02b904e164880ec"
+    },
+    {
+      "path": ".gitignore",
+      "size_bytes": 620,
+      "sha256": "1adced3035ab6fef7314715abbbab014045ac75303b50f334858fc8a1ec7c7d2"
+    },
+    {
+      "path": ".mcp.json",
+      "size_bytes": 324,
+      "sha256": "25c1d6455256bdc6bd71f9024be6330448689aeaa81188151e4affd7a33da812"
+    },
+    {
+      "path": "00-core/brain-operating-contract.md",
+      "size_bytes": 1609,
+      "sha256": "a028b1a8f239c9dd6b2dc9b04d287b23e76500ae26e2e6758a01e9673ac49910"
+    },
+    {
+      "path": "00-core/knowledge-lifecycle-and-retrieval.md",
+      "size_bytes": 1430,
+      "sha256": "5ef319f56c7f731dba956d3ab7481f3254b8fe57c2b6f57f7adc4f51b63f9686"
+    },
+    {
+      "path": "00-core/skill-selection-and-routing.md",
+      "size_bytes": 1321,
+      "sha256": "a6dea091ae53d5fcfe6b7c3e29bb27b95fbd614a958323b9f55122e099a849b5"
+    },
+    {
+      "path": "01-universal-skills/engineering-experience-capture.md",
+      "size_bytes": 501,
+      "sha256": "f26451a57634fa9b433415a448583486acf4c2261ad2f63381ad40908743a817"
+    },
+    {
+      "path": "01-universal-skills/knowledge-freshness-and-invalidation.md",
+      "size_bytes": 541,
+      "sha256": "d140cf045dbf5944db5436fc3847274b4e0afaa0f4db64e112ef6f7273e688ad"
+    },
+    {
+      "path": "01-universal-skills/knowledge-retrieval-and-token-efficiency.md",
+      "size_bytes": 834,
+      "sha256": "aed64ca205c4bcd91a91eebee5e84cb8d86ff3d802324fb696eb4cbdb86337a6"
+    },
+    {
+      "path": "01-universal-skills/persistent-project-memory.md",
+      "size_bytes": 872,
+      "sha256": "84a30dd72df01a1abf53b04952f360690a4b0d27b80c17c1d5e16c3e7c4044ce"
+    },
+    {
+      "path": "01-universal-skills/temporary-to-durable-learning.md",
+      "size_bytes": 701,
+      "sha256": "a85a0096f6d266d3b3fef31c4b7b6dacd6e84661e85340f777678c7ee65a252b"
+    },
+    {
+      "path": "02-specialized-skills/client-discovery-and-business-analysis.md",
+      "size_bytes": 865,
+      "sha256": "299b312ca1cf3833f826b5960292fbf1f8cec0cb3a43939e9a90dd972e2976e0"
+    },
+    {
+      "path": "02-specialized-skills/frontend-consistency-and-ui-ux.md",
+      "size_bytes": 1357,
+      "sha256": "58b066e3006adbe5eedd8a6a3b4d97e6591e8b93e9d55b29e7c3d8688789323d"
+    },
+    {
+      "path": "02-specialized-skills/production-deployment-and-operations.md",
+      "size_bytes": 867,
+      "sha256": "d10c372314779d26392d30b12f86b17d4abadfa6e6d7bd09d1cd22281ebda7ca"
+    },
+    {
+      "path": "02-specialized-skills/proposal-and-scope-management.md",
+      "size_bytes": 641,
+      "sha256": "c4c534e8811071cee78f7f0f83d156db91befcf922659bf7747dcf6b5c46160f"
+    },
+    {
+      "path": "02-specialized-skills/requirements-intelligence-and-gap-analysis.md",
+      "size_bytes": 602,
+      "sha256": "c04e816ce287715ed862a0b38a0dc6f38814cc4aa8beaebdebed81626a4a6f1a"
+    },
+    {
+      "path": "02-specialized-skills/sdlc-and-change-management.md",
+      "size_bytes": 836,
+      "sha256": "88eeb6ffaa02439a71e3dcfd3657a27c0cb3c99b89c18e6319de03e05b936999"
+    },
+    {
+      "path": "02-specialized-skills/security-engineering.md",
+      "size_bytes": 1610,
+      "sha256": "10e63b1817989ea6b40a1521fc919cbe592726b409071d88d3e66e5e36fa375a"
+    },
+    {
+      "path": "02-specialized-skills/solution-expansion-and-feature-prioritization.md",
+      "size_bytes": 428,
+      "sha256": "304fa1379fc19f047661cf4d8e95270d0f86035f3682ca17a14e9831b291e3d3"
+    },
+    {
+      "path": "02-specialized-skills/system-design-and-architecture.md",
+      "size_bytes": 1005,
+      "sha256": "df72717009379f08f676c67f99c1a2af1aa4cfc8c03e8a68290b889e3893f9e0"
+    },
+    {
+      "path": "02-specialized-skills/testing-and-verification.md",
+      "size_bytes": 802,
+      "sha256": "a5a349fcd163ea3c317a1603129281bd3155dc1411a3d58b12fc74e972861f0f"
+    },
+    {
+      "path": "03-technology-adapters/deployment/deployment.md",
+      "size_bytes": 496,
+      "sha256": "631ab7c8dc1d8b755fc631256e5985327921a0aa406425d654d3291bc7d93ae3"
+    },
+    {
+      "path": "03-technology-adapters/javascript/javascript.md",
+      "size_bytes": 522,
+      "sha256": "b7fc0e7f2fc71419d90ac5c35b22969b9c9882f84aa7293b41d533cb127cf82a"
+    },
+    {
+      "path": "03-technology-adapters/mongodb/mongodb.md",
+      "size_bytes": 564,
+      "sha256": "fb22c15184101350393684829eb4a58c413f86d3f4b1139cc71314eecc89e088"
+    },
+    {
+      "path": "03-technology-adapters/node-express/node-express.md",
+      "size_bytes": 617,
+      "sha256": "e9f07556e9b101a260fda230bde94f72da150657176150260559d5efc7290613"
+    },
+    {
+      "path": "03-technology-adapters/react/react.md",
+      "size_bytes": 563,
+      "sha256": "e91a2c9734fa092264fc860d3f231e5496051d9b7223804aedd60d1326359428"
+    },
+    {
+      "path": "03-technology-adapters/README.md",
+      "size_bytes": 247,
+      "sha256": "f21d461cfd3f6bfde7e9c8c7593bf5e1ffc2677d73b1763c6a147a25cd128710"
+    },
+    {
+      "path": "04-agent-adapters/agent-integration-contract.md",
+      "size_bytes": 1192,
+      "sha256": "0a91d77dfcb368fabb0e42dc4e1e29cc53bb44509350bdf808eab245c44c7479"
+    },
+    {
+      "path": "04-agent-adapters/codex/README.md",
+      "size_bytes": 1743,
+      "sha256": "fd204a82b3aabfe002b96c3c8c416b59bfcf7d543d68e189390e6fffc001278e"
+    },
+    {
+      "path": "04-agent-adapters/other-agents/README.md",
+      "size_bytes": 280,
+      "sha256": "48636e615ccb5758f9be683010ee3b90cb3066006ac6f112e76bd77ebc232ca5"
+    },
+    {
+      "path": "04-agent-adapters/provider-event-contract.md",
+      "size_bytes": 4346,
+      "sha256": "3df4a2eb6c499345a968ac0bd4a824ea9ff9b053a8c176bab713447c33f949cb"
+    },
+    {
+      "path": "04-agent-adapters/vscode-agents/knowledge-updater-integration.md",
+      "size_bytes": 1950,
+      "sha256": "753171c1697ca66103bda607b85f2d4ac4a935355b6f95295e67788113523cf2"
+    },
+    {
+      "path": "04-agent-adapters/vscode-agents/README.md",
+      "size_bytes": 1264,
+      "sha256": "8ba309fe1ac00490393dad9a29135abfbb899cc5d20212ea3c594d0396571fdf"
+    },
+    {
+      "path": "05-project-context/project-context-template.md",
+      "size_bytes": 591,
+      "sha256": "6ac6a308c6bbf487f4807bf3dd5c40f9db40ef61005c4228cc799acc35244798"
+    },
+    {
+      "path": "06-experience/candidates/README.md",
+      "size_bytes": 249,
+      "sha256": "12cd460beacb03d0129691bfee5ce85e544b30977441f792d1e161c74f1adb67"
+    },
+    {
+      "path": "06-experience/experience-record-schema.md",
+      "size_bytes": 556,
+      "sha256": "36642c098337709070276eb1ef7bdfa43352de915c2373e4d0db0bbb2d9f6e74"
+    },
+    {
+      "path": "06-experience/inbox/README.md",
+      "size_bytes": 215,
+      "sha256": "7fd4b17046704b68f6f8260cf7f88b8db4f8082a476326f8e6270f012871b02b"
+    },
+    {
+      "path": "06-experience/README.md",
+      "size_bytes": 1839,
+      "sha256": "18f8676b8d963ec384ea1e24d879604e19f71ef62be49d90ded2d47ed0818ec6"
+    },
+    {
+      "path": "06-experience/rejected/README.md",
+      "size_bytes": 233,
+      "sha256": "54923ceaf66fb20a44b121dae0ee37537ad566f4af5fee4388a459db01cda70c"
+    },
+    {
+      "path": "07-evaluation/knowledge-reuse-and-token-efficiency-tests.md",
+      "size_bytes": 1035,
+      "sha256": "39e01122c2c1cfeb15056bae81e149e9c92b02ff5930e2a87e00498e326dcbf3"
+    },
+    {
+      "path": "08-governance/approval-policy.md",
+      "size_bytes": 821,
+      "sha256": "3db00a3236f7eb4afdc02ddf138a24882097cc47b4d3f7ecfb2d9975248fb2df"
+    },
+    {
+      "path": "08-governance/changelog.md",
+      "size_bytes": 833,
+      "sha256": "caff2702fa2ed6f787e43959c1720331f1ad34dfcbdaf54d6800ddd85a950374"
+    },
+    {
+      "path": "08-governance/knowledge-conflict-and-deprecation.md",
+      "size_bytes": 614,
+      "sha256": "6cc045f7093eae02abe96e94a2149f4dc0291777362775cb58f4fbb2e4cdc83f"
+    },
+    {
+      "path": "08-governance/skill-promotion-and-versioning.md",
+      "size_bytes": 712,
+      "sha256": "59950d1747acbd0cf5c7a3ccbaa81f403fa553c4545278bdf2e36126de6085f9"
+    },
+    {
+      "path": "09-shared-knowledge/skill-index.md",
+      "size_bytes": 3980,
+      "sha256": "bc254e33bba18c5c4a2f914cb6b29d15384d9f2734026c4700689d290e25b93a"
+    },
+    {
+      "path": "09-shared-knowledge/skill-metadata-template.md",
+      "size_bytes": 489,
+      "sha256": "43b021192603bf85c7b9e0dc613ef7dcc18afcb526cfd7367f76a90ca2d88519"
+    },
+    {
+      "path": "10-workflows/approved-requirements-to-implementation.md",
+      "size_bytes": 601,
+      "sha256": "5c2572882616233930b23496e01ccec20b930ac8e83228af62644cafc9a95298"
+    },
+    {
+      "path": "10-workflows/bug-investigation-workflow.md",
+      "size_bytes": 588,
+      "sha256": "7bd1937e283bc10a4a40c808bc239c98b50335636ab4c0ebc9b302c9c997b1d0"
+    },
+    {
+      "path": "10-workflows/change-request-and-scope-review.md",
+      "size_bytes": 501,
+      "sha256": "9151d72a56594c59797b9914e76870b546d5481ddae3d0b6ced75c37a2dfdd8b"
+    },
+    {
+      "path": "10-workflows/client-to-system-proposal.md",
+      "size_bytes": 751,
+      "sha256": "a743ea80b805c31ac8df0f697a2891e39b3bed6b23df6883cbb8402d141dafde"
+    },
+    {
+      "path": "10-workflows/feature-development-workflow.md",
+      "size_bytes": 636,
+      "sha256": "2dbad785fe90ccdeff8ba81af26b5e9c38f7d2f52d6734d0bdf929cee98baf96"
+    },
+    {
+      "path": "10-workflows/new-project-workflow.md",
+      "size_bytes": 685,
+      "sha256": "1301ef1ed0ffbdc69bb65ed78be717dd07e5487dce691f5740182d12c0bd618e"
+    },
+    {
+      "path": "10-workflows/release-and-deployment-workflow.md",
+      "size_bytes": 603,
+      "sha256": "d77ae390d1d69d77bd09382ddbfdcb04471b39cb180688d1102e02de97d0ed1f"
+    },
+    {
+      "path": "10-workflows/security-review-workflow.md",
+      "size_bytes": 616,
+      "sha256": "842cb403f87300b9365ce22cf5e29686659ca4ee9941175819055abcbb91e669"
+    },
+    {
+      "path": "11-templates/acceptance-criteria-template.md",
+      "size_bytes": 296,
+      "sha256": "8f3105d00f9ae88716f444562c717034fbe16cf1a99962c40351cfa00edb7ad2"
+    },
+    {
+      "path": "11-templates/architecture-decision-template.md",
+      "size_bytes": 314,
+      "sha256": "b163d6b1736124c5f69c6a64be02e9a8124b5a634cfa7af5d37027d2c31944c8"
+    },
+    {
+      "path": "11-templates/client-discovery-template.md",
+      "size_bytes": 530,
+      "sha256": "ca27ee7018f18601b3a0676cd76027b07a7898009812ee250a8e5625eea62554"
+    },
+    {
+      "path": "11-templates/experience-record-template.md",
+      "size_bytes": 404,
+      "sha256": "4ba4c32353e1e6ca4296325688fde887122882865bdd31638c65d5483247c17d"
+    },
+    {
+      "path": "11-templates/project-brief-template.md",
+      "size_bytes": 398,
+      "sha256": "a135c2b0f8f2c4bba5f03cefdc8f2eb5f00d867bd8ddb8974f42e879dd5a13f5"
+    },
+    {
+      "path": "11-templates/requirements-register-template.md",
+      "size_bytes": 362,
+      "sha256": "f26360a061d07235ffa693d75961c6d6cd867bc0d55f23264a841ddb7ef161b3"
+    },
+    {
+      "path": "11-templates/review-checklist-template.md",
+      "size_bytes": 630,
+      "sha256": "bca10ba0054ef218902b6dc10a23e4972bffc220a5b5c5c872ebbf0b928a26b3"
+    },
+    {
+      "path": "11-templates/skill-template.md",
+      "size_bytes": 325,
+      "sha256": "c6708a0933680f502975ecddb0b7c3d18bcf47e4b2865c76582ef1ee15fd7f2e"
+    },
+    {
+      "path": "11-templates/system-proposal-template.md",
+      "size_bytes": 454,
+      "sha256": "b2b81c6336a09497d02c3aff1c3e7899a278e0d7abb3f5fa9445c971f1fdfc99"
+    },
+    {
+      "path": "AGENTS.md",
+      "size_bytes": 907,
+      "sha256": "a7752e2ea596793ef4c10ec71b4b28624ad0b1f3bca97fcdc2e4dff7b2dc5a0f"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "size_bytes": 1453,
+      "sha256": "4ac5d591baaf6563bf6b0f314b6c58f745cdcf853dff87d1c3ba5f714abb4b6e"
+    },
+    {
+      "path": "docs/PRIVACY.md",
+      "size_bytes": 1967,
+      "sha256": "7100a2d472f891d56e7f15a5c3670ca4ce8b36880590bf12ea072e2e96e08603"
+    },
+    {
+      "path": "docs/PROVENANCE.md",
+      "size_bytes": 1620,
+      "sha256": "3a8b48adec7d3498f51ff26eeb09f5f715666411b19f17f0522a51b2fd60b460"
+    },
+    {
+      "path": "knowledge-updater/package.json",
+      "size_bytes": 410,
+      "sha256": "bafe740b2fec8baed393eb727ab735c17aff21fd89abda4635231be50cbf0a74"
+    },
+    {
+      "path": "knowledge-updater/src/adapters/codex.mjs",
+      "size_bytes": 268,
+      "sha256": "db3f313c63f88f086e5f9b00c3c8a851cb2ce8442d92e93686a3e633e75a3815"
+    },
+    {
+      "path": "knowledge-updater/src/adapters/copilot.mjs",
+      "size_bytes": 272,
+      "sha256": "260744109fc304916b2070e0bb3700cc7f04f3ae5bd3a15fd7b9f1f50e099b5c"
+    },
+    {
+      "path": "knowledge-updater/src/adapters/event-contract.mjs",
+      "size_bytes": 2264,
+      "sha256": "aa3d802ceb3ba808b429b64f0e2ed304df7c909e83e9cfd7dca961738c74a745"
+    },
+    {
+      "path": "knowledge-updater/src/cli.mjs",
+      "size_bytes": 1803,
+      "sha256": "2db620fe97745555dcd8b7e5b9097cd0bc5af25e69ecfe21c72fdde144b45809"
+    },
+    {
+      "path": "knowledge-updater/src/conflict-policy.mjs",
+      "size_bytes": 12638,
+      "sha256": "c53ff0d608bf94815793d2b084a8eab3a32c8a9056bb82eaa9408ab5b02eff29"
+    },
+    {
+      "path": "knowledge-updater/src/mcp-server.mjs",
+      "size_bytes": 6201,
+      "sha256": "937441f544776406d58c8f168d45059abc79cc7cf37807da6f8364579f9008f7"
+    },
+    {
+      "path": "knowledge-updater/src/scope-policy.mjs",
+      "size_bytes": 2970,
+      "sha256": "e8aed82ff3bb4959a339a0086eeafc8f2675ef1315d3be03b9b455fa9658317c"
+    },
+    {
+      "path": "knowledge-updater/src/updater.mjs",
+      "size_bytes": 17791,
+      "sha256": "cebbd95d1b8b09622e28048c976338f320fee5d08b4d52ed48a50faf02c72881"
+    },
+    {
+      "path": "knowledge-updater/test/updater.test.mjs",
+      "size_bytes": 26369,
+      "sha256": "a9a9cbf5a2698f5a0a60414816c52650b9602bcfd5c2d5f9221db2438176a994"
+    },
+    {
+      "path": "LICENSE",
+      "size_bytes": 1073,
+      "sha256": "be908f6356b815dea09ce8cfd126f491d2c083b07c59d55279f07654afcac71d"
+    },
+    {
+      "path": "MANIFEST.json",
+      "size_bytes": 1749,
+      "sha256": "2340f13b567f5dc1641328b610ced29b24601e1195213a7ca1ea6fae01c4cbda"
+    },
+    {
+      "path": "MASTER-PROMPT.md",
+      "size_bytes": 7632,
+      "sha256": "65216f29c395d33e846c6066c90b038751a1fa48533057519d6f6fed498d4ee6"
+    },
+    {
+      "path": "project-bootstrap/package.json",
+      "size_bytes": 927,
+      "sha256": "e6755b4b5a2743eb31508ddf38301c4513b4380bb91b9aeee91f6b0358495ded"
+    },
+    {
+      "path": "project-bootstrap/README.md",
+      "size_bytes": 9473,
+      "sha256": "1dca090e36b47ab4f72ddb92c2c60141fda22c4578887025ffc65625b3c3520a"
+    },
+    {
+      "path": "project-bootstrap/src/apply-bootstrap.mjs",
+      "size_bytes": 7416,
+      "sha256": "85708bbd8975eab48742eb8ef37d05bbd74bb1e0c6d72c3a58c37de60e93b5ee"
+    },
+    {
+      "path": "project-bootstrap/src/cli.mjs",
+      "size_bytes": 16435,
+      "sha256": "2b90bc6ac01ba18a8349efd08838d901961fe5f7785f0cfc5031efd9063ddf0f"
+    },
+    {
+      "path": "project-bootstrap/src/detect-project.mjs",
+      "size_bytes": 32272,
+      "sha256": "b8ee6f1a0ba963a2d9d1c9d18bf118c9a7e2649809502eccb422d2fb387a3975"
+    },
+    {
+      "path": "project-bootstrap/src/init-git.mjs",
+      "size_bytes": 8234,
+      "sha256": "fff1b9356d9bfa7015fb6b416292b5156efe1d8dfd74192fb5e44fa2d07dc4d9"
+    },
+    {
+      "path": "project-bootstrap/src/plan-bootstrap.mjs",
+      "size_bytes": 9255,
+      "sha256": "23a53b1fb94670780ec03438b669f4457504f11e2af141358181b2d28ca35f2f"
+    },
+    {
+      "path": "project-bootstrap/src/resolve-templates.mjs",
+      "size_bytes": 6842,
+      "sha256": "b4fb367a06db4b9d189cfc57e95ab67827a070f8f4f41e2a422a71ccba48ab9d"
+    },
+    {
+      "path": "project-bootstrap/src/validate-project.mjs",
+      "size_bytes": 6657,
+      "sha256": "30e758c433057db1994b47915ff6b1640e937aff8b7d06264041a26fc32fb52f"
+    },
+    {
+      "path": "project-bootstrap/templates/common/AGENTS.md",
+      "size_bytes": 1212,
+      "sha256": "3944e971ce744b995f05de2391f4b57c5e1226e32b64b90fa085bfd2654788ea"
+    },
+    {
+      "path": "project-bootstrap/templates/common/README.md",
+      "size_bytes": 526,
+      "sha256": "8dfaf211b1fa361f1c0a0832bd493bd4565e630603e4251d789bea44cbc2ced7"
+    },
+    {
+      "path": "project-bootstrap/templates/gitignore/generic",
+      "size_bytes": 147,
+      "sha256": "4596636f5a9682736775c6548836d6d8d1f5f23b7771415a86b9248e8f30d75b"
+    },
+    {
+      "path": "project-bootstrap/templates/gitignore/javascript",
+      "size_bytes": 240,
+      "sha256": "21bf6589d3bcaf99b9a7319b795af5e84f69f55b58c18952c33da06862db2344"
+    },
+    {
+      "path": "project-bootstrap/templates/gitignore/mern",
+      "size_bytes": 252,
+      "sha256": "da43e3fa0f596eb32b906b359446a73f62b42e36394a498b7ea50b373a30fede"
+    },
+    {
+      "path": "project-bootstrap/templates/gitignore/node-express",
+      "size_bytes": 237,
+      "sha256": "4da440f848e42bdcb69794606e8f8a8346e38426d63cf52be3ae4b27d173ba2b"
+    },
+    {
+      "path": "project-bootstrap/templates/gitignore/react-vite",
+      "size_bytes": 252,
+      "sha256": "da43e3fa0f596eb32b906b359446a73f62b42e36394a498b7ea50b373a30fede"
+    },
+    {
+      "path": "project-bootstrap/templates/gitignore/typescript",
+      "size_bytes": 269,
+      "sha256": "c8efce2327f74318cea5a82ac20bf0a4a93ed283dfb1df6a661ffda5b62ad934"
+    },
+    {
+      "path": "project-bootstrap/test/apply-bootstrap.test.mjs",
+      "size_bytes": 12191,
+      "sha256": "8e9ff57863dab47dabb1fec7a6c4a52881cb80d88010777e90c4ec2f0ef0b71c"
+    },
+    {
+      "path": "project-bootstrap/test/cli.test.mjs",
+      "size_bytes": 13347,
+      "sha256": "50289795de08dd40f91a03d804644dd946eeb6d456546c438f9c784e65dfa003"
+    },
+    {
+      "path": "project-bootstrap/test/detect-project.test.mjs",
+      "size_bytes": 25123,
+      "sha256": "55af452a4dd8cd5f2e88decb9c94c13c63cc70cf22e14a80b79c68477c24ac9a"
+    },
+    {
+      "path": "project-bootstrap/test/end-to-end.test.mjs",
+      "size_bytes": 16416,
+      "sha256": "5df69b9329cd1c0abe5d40ad7e33d1af2de2404621e748355dcbb5687f1ecb03"
+    },
+    {
+      "path": "project-bootstrap/test/git-test-env.mjs",
+      "size_bytes": 13164,
+      "sha256": "3ec1b18b1aef83f673554180c9bfaf91c84ec6f74a9bb402b9b4b76a3422b2b5"
+    },
+    {
+      "path": "project-bootstrap/test/git-test-env.test.mjs",
+      "size_bytes": 17406,
+      "sha256": "afb487f56f6c193ca423586d298af656d972fbb0f29c71b43af98112990dbd3c"
+    },
+    {
+      "path": "project-bootstrap/test/plan-bootstrap.test.mjs",
+      "size_bytes": 9820,
+      "sha256": "e3cc2e8ffa6b5850d33a8e924b681d24011e2cfdc345c8970a99fe304a83bf38"
+    },
+    {
+      "path": "project-bootstrap/test/resolve-templates.test.mjs",
+      "size_bytes": 6748,
+      "sha256": "4a790ae845b817a11d489c1700eba266f157b5628f4f31bab77e2ab72bfbbd5f"
+    },
+    {
+      "path": "project-bootstrap/test/validate-project.test.mjs",
+      "size_bytes": 4867,
+      "sha256": "d0523089ec4b49beb801fe4f78e2b29d9fc76086b704e18dbc6379d61c9de9ea"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 3175,
+      "sha256": "bf2b0fbc7685c378aa7569332dc3f5f7801b03107dc7961f562d62ce5d2b44f0"
+    },
+    {
+      "path": "ROADMAP.md",
+      "size_bytes": 2185,
+      "sha256": "8c6536635f8aa68cbc316c3c782a52ed6cc699b0c306e9640ca5fc5e19a55758"
+    },
+    {
+      "path": "scripts/validate-knowledge.mjs",
+      "size_bytes": 6237,
+      "sha256": "951b65eb02bad8711d070898065979680ee82c39f76e266c071500552b3d9816"
+    },
+    {
+      "path": "universal-installer/package.json",
+      "size_bytes": 410,
+      "sha256": "090788f6dbe3e64175988970259afc15bdeab60c653a5781c1fdef34d56bffa5"
+    },
+    {
+      "path": "universal-installer/src/cli.mjs",
+      "size_bytes": 3364,
+      "sha256": "348d3e7b65554b673ee3b2a57593a4057d3efaed7d7d90a94cb516b1df89b065"
+    },
+    {
+      "path": "universal-installer/src/discover-agents.mjs",
+      "size_bytes": 1401,
+      "sha256": "3be2070c39da38a03c54bfef9badc3e50b847c889c265a25c795834a1c74ab30"
+    },
+    {
+      "path": "universal-installer/src/setup.mjs",
+      "size_bytes": 6149,
+      "sha256": "3ea70d6ac2ee88178b136d2cb8d598e2906a5cc6f45722286b4085cc77b266a1"
+    },
+    {
+      "path": "universal-installer/test/setup.test.mjs",
+      "size_bytes": 3447,
+      "sha256": "89a2c4c0f87aa877240fccb320052a126f87433a2ace33d1b5a16614dd622fbb"
+    }
+  ]
+}

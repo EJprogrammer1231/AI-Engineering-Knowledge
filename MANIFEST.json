@@ -1,0 +1,53 @@
+{
+  "name": "AI-SKILLS",
+  "version": "1.1.0",
+  "published_releases": ["v1.0.0"],
+  "updated_date": "2026-12-05",
+  "status": "release-candidate",
+  "license": "MIT",
+  "purpose": "Reusable engineering knowledge, workflows, Agent Skills, and local tools for coding agents",
+  "runtime_requirements": {
+    "node": ">=20",
+    "external_runtime_dependencies": []
+  },
+  "agent_skills": [
+    ".agents/skills/agent-skill-builder/SKILL.md",
+    ".agents/skills/knowledge-updater/SKILL.md"
+  ],
+  "candidate_agent_skills": [
+    ".agents/skills/project-evidence-documentation/SKILL.md",
+    ".agents/skills/web-color-system/SKILL.md",
+    ".agents/skills/web-content-clarity/SKILL.md",
+    ".agents/skills/web-responsive-design/SKILL.md",
+    ".agents/skills/web-typography/SKILL.md"
+  ],
+  "root_files": [
+    "README.md",
+    "AGENTS.md",
+    "MASTER-PROMPT.md",
+    "LICENSE",
+    "CONTRIBUTING.md",
+    "MANIFEST.json",
+    ".github/copilot-instructions.md",
+    ".mcp.json",
+    ".github/ISSUE_TEMPLATE/bug_report.yml",
+    ".github/ISSUE_TEMPLATE/feature_request.yml",
+    "08-governance/changelog.md",
+    "09-shared-knowledge/skill-index.md",
+    "docs/PRIVACY.md",
+    "docs/PROVENANCE.md",
+    "RELEASE-INTEGRITY-MANIFEST.json"
+  ],
+  "integrity_manifest": "RELEASE-INTEGRITY-MANIFEST.json",
+  "validation_commands": [
+    "node scripts/validate-knowledge.mjs",
+    "npm test and npm run validate in knowledge-updater/",
+    "npm test and npm run check in project-bootstrap/",
+    "npm test and npm run check in universal-installer/"
+  ],
+  "integration_status": {
+    "codex": "documented; host discovery not guaranteed",
+    "github_copilot": "documented; host discovery not verified",
+    "other_agents": "integration contract only"
+  }
+}
