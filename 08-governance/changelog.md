@@ -1,5 +1,38 @@
 # Changelog
 
+## 1.2.1 - Release Candidate Remediation
+
+- Reconcile the release-integrity generator with the complete M16-M24 internal-review exclusion boundary.
+- Update candidate-facing package and distribution metadata to `1.2.1`.
+- Preserve the existing published `v1.2.0` release and historical changelog evidence.
+- Remain subject to clean-clone validation, exact scope review, protected-hash verification, and final release gate confirmation.
+- Make no new production-trust, agent-discovery, legal-clearance, or hardware-backed-security claim.
+
+## 1.2.0 - M17 Release Candidate Assembly (unreleased)
+
+- Added the Universal Skills Engine as a fifth root npm workspace so aggregate tests and syntax checks cover its module.
+- Scoped the existing `canonicalize` dependency to the Universal Skills Engine, where RFC 8785 canonical JSON is used for trust/signature verification; no other external runtime dependency is declared.
+- Prepared M17 distribution, safety, dependency, onboarding, reproducibility, and readiness evidence.
+- The candidate remains uncommitted. The current remote/local committed HEAD still lacks root package files; no clean-clone install or release-ready claim is made.
+- No production trust state, approval record, protected skill, MOPA material, or external host configuration was changed.
+
+## 1.2.0 - M16 Distribution and Reproducibility Audit
+
+- Added the complete M16 distribution, M10 integrity, public-safety, dependency, clean-clone, onboarding, readiness, and end-to-end reports.
+- Resolved the M10 integrity blocker by explicitly excluding project-specific M10 prototype context.
+- Added an M16 integrity regression test and retained fail-closed handling for unknown distribution files.
+- Verified dirty-candidate npm install, aggregate tests, syntax checks, repository validation, and skill-engine tests.
+- Documented exact remote/local HEAD clean-clone failure: the revision lacks root `package.json`, so `npm install` is blocked.
+- Added no release commit, push, publication, production key, trust root, or global configuration change.
+
+## 1.2.0 - M15 Live Copilot Validation Readiness
+
+- Added M15 environment, discovery, invocation, workflow, proposal, update, isolation, gap, and acceptance reports.
+- Added focused M15 lifecycle tests for proposal isolation, duplicate detection, dry-run distribution, same-version modified content, tampered metadata, and downgrade protection.
+- Updated lifecycle update planning to emit explicit same-version modified-content and tampered-metadata rejection codes.
+- Recorded live GitHub Copilot discovery and Agent Mode invocation as blocked because no Copilot extension/build was identifiable in the audited environment.
+- Production governance, approved skills, and project-private context remain unchanged.
+
 ## 1.2.0 - Roadmap Completion and Guarded Synchronization
 
 - Added guarded knowledge sync planning, privacy filtering, explicit authorization, commit, push, rollback, and verification commands.

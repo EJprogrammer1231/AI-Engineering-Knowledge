@@ -1,0 +1,31 @@
+{
+  "name": "ai-skills",
+  "version": "1.2.1",
+  "private": true,
+  "type": "module",
+  "description": "Root workspace for the AI-SKILLS developer distribution",
+  "engines": {
+    "node": ">=20",
+    "npm": ">=9"
+  },
+  "workspaces": [
+    "knowledge-updater",
+    "universal-installer",
+    "project-bootstrap",
+    "intelligence-engine",
+    "skill-engine"
+  ],
+  "scripts": {
+    "setup": "npm install",
+    "test": "npm run test --workspaces --if-present",
+    "check": "npm run check --workspaces --if-present",
+    "validate": "node scripts/validate-knowledge.mjs && node scripts/validate-agent-skill-discovery.mjs && npm run check && node scripts/generate-release-integrity.mjs --check",
+    "integrity": "node scripts/generate-release-integrity.mjs",
+    "mcp": "node knowledge-updater/src/mcp-server.mjs",
+    "search": "node knowledge-updater/src/cli.mjs search",
+    "brain": "node universal-installer/src/cli.mjs brain",
+    "ollama": "node universal-installer/src/cli.mjs ollama",
+    "bootstrap": "node project-bootstrap/src/cli.mjs",
+    "setup:project": "node universal-installer/src/cli.mjs setup"
+  }
+}

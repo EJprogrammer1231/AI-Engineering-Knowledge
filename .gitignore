@@ -1,4 +1,5 @@
 .knowledge-updater/
+.ai-skills-brain/
 
 # Local updater snapshots and journals; canonical knowledge remains tracked.
 12-archive/knowledge-updater-history/

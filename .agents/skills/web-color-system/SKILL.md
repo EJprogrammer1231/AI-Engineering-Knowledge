@@ -1,6 +1,11 @@
 ---
 name: web-color-system
 description: Choose, generate, evaluate, or implement website and application colors, semantic design tokens, light or dark themes, accessible component states, or chart palettes. Use alongside the project's existing UI, accessibility, and styling guidance; do not load typography guidance unless typography is part of the request.
+license: MIT
+metadata:
+  approval_status: APPROVED
+  host_scope: CODEX_COMPATIBLE_AGENTS_ONLY
+  provenance: SOURCES.md
 ---
 
 # Web Color System

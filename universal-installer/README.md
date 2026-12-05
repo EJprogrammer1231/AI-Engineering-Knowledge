@@ -2,6 +2,10 @@
 
 The installer creates a project and a project-local `AI-SKILLS/` knowledge copy without overwriting existing project files.
 
+## Repository installation
+
+Install the four product packages once from the repository root with `npm install`. The installer is an npm workspace; do not install dependencies separately in this directory. From the root, run `npm run setup:project -- --workspace <absolute-path> --project-name <name> --knowledge-source <absolute-path> --confirm`.
+
 ## First-time setup
 
 ```powershell
@@ -23,6 +27,8 @@ node src/cli.mjs connect --target C:\work\demo --knowledge-source C:\AI-SKILLS-P
 
 Existing sibling knowledge files are preserved.
 
+When the knowledge source is this AI-SKILLS repository, the installer validates each required/optional file against the public distribution manifest and copies only those files. Candidate Agent Skills, owner-review items, private audit artifacts, and local runtime state are excluded. Generic sources without AI-SKILLS release metadata retain the generic copy behavior, with runtime/cache directories always excluded.
+
 ## Agent discovery and verification
 
 ```powershell
@@ -31,6 +37,21 @@ node src/cli.mjs verify
 ```
 
 Discovery is evidence of command/configuration presence. Verification only reports that a resolved command passed a harmless version probe. Repository guidance files do not prove live agent behavior.
+
+## Persistent local engineering brain
+
+```powershell
+node src/cli.mjs brain status --knowledge-root C:\AI-SKILLS-PUBLIC-CANDIDATE
+node src/cli.mjs brain rebuild --knowledge-root C:\AI-SKILLS-PUBLIC-CANDIDATE
+node src/cli.mjs brain index --knowledge-root C:\AI-SKILLS-PUBLIC-CANDIDATE --embedding-model nomic-embed-text:latest
+node src/cli.mjs brain search "authentication security testing" --knowledge-root C:\AI-SKILLS-PUBLIC-CANDIDATE --limit 3 --embedding-model nomic-embed-text:latest
+node src/cli.mjs brain benchmark "authentication security testing" --knowledge-root C:\AI-SKILLS-PUBLIC-CANDIDATE
+node src/cli.mjs brain index --knowledge-root C:\AI-SKILLS-PUBLIC-CANDIDATE --ollama-model qwen3:4b
+```
+
+The brain stores the node index, graph, source-bound chunk embeddings, and retrieval provenance under `.ai-skills-brain/`. Embedding and summary models must already be installed in Ollama; no command downloads a model. If the embedding model is unavailable, indexing records that outcome and search falls back to lexical/graph retrieval. The MCP `brain_search` flow performs local task analysis, hybrid retrieval, bounded context summarization, and source-hash validation. Generated summaries are labeled unverified and always returned with canonical source paths and hashes. Project context is used only as a local query signal and is not copied into the shared knowledge index or raw retrieval logs.
+
+Setup may also write `.ai-skills/ollama-status.json` in the target project when Ollama is detected and the file does not exist. It can contain the local executable path, endpoint, version, and installed model names. Review it before sharing or committing the target project.
 
 ## Guarded synchronization
 

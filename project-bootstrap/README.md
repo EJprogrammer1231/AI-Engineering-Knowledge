@@ -5,7 +5,7 @@ The Project Bootstrap utility creates a small set of repository-owned guidance f
 ## Requirements and setup
 
 - Node.js 20 or newer.
-- Run commands from this directory (`project-bootstrap`) in the AI-SKILLS repository.
+- Install once from the AI-SKILLS repository root with `npm install`; this package is part of the root workspace. Do not run a separate package-local install.
 - No package installation is required. The utility uses Node.js built-ins and has no runtime dependencies.
 - The selected project target must already exist and must be an absolute local directory path. UNC/network paths, traversal components, drive-relative paths, filesystem roots, and symlinked target components are rejected by the applicable commands.
 

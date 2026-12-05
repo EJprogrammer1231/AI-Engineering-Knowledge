@@ -1,0 +1,79 @@
+{
+  "status": "OWNER_APPROVAL_RESOLVED",
+  "release_status": "UNRELEASED",
+  "owner_decision": "All five skills are APPROVED for Codex-compatible Agent Skills discovery only.",
+  "approved_host_scope": "CODEX_COMPATIBLE_AGENTS_ONLY",
+  "approved_date": "2026-12-06",
+  "skills": [
+    {
+      "name": "web-typography",
+      "directory": ".agents/skills/web-typography",
+      "skill_file": ".agents/skills/web-typography/SKILL.md",
+      "purpose": "Make typography decisions for text-heavy interfaces and digital content.",
+      "capabilities": "Font and type-role selection, responsive type scales, font loading, multilingual support, readable measures, and text accessibility review.",
+      "source": "Independent synthesis informed by pinned upstream repositories; no upstream files or prose were copied.",
+      "provenance": ".agents/skills/web-typography/SOURCES.md",
+      "license": "MIT for repository-distributed skill content; upstream font, catalog, and third-party license claims remain outside the skill and require per-use verification.",
+      "approval_status": "APPROVED",
+      "host_scope": "CODEX_COMPATIBLE_AGENTS_ONLY",
+      "limitations": "Font licensing, embedding, redistribution, and commercial use must be checked separately for each project and font.",
+      "dependencies": "No required package or network dependency; implementation guidance is framework-neutral."
+    },
+    {
+      "name": "web-color-system",
+      "directory": ".agents/skills/web-color-system",
+      "skill_file": ".agents/skills/web-color-system/SKILL.md",
+      "purpose": "Choose, generate, evaluate, and implement accessible semantic color systems.",
+      "capabilities": "Semantic roles, light/dark themes, OKLCH generation guidance, measured contrast review, interaction states, and chart palette review.",
+      "source": "Independent synthesis informed by pinned upstream repositories and standards references; no upstream text, data rows, palettes, code, or assets were copied.",
+      "provenance": ".agents/skills/web-color-system/SOURCES.md",
+      "license": "MIT for repository-distributed skill content; upstream repository licenses do not establish rights to copied third-party datasets or brand/palette assets.",
+      "approval_status": "APPROVED",
+      "host_scope": "CODEX_COMPATIBLE_AGENTS_ONLY",
+      "limitations": "Contrast and accessibility claims require real calculated pairs in the target project; OKLCH generation does not itself prove contrast.",
+      "dependencies": "No required package or network dependency."
+    },
+    {
+      "name": "web-responsive-design",
+      "directory": ".agents/skills/web-responsive-design",
+      "skill_file": ".agents/skills/web-responsive-design/SKILL.md",
+      "purpose": "Create and review responsive layouts across phone, tablet, and desktop sizes.",
+      "capabilities": "Navigation, dashboards, tables, forms, dialogs, grids, overflow, touch behavior, reflow, and responsive verification.",
+      "source": "Independent synthesis informed by pinned upstream repositories; no upstream code or prose was copied.",
+      "provenance": ".agents/skills/web-responsive-design/references/SOURCES-AND-ATTRIBUTION.md",
+      "license": "MIT for repository-distributed skill content; several upstream licenses or license bodies were not fully verified and no upstream files were copied.",
+      "approval_status": "APPROVED",
+      "host_scope": "CODEX_COMPATIBLE_AGENTS_ONLY",
+      "limitations": "Viewport and accessibility claims require actual browser rendering and interaction checks; no browser environment was used to validate a skill for this release decision.",
+      "dependencies": "No required package or network dependency; browser tooling is optional for verification."
+    },
+    {
+      "name": "web-content-clarity",
+      "directory": ".agents/skills/web-content-clarity",
+      "skill_file": ".agents/skills/web-content-clarity/SKILL.md",
+      "purpose": "Improve web interface clarity and reduce unnecessary visual or textual complexity.",
+      "capabilities": "Interface copy, labels, icon use, visual hierarchy, information density, status and action clarity, and accessibility-preserving simplification.",
+      "source": "Independent synthesis informed by pinned upstream repositories; no upstream passages, examples, code, assets, or datasets were copied.",
+      "provenance": ".agents/skills/web-content-clarity/SOURCES-AND-ATTRIBUTION.md",
+      "license": "MIT for repository-distributed skill content; sources with unclear repository licenses were excluded from synthesis and retain unresolved external rights.",
+      "approval_status": "APPROVED",
+      "host_scope": "CODEX_COMPATIBLE_AGENTS_ONLY",
+      "limitations": "This skill does not replace typography, color, or responsive-layout review and should preserve project-specific copy and product requirements.",
+      "dependencies": "No required package or network dependency; browser tooling is optional for verification."
+    },
+    {
+      "name": "project-evidence-documentation",
+      "directory": ".agents/skills/project-evidence-documentation",
+      "skill_file": ".agents/skills/project-evidence-documentation/SKILL.md",
+      "purpose": "Maintain evidence-based project documentation synchronized with repository work.",
+      "capabilities": "Project context, requirements registers, implementation plans, architecture decisions, status changes, change logs, test evidence, and handoffs.",
+      "source": "Original AI-SKILLS repository content, separate from the five upstream-researched web skills.",
+      "provenance": "LICENSE plus repository content and project-evidence guidance; no standalone upstream source file is claimed.",
+      "license": "MIT for repository-distributed skill content under the repository root LICENSE.",
+      "approval_status": "APPROVED",
+      "host_scope": "CODEX_COMPATIBLE_AGENTS_ONLY",
+      "limitations": "It does not create or validate project-specific facts and must not claim approval, test, deployment, or implementation status without evidence.",
+      "dependencies": "Uses repository-relative project context templates and does not require an external package or network service."
+    }
+  ]
+}

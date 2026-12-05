@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "sample-skill",
+  "version": "0.1.0",
+  "description": "Demonstrates a harmless checklist workflow for packaging previews. Use only to inspect the Skills Engine preview; this fixture is not an approved or installable skill.",
+  "provenance": {
+    "kind": "first_party",
+    "record": "Test fixture authored for the Milestone 1 packaging preview; not a canonical library entry.",
+    "sources": [
+      "Local fixture content only."
+    ]
+  },
+  "approval": {
+    "status": "proposed",
+    "scope": "none",
+    "approvedHosts": []
+  },
+  "content": {
+    "algorithm": "sha256",
+    "sha256": "7b8c8849c2b04f3f62f88b5434888beabe952368d2c966544675824468e55e18"
+  },
+  "compatibility": {
+    "copilot": {
+      "status": "declared",
+      "surfaces": ["project skill directory"]
+    },
+    "codex": {
+      "status": "declared",
+      "surfaces": ["repository skill directory"]
+    }
+  },
+  "requiredCapabilities": [],
+  "dependencies": [],
+  "riskClassification": "low",
+  "lifecycleStatus": "proposed"
+}

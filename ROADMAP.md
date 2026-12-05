@@ -50,3 +50,61 @@ Status values: `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED`, `PASSED`, `PASSED_WITH_D
 - Deliverables: noncontroversial risk-cue reporting and owner-approval blocking infrastructure.
 - Evidence: Intelligence Engine tests verify the policy remains `NOT_ACTIVATED` and owner approval is required for sensitive cues.
 - Owner decision required: activate or reject a final risk-classification policy.
+
+## M18 Release Candidate Owner Review
+
+- Objective: identify the exact proposed release-candidate scope and prepare owner decisions before any commit.
+- Status: `BLOCKED_PENDING_OWNER_REVIEW`
+- Evidence: M17 verified installation and validation from an isolated dirty-candidate distribution snapshot; the current committed `main` still lacks the root `package.json`.
+- Owner decisions required: disposition of the proposed `read-only-change-review` sample; rights and provenance review; intended scope for optional and historical evidence; whether to include M18 review reports in a future source commit.
+- Authorization: `COMMIT_NOT_AUTHORIZED`. This milestone does not stage, commit, push, tag, or publish.
+- Reports: see `M18-END-TO-END-REPORT.md`, `M18-WORKTREE-CLASSIFICATION.md`, `M18-RELEASE-CANDIDATE-MANIFEST.md`, and `M18-EXCLUSION-MANIFEST.md`.
+
+## M19 Release Manifest Finalization
+
+- Objective: finalize an exact public payload and pre-commit validation package after applying the owner decisions.
+- Status: `PASSED_WITH_DOCUMENTED_LIMITATIONS`
+- Evidence: 242 included paths and 101 exclusions are listed in the exact M19 manifests; protected hashes match the M17 baseline; the isolated public payload passed offline installation, tests, checks, validation, and integrity verification.
+- Owner decisions applied: exclude `read-only-change-review` from the public payload while retaining it internally as proposed/unapproved; record the owner's original-content and MIT authority declaration without claiming legal clearance.
+- Historical evidence: M16-M19 reports remain internal and are excluded from the public payload. M18 review-only reports are recommended to remain internal; exact source-commit scope still requires explicit owner authorization.
+- Limitation: validation used a temporary snapshot of the dirty candidate, not a clean Git clone. The committed `main` revision still lacks the root `package.json`.
+- Authorization: `COMMIT_NOT_AUTHORIZED`. No staging, commit, push, tag, release, or publication occurred.
+- Reports: see `M19-END-TO-END-REPORT.md`, `M19-FINAL-RELEASE-MANIFEST.md`, `M19-FINAL-EXCLUSION-MANIFEST.md`, and `M19-PRE-COMMIT-VALIDATION.md`.
+
+## M20 Final Commit Scope Verification
+
+- Objective: reconcile the current worktree with the owner-confirmed M19 release scope and prepare an exact, hypothetical staging preview.
+- Status: `PASSED_WITH_DOCUMENTED_LIMITATIONS`
+- Evidence: all 242 included and 101 excluded M19 paths reconcile exactly with the pre-M20 worktree; the six protected hashes match; root package, lockfile, workspace, dependency, and required-script consistency checks pass.
+- Scope: all M16-M19 reports remain internal; the six M20 audit reports are separately classified as internal and excluded from the public payload. The current inventory is refreshed to account for those six additional audit files without changing M19's historical 242/101 counts.
+- Limitation: validation remains candidate-worktree evidence. The checked-out commit is still `4aabad73d690ba00c807f85aa42c94c84e1d4696`; a real clean clone of the uncommitted candidate has not been achieved.
+- Authorization: `COMMIT_NOT_AUTHORIZED`. No files are staged; no commit, push, tag, release, or publication is authorized or performed.
+- Internal M20 audit reports are retained in the candidate worktree and excluded from the public payload.
+
+## M21 Final Commit Review and Explicit Owner Authorization
+
+- Objective: inspect the exact 116-path staging preview, reconcile scope and protected content, and prepare a human-readable commit authorization request without mutating the Git index or history.
+- Status: `PASSED_WITH_DOCUMENTED_LIMITATIONS`
+- Evidence: M21 exact staging, scope reconciliation, protected-content verification, packaging consistency, and post-commit validation reports are present.
+- Scope: the M19 242-path included distribution and M20 107-path exclusion baseline remain reconciled; the six M21 reports are retained internally and excluded. All M16-M21 reports remain internal.
+- Protected content: five approved skill instruction hashes and the approved-skill record hash match the M20 evidence.
+- Limitation: no clean-clone validation of the uncommitted candidate is claimed; live host integration and independent legal clearance remain separate.
+- Authorization: `COMMIT_NOT_AUTHORIZED`. No files are staged; no commit, push, tag, release, or publication occurred.
+- Reports: see `M21-END-TO-END-REPORT.md`, `M21-EXACT-STAGING-REVIEW.md`, `M21-RELEASE-SCOPE-RECONCILIATION.md`, `M21-PROTECTED-CONTENT-VERIFICATION.md`, `M21-COMMIT-AUTHORIZATION-REQUEST.md`, and `M21-POST-COMMIT-VALIDATION-PLAN.md`.
+
+## M22 Public Release Content and Security Review
+
+- Objective: inspect all 116 proposed staging paths for public-release suitability, privacy, provenance, dependencies, and security claims.
+- Status: `BLOCKED_PENDING_REMEDIATION_OR_OWNER_DECISION`
+- Evidence: all 116 paths exist and belong to approved public manifest classes; all six protected hashes match; knowledge validation and workspace syntax checks pass; no high-confidence secret exposure was found.
+- Limitation: `node scripts/generate-release-integrity.mjs --check` reports `ROADMAP.md` mismatched, so release inventory remediation remains required. Live host integration, clean-clone validation, independent legal clearance, and production trust implementation remain outside M22 evidence.
+- Authorization: `COMMIT_NOT_AUTHORIZED`. M22 is read-only with respect to Git, staging, commits, pushes, tags, releases, and publication.
+- Internal reports: see `M22-PUBLIC-CONTENT-REVIEW.md`, `M22-SECRET-AND-PRIVACY-REVIEW.md`, `M22-SKILL-AND-PROVENANCE-REVIEW.md`, `M22-DEPENDENCY-AND-INSTALLATION-REVIEW.md`, `M22-SECURITY-CLAIMS-REVIEW.md`, `M22-RELEASE-SCOPE-RECONCILIATION.md`, `M22-OWNER-DECISIONS-REQUIRED.md`, and `M22-END-TO-END-REPORT.md`.
+
+## M23 v1.2.1 Release Candidate Implementation
+
+- Objective: remediate M22 integrity findings and prepare the exact v1.2.1 release candidate.
+- Status: `IN_PROGRESS`
+- Scope: preserve the existing published v1.2.0 release, approved distribution scope, exclusions, provenance declarations, and protected skill hashes.
+- Evidence: root package and manifest metadata identify the candidate as v1.2.1; the release generator will classify M16-M24 review evidence as internal.
+- Limitation: clean-clone reproducibility, exact staged scope, commit, remote synchronization, tag, and GitHub Release remain gates for the authorized workflow.

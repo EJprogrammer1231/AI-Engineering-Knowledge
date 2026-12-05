@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -29,12 +30,81 @@ test("first-time setup creates a project and project-local knowledge copy withou
         copilot: { detected: true },
         codex: { detected: false },
         claude: { detected: false }
+      },
+      providers: {
+        ollama: {
+          detected: true,
+          executable: "C:\\Ollama\\ollama.exe",
+          version: "0.40.21",
+          endpoint: "http://127.0.0.1:11434",
+          runtime: { reachable: true },
+          models: [{ name: "qwen3:4b" }]
+        }
       }
     });
     assert.equal(result.status, "SUCCEEDED");
     assert.equal(await readFile(path.join(workspace, "demo", "README.md"), "utf8"), "Keep existing README\n");
     assert.equal(await readFile(path.join(workspace, "demo", "AI-SKILLS", "00-core", "contract.md"), "utf8"), "# Contract\n");
     assert.equal(await readFile(path.join(workspace, "demo", "AGENTS.md"), "utf8").then((value) => value.includes("AI-SKILLS")), true);
+    const ollamaStatus = JSON.parse(await readFile(path.join(workspace, "demo", ".ai-skills", "ollama-status.json"), "utf8"));
+    assert.equal(ollamaStatus.provider, "ollama");
+    assert.equal(ollamaStatus.status, "API_REACHABLE");
+    assert.equal(ollamaStatus.models[0].name, "qwen3:4b");
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("AI-SKILLS setup copies only hash-validated public distribution files", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-distribution-copy-"));
+  const source = path.join(root, "source");
+  const workspace = path.join(root, "workspace");
+  const approvedPath = "00-core/contract.md";
+  const candidatePath = ".agents/skills/candidate/SKILL.md";
+  const runtimePath = ".ai-skills-brain/index.json";
+  const approvedContent = "# Contract\n";
+  const candidateContent = "# Unapproved candidate\n";
+  const runtimeContent = "{\"local\":true}\n";
+  const manifestPath = "06-audit/PUBLIC-DISTRIBUTION-MANIFEST-20261205.json";
+  await mkdir(path.join(source, "00-core"), { recursive: true });
+  await mkdir(path.join(source, ".agents", "skills", "candidate"), { recursive: true });
+  await mkdir(path.join(source, ".ai-skills-brain"), { recursive: true });
+  await mkdir(path.join(source, "06-audit"), { recursive: true });
+  await writeFile(path.join(source, approvedPath), approvedContent, "utf8");
+  await writeFile(path.join(source, candidatePath), candidateContent, "utf8");
+  await writeFile(path.join(source, runtimePath), runtimeContent, "utf8");
+  const rootMetadata = {
+    name: "AI-SKILLS",
+    public_distribution_manifest: manifestPath
+  };
+  await writeFile(path.join(source, "MANIFEST.json"), `${JSON.stringify(rootMetadata)}\n`, "utf8");
+  const hash = (content) => createHash("sha256").update(content).digest("hex");
+  const entries = [
+    { path: "MANIFEST.json", classification: "REQUIRED_PUBLIC_DISTRIBUTION", size_bytes: Buffer.byteLength(`${JSON.stringify(rootMetadata)}\n`), sha256: hash(`${JSON.stringify(rootMetadata)}\n`) },
+    { path: approvedPath, classification: "REQUIRED_PUBLIC_DISTRIBUTION", size_bytes: Buffer.byteLength(approvedContent), sha256: hash(approvedContent) },
+    { path: candidatePath, classification: "NEEDS_OWNER_REVIEW", size_bytes: Buffer.byteLength(candidateContent), sha256: null },
+    { path: runtimePath, classification: "EXCLUDE_PRIVATE_OR_RUNTIME", size_bytes: Buffer.byteLength(runtimeContent), sha256: null },
+    { path: manifestPath, classification: "REQUIRED_PUBLIC_DISTRIBUTION", size_bytes: null, sha256: null }
+  ];
+  await writeFile(path.join(source, manifestPath), `${JSON.stringify({ files: entries })}\n`, "utf8");
+  try {
+    const result = await setupWorkspace({
+      workspace,
+      projectName: "demo",
+      knowledgeSource: source
+    }, { confirm: true });
+    const destination = path.join(workspace, "demo", "AI-SKILLS");
+    assert.equal(result.status, "SUCCEEDED");
+    assert.equal(await readFile(path.join(destination, approvedPath), "utf8"), approvedContent);
+    await assert.rejects(readFile(path.join(destination, candidatePath)), { code: "ENOENT" });
+    await assert.rejects(readFile(path.join(destination, runtimePath)), { code: "ENOENT" });
+    await writeFile(path.join(source, approvedPath), "! Contract\n", "utf8");
+    await assert.rejects(setupWorkspace({
+      workspace,
+      projectName: "tampered",
+      knowledgeSource: source
+    }, { confirm: true }), /hash does not match/i);
+    await assert.rejects(readFile(path.join(workspace, "tampered", "README.md")), { code: "ENOENT" });
   } finally {
     await rm(root, { recursive: true, force: true });
   }

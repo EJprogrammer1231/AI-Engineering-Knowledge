@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai-skills:skill-metadata:1.0.0",
+  "title": "AI-SKILLS Engine Metadata v1",
+  "description": "Management metadata for one canonical Agent Skill package; never replaces SKILL.md instructions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "version",
+    "description",
+    "provenance",
+    "approval",
+    "content",
+    "compatibility",
+    "requiredCapabilities",
+    "dependencies",
+    "riskClassification",
+    "lifecycleStatus"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "record", "sources"],
+      "properties": {
+        "kind": {
+          "enum": ["first_party", "external_synthesis", "legacy_record"]
+        },
+        "record": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "scope", "approvedHosts"],
+      "properties": {
+        "status": {
+          "enum": ["discovered", "proposed", "validated", "approved", "released", "distributed", "suspended", "deprecated", "rejected", "revoked"]
+        },
+        "scope": {
+          "enum": ["none", "baseline", "host-limited", "project-local"]
+        },
+        "approvedHosts": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": ["copilot", "codex"]
+          }
+        },
+        "record": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "sha256"],
+      "properties": {
+        "algorithm": {
+          "const": "sha256"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["copilot", "codex"],
+      "properties": {
+        "copilot": {
+          "$ref": "#/$defs/hostCompatibility"
+        },
+        "codex": {
+          "$ref": "#/$defs/hostCompatibility"
+        }
+      }
+    },
+    "requiredCapabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "riskClassification": {
+      "enum": ["low", "moderate", "high", "critical"]
+    },
+    "lifecycleStatus": {
+      "enum": ["discovered", "proposed", "validated", "approved", "released", "distributed", "suspended", "deprecated", "rejected", "revoked", "retired"]
+    }
+  },
+  "$defs": {
+    "hostCompatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "surfaces"],
+      "properties": {
+        "status": {
+          "enum": ["declared", "tested", "not_tested", "unsupported"]
+        },
+        "surfaces": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

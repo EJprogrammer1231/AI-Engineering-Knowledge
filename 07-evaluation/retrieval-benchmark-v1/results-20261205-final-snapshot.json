@@ -1,0 +1,508 @@
+{
+  "datasetVersion": "1.0.0",
+  "datasetSha256": "4615195a03444a33e7f2c29e2ccc5eefcfb3d552456188f89443dd828a8cf628",
+  "runnerSha256": "62058b9ca5db3c2031cf10420bd0a825bf4ef9b7c73f396b41321d6797cbed9e",
+  "retrievalImplementationSha256": "f220462e966fb3a62eeea1dfe713c06ebd3d17056ca55cdc3c3140951ff04075",
+  "retrievalTestSha256": "47a101a67b16c3c861a15eee3e278f2bc2878b20451fc500c477868ab4e50c73",
+  "gitHead": "4aabad73d690ba00c807f85aa42c94c84e1d4696",
+  "generatedAt": "2026-12-05T16:07:46.148Z",
+  "runtime": {
+    "nodeVersion": "v24.21.0",
+    "platform": "win32",
+    "collationLocale": "en-PH"
+  },
+  "corpus": {
+    "includeRoots": [
+      "00-core",
+      "01-universal-skills",
+      "02-specialized-skills",
+      "03-technology-adapters",
+      "04-agent-adapters",
+      "09-shared-knowledge",
+      "10-workflows",
+      "11-templates"
+    ],
+    "nodeCount": 49,
+    "graphEdgeCount": 443,
+    "indexVersion": 2,
+    "sourceSnapshotSha256": "83c34ced06fe39830fab974f49d3155dffdbca236be83d15f8d19e180590b32b",
+    "sourceHashes": [
+      {
+        "path": "00-core/brain-operating-contract.md",
+        "sha256": "a028b1a8f239c9dd6b2dc9b04d287b23e76500ae26e2e6758a01e9673ac49910"
+      },
+      {
+        "path": "00-core/knowledge-lifecycle-and-retrieval.md",
+        "sha256": "5ef319f56c7f731dba956d3ab7481f3254b8fe57c2b6f57f7adc4f51b63f9686"
+      },
+      {
+        "path": "00-core/skill-selection-and-routing.md",
+        "sha256": "a6dea091ae53d5fcfe6b7c3e29bb27b95fbd614a958323b9f55122e099a849b5"
+      },
+      {
+        "path": "01-universal-skills/engineering-experience-capture.md",
+        "sha256": "f26451a57634fa9b433415a448583486acf4c2261ad2f63381ad40908743a817"
+      },
+      {
+        "path": "01-universal-skills/knowledge-freshness-and-invalidation.md",
+        "sha256": "d140cf045dbf5944db5436fc3847274b4e0afaa0f4db64e112ef6f7273e688ad"
+      },
+      {
+        "path": "01-universal-skills/knowledge-retrieval-and-token-efficiency.md",
+        "sha256": "aed64ca205c4bcd91a91eebee5e84cb8d86ff3d802324fb696eb4cbdb86337a6"
+      },
+      {
+        "path": "01-universal-skills/persistent-project-memory.md",
+        "sha256": "84a30dd72df01a1abf53b04952f360690a4b0d27b80c17c1d5e16c3e7c4044ce"
+      },
+      {
+        "path": "01-universal-skills/temporary-to-durable-learning.md",
+        "sha256": "a85a0096f6d266d3b3fef31c4b7b6dacd6e84661e85340f777678c7ee65a252b"
+      },
+      {
+        "path": "02-specialized-skills/client-discovery-and-business-analysis.md",
+        "sha256": "299b312ca1cf3833f826b5960292fbf1f8cec0cb3a43939e9a90dd972e2976e0"
+      },
+      {
+        "path": "02-specialized-skills/frontend-consistency-and-ui-ux.md",
+        "sha256": "58b066e3006adbe5eedd8a6a3b4d97e6591e8b93e9d55b29e7c3d8688789323d"
+      },
+      {
+        "path": "02-specialized-skills/production-deployment-and-operations.md",
+        "sha256": "d10c372314779d26392d30b12f86b17d4abadfa6e6d7bd09d1cd22281ebda7ca"
+      },
+      {
+        "path": "02-specialized-skills/proposal-and-scope-management.md",
+        "sha256": "c4c534e8811071cee78f7f0f83d156db91befcf922659bf7747dcf6b5c46160f"
+      },
+      {
+        "path": "02-specialized-skills/requirements-intelligence-and-gap-analysis.md",
+        "sha256": "c04e816ce287715ed862a0b38a0dc6f38814cc4aa8beaebdebed81626a4a6f1a"
+      },
+      {
+        "path": "02-specialized-skills/sdlc-and-change-management.md",
+        "sha256": "88eeb6ffaa02439a71e3dcfd3657a27c0cb3c99b89c18e6319de03e05b936999"
+      },
+      {
+        "path": "02-specialized-skills/security-engineering.md",
+        "sha256": "10e63b1817989ea6b40a1521fc919cbe592726b409071d88d3e66e5e36fa375a"
+      },
+      {
+        "path": "02-specialized-skills/solution-expansion-and-feature-prioritization.md",
+        "sha256": "304fa1379fc19f047661cf4d8e95270d0f86035f3682ca17a14e9831b291e3d3"
+      },
+      {
+        "path": "02-specialized-skills/system-design-and-architecture.md",
+        "sha256": "df72717009379f08f676c67f99c1a2af1aa4cfc8c03e8a68290b889e3893f9e0"
+      },
+      {
+        "path": "02-specialized-skills/testing-and-verification.md",
+        "sha256": "a5a349fcd163ea3c317a1603129281bd3155dc1411a3d58b12fc74e972861f0f"
+      },
+      {
+        "path": "03-technology-adapters/README.md",
+        "sha256": "f21d461cfd3f6bfde7e9c8c7593bf5e1ffc2677d73b1763c6a147a25cd128710"
+      },
+      {
+        "path": "03-technology-adapters/deployment/deployment.md",
+        "sha256": "631ab7c8dc1d8b755fc631256e5985327921a0aa406425d654d3291bc7d93ae3"
+      },
+      {
+        "path": "03-technology-adapters/javascript/javascript.md",
+        "sha256": "b7fc0e7f2fc71419d90ac5c35b22969b9c9882f84aa7293b41d533cb127cf82a"
+      },
+      {
+        "path": "03-technology-adapters/mongodb/mongodb.md",
+        "sha256": "fb22c15184101350393684829eb4a58c413f86d3f4b1139cc71314eecc89e088"
+      },
+      {
+        "path": "03-technology-adapters/node-express/node-express.md",
+        "sha256": "e9f07556e9b101a260fda230bde94f72da150657176150260559d5efc7290613"
+      },
+      {
+        "path": "03-technology-adapters/react/react.md",
+        "sha256": "e91a2c9734fa092264fc860d3f231e5496051d9b7223804aedd60d1326359428"
+      },
+      {
+        "path": "04-agent-adapters/agent-integration-contract.md",
+        "sha256": "0a91d77dfcb368fabb0e42dc4e1e29cc53bb44509350bdf808eab245c44c7479"
+      },
+      {
+        "path": "04-agent-adapters/codex/README.md",
+        "sha256": "fd204a82b3aabfe002b96c3c8c416b59bfcf7d543d68e189390e6fffc001278e"
+      },
+      {
+        "path": "04-agent-adapters/other-agents/README.md",
+        "sha256": "48636e615ccb5758f9be683010ee3b90cb3066006ac6f112e76bd77ebc232ca5"
+      },
+      {
+        "path": "04-agent-adapters/provider-event-contract.md",
+        "sha256": "3df4a2eb6c499345a968ac0bd4a824ea9ff9b053a8c176bab713447c33f949cb"
+      },
+      {
+        "path": "04-agent-adapters/vscode-agents/README.md",
+        "sha256": "8ba309fe1ac00490393dad9a29135abfbb899cc5d20212ea3c594d0396571fdf"
+      },
+      {
+        "path": "04-agent-adapters/vscode-agents/knowledge-updater-integration.md",
+        "sha256": "7d90f26857a7a65c6b018b7a2d9092071aefac7076c7dd9b616a6f53584d9977"
+      },
+      {
+        "path": "09-shared-knowledge/skill-index.md",
+        "sha256": "52adc2194c2d8955ed9e7547c2dfefa730cb0d7109d9d2f2ea21f83b7481efc9"
+      },
+      {
+        "path": "09-shared-knowledge/skill-metadata-template.md",
+        "sha256": "43b021192603bf85c7b9e0dc613ef7dcc18afcb526cfd7367f76a90ca2d88519"
+      },
+      {
+        "path": "10-workflows/approved-requirements-to-implementation.md",
+        "sha256": "5c2572882616233930b23496e01ccec20b930ac8e83228af62644cafc9a95298"
+      },
+      {
+        "path": "10-workflows/bug-investigation-workflow.md",
+        "sha256": "7bd1937e283bc10a4a40c808bc239c98b50335636ab4c0ebc9b302c9c997b1d0"
+      },
+      {
+        "path": "10-workflows/change-request-and-scope-review.md",
+        "sha256": "9151d72a56594c59797b9914e76870b546d5481ddae3d0b6ced75c37a2dfdd8b"
+      },
+      {
+        "path": "10-workflows/client-to-system-proposal.md",
+        "sha256": "a743ea80b805c31ac8df0f697a2891e39b3bed6b23df6883cbb8402d141dafde"
+      },
+      {
+        "path": "10-workflows/feature-development-workflow.md",
+        "sha256": "2dbad785fe90ccdeff8ba81af26b5e9c38f7d2f52d6734d0bdf929cee98baf96"
+      },
+      {
+        "path": "10-workflows/new-project-workflow.md",
+        "sha256": "1301ef1ed0ffbdc69bb65ed78be717dd07e5487dce691f5740182d12c0bd618e"
+      },
+      {
+        "path": "10-workflows/release-and-deployment-workflow.md",
+        "sha256": "d77ae390d1d69d77bd09382ddbfdcb04471b39cb180688d1102e02de97d0ed1f"
+      },
+      {
+        "path": "10-workflows/security-review-workflow.md",
+        "sha256": "842cb403f87300b9365ce22cf5e29686659ca4ee9941175819055abcbb91e669"
+      },
+      {
+        "path": "11-templates/acceptance-criteria-template.md",
+        "sha256": "8f3105d00f9ae88716f444562c717034fbe16cf1a99962c40351cfa00edb7ad2"
+      },
+      {
+        "path": "11-templates/architecture-decision-template.md",
+        "sha256": "b163d6b1736124c5f69c6a64be02e9a8124b5a634cfa7af5d37027d2c31944c8"
+      },
+      {
+        "path": "11-templates/client-discovery-template.md",
+        "sha256": "ca27ee7018f18601b3a0676cd76027b07a7898009812ee250a8e5625eea62554"
+      },
+      {
+        "path": "11-templates/experience-record-template.md",
+        "sha256": "4ba4c32353e1e6ca4296325688fde887122882865bdd31638c65d5483247c17d"
+      },
+      {
+        "path": "11-templates/project-brief-template.md",
+        "sha256": "a135c2b0f8f2c4bba5f03cefdc8f2eb5f00d867bd8ddb8974f42e879dd5a13f5"
+      },
+      {
+        "path": "11-templates/requirements-register-template.md",
+        "sha256": "f26360a061d07235ffa693d75961c6d6cd867bc0d55f23264a841ddb7ef161b3"
+      },
+      {
+        "path": "11-templates/review-checklist-template.md",
+        "sha256": "bca10ba0054ef218902b6dc10a23e4972bffc220a5b5c5c872ebbf0b928a26b3"
+      },
+      {
+        "path": "11-templates/skill-template.md",
+        "sha256": "c6708a0933680f502975ecddb0b7c3d18bcf47e4b2865c76582ef1ee15fd7f2e"
+      },
+      {
+        "path": "11-templates/system-proposal-template.md",
+        "sha256": "b2b81c6336a09497d02c3aff1c3e7899a278e0d7abb3f5fa9445c971f1fdfc99"
+      }
+    ]
+  },
+  "configuration": {
+    "limit": 5,
+    "includeGraph": true,
+    "maxContextChars": 6000,
+    "projectContext": "",
+    "queryEnhancement": "",
+    "semanticRetrieval": "disabled; no embedding model or provider is configured",
+    "ranking": "Unmodified knowledge-brain search implementation; lexical scoring uses document terms and indexed body chunks. Graph-related context remains enabled but only direct ranked skills count toward top-five relevance metrics.",
+    "precisionAt5": "Relevant direct results in the first five divided by 5.",
+    "recallAt5": "Relevant direct results in the first five divided by the number of judged relevant sources.",
+    "mrr": "Reciprocal rank of the first relevant direct result; 0 when none is found.",
+    "irrelevantResultRate": "Non-relevant returned direct results divided by all returned direct results, aggregated over scored queries.",
+    "duplicateRate": "Repeated direct-result source paths divided by all returned direct results, aggregated over scored queries.",
+    "duplicateDeliveredRate": "Repeated source paths across direct results and graph-related context divided by all such delivered sources, aggregated over scored queries.",
+    "staleSourceCount": "Unique retrieved source paths rebuilt during search or whose returned provenance hash differs from the frozen source snapshot.",
+    "contextSize": "Characters in the complete returned context, including graph context, measured for all queries.",
+    "latency": "The retrieval API latencyMs per query; model calls are disabled. The runner reports all-query and scored-query means, median, and maximum.",
+    "freshTemporaryIndex": true,
+    "embeddingModel": null,
+    "semanticProviderCalls": 0,
+    "retrievalModes": [
+      "lexical",
+      "graph"
+    ]
+  },
+  "perCategory": [
+    {
+      "id": "javascript-fundamentals",
+      "category": "JavaScript fundamentals",
+      "scored": true,
+      "coverageProbe": false,
+      "coverageGap": null,
+      "retrievedPaths": [
+        "03-technology-adapters/javascript/javascript.md",
+        "03-technology-adapters/react/react.md",
+        "04-agent-adapters/provider-event-contract.md"
+      ],
+      "deliveredPaths": [
+        "03-technology-adapters/javascript/javascript.md",
+        "03-technology-adapters/react/react.md",
+        "04-agent-adapters/provider-event-contract.md"
+      ],
+      "duplicateDeliveredPaths": [],
+      "retrievedRelevantPaths": [
+        "03-technology-adapters/javascript/javascript.md"
+      ],
+      "metrics": {
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "mrr": 1,
+        "irrelevantResultRate": 0.6666666666666666,
+        "duplicateRate": 0,
+        "duplicateDeliveredRate": 0
+      },
+      "contextChars": 1686,
+      "latencyMs": 33,
+      "semanticStatus": "lexical-fallback",
+      "graphRelatedPaths": []
+    },
+    {
+      "id": "input-validation-security",
+      "category": "Input validation and security",
+      "scored": true,
+      "coverageProbe": false,
+      "coverageGap": null,
+      "retrievedPaths": [
+        "02-specialized-skills/security-engineering.md",
+        "03-technology-adapters/node-express/node-express.md",
+        "02-specialized-skills/testing-and-verification.md",
+        "10-workflows/security-review-workflow.md",
+        "02-specialized-skills/system-design-and-architecture.md"
+      ],
+      "deliveredPaths": [
+        "02-specialized-skills/security-engineering.md",
+        "03-technology-adapters/node-express/node-express.md",
+        "02-specialized-skills/testing-and-verification.md",
+        "10-workflows/security-review-workflow.md",
+        "02-specialized-skills/system-design-and-architecture.md"
+      ],
+      "duplicateDeliveredPaths": [],
+      "retrievedRelevantPaths": [
+        "02-specialized-skills/security-engineering.md"
+      ],
+      "metrics": {
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "mrr": 1,
+        "irrelevantResultRate": 0.8,
+        "duplicateRate": 0,
+        "duplicateDeliveredRate": 0
+      },
+      "contextChars": 3309,
+      "latencyMs": 23,
+      "semanticStatus": "lexical-fallback",
+      "graphRelatedPaths": []
+    },
+    {
+      "id": "automated-testing",
+      "category": "Automated testing",
+      "scored": true,
+      "coverageProbe": false,
+      "coverageGap": null,
+      "retrievedPaths": [
+        "02-specialized-skills/testing-and-verification.md",
+        "00-core/skill-selection-and-routing.md",
+        "02-specialized-skills/security-engineering.md",
+        "04-agent-adapters/agent-integration-contract.md"
+      ],
+      "deliveredPaths": [
+        "02-specialized-skills/testing-and-verification.md",
+        "00-core/skill-selection-and-routing.md",
+        "02-specialized-skills/security-engineering.md",
+        "04-agent-adapters/agent-integration-contract.md"
+      ],
+      "duplicateDeliveredPaths": [],
+      "retrievedRelevantPaths": [
+        "02-specialized-skills/testing-and-verification.md"
+      ],
+      "metrics": {
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "mrr": 1,
+        "irrelevantResultRate": 0.75,
+        "duplicateRate": 0,
+        "duplicateDeliveredRate": 0
+      },
+      "contextChars": 2209,
+      "latencyMs": 22,
+      "semanticStatus": "lexical-fallback",
+      "graphRelatedPaths": []
+    },
+    {
+      "id": "monetary-arithmetic-coverage",
+      "category": "Monetary arithmetic",
+      "scored": false,
+      "coverageProbe": true,
+      "coverageGap": "No inspected canonical source provides reusable JavaScript monetary-arithmetic guidance covering the queried topics.",
+      "retrievedPaths": [],
+      "deliveredPaths": [],
+      "duplicateDeliveredPaths": [],
+      "retrievedRelevantPaths": [],
+      "metrics": null,
+      "contextChars": 0,
+      "latencyMs": 22,
+      "semanticStatus": "lexical-fallback",
+      "graphRelatedPaths": []
+    },
+    {
+      "id": "react-frontend",
+      "category": "React and frontend engineering",
+      "scored": true,
+      "coverageProbe": false,
+      "coverageGap": null,
+      "retrievedPaths": [
+        "03-technology-adapters/react/react.md",
+        "02-specialized-skills/frontend-consistency-and-ui-ux.md",
+        "03-technology-adapters/javascript/javascript.md",
+        "11-templates/review-checklist-template.md"
+      ],
+      "deliveredPaths": [
+        "03-technology-adapters/react/react.md",
+        "02-specialized-skills/frontend-consistency-and-ui-ux.md",
+        "03-technology-adapters/javascript/javascript.md",
+        "11-templates/review-checklist-template.md"
+      ],
+      "duplicateDeliveredPaths": [],
+      "retrievedRelevantPaths": [
+        "03-technology-adapters/react/react.md"
+      ],
+      "metrics": {
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "mrr": 1,
+        "irrelevantResultRate": 0.75,
+        "duplicateRate": 0,
+        "duplicateDeliveredRate": 0
+      },
+      "contextChars": 2596,
+      "latencyMs": 22,
+      "semanticStatus": "lexical-fallback",
+      "graphRelatedPaths": []
+    },
+    {
+      "id": "backend-api-engineering",
+      "category": "Backend/API engineering",
+      "scored": true,
+      "coverageProbe": false,
+      "coverageGap": null,
+      "retrievedPaths": [
+        "03-technology-adapters/node-express/node-express.md"
+      ],
+      "deliveredPaths": [
+        "03-technology-adapters/node-express/node-express.md"
+      ],
+      "duplicateDeliveredPaths": [],
+      "retrievedRelevantPaths": [
+        "03-technology-adapters/node-express/node-express.md"
+      ],
+      "metrics": {
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "mrr": 1,
+        "irrelevantResultRate": 0,
+        "duplicateRate": 0,
+        "duplicateDeliveredRate": 0
+      },
+      "contextChars": 665,
+      "latencyMs": 21,
+      "semanticStatus": "lexical-fallback",
+      "graphRelatedPaths": []
+    },
+    {
+      "id": "project-architecture-tooling",
+      "category": "Project architecture and tooling",
+      "scored": true,
+      "coverageProbe": false,
+      "coverageGap": null,
+      "retrievedPaths": [
+        "02-specialized-skills/system-design-and-architecture.md",
+        "00-core/skill-selection-and-routing.md",
+        "00-core/brain-operating-contract.md",
+        "03-technology-adapters/javascript/javascript.md",
+        "03-technology-adapters/node-express/node-express.md"
+      ],
+      "deliveredPaths": [
+        "02-specialized-skills/system-design-and-architecture.md",
+        "00-core/skill-selection-and-routing.md",
+        "00-core/brain-operating-contract.md",
+        "03-technology-adapters/javascript/javascript.md",
+        "03-technology-adapters/node-express/node-express.md",
+        "09-shared-knowledge/skill-index.md",
+        "10-workflows/new-project-workflow.md",
+        "02-specialized-skills/requirements-intelligence-and-gap-analysis.md",
+        "02-specialized-skills/frontend-consistency-and-ui-ux.md"
+      ],
+      "duplicateDeliveredPaths": [],
+      "retrievedRelevantPaths": [
+        "02-specialized-skills/system-design-and-architecture.md",
+        "00-core/skill-selection-and-routing.md"
+      ],
+      "metrics": {
+        "precisionAt5": 0.4,
+        "recallAt5": 1,
+        "mrr": 1,
+        "irrelevantResultRate": 0.6,
+        "duplicateRate": 0,
+        "duplicateDeliveredRate": 0
+      },
+      "contextChars": 5245,
+      "latencyMs": 23,
+      "semanticStatus": "lexical-fallback",
+      "graphRelatedPaths": [
+        "09-shared-knowledge/skill-index.md",
+        "10-workflows/new-project-workflow.md",
+        "02-specialized-skills/requirements-intelligence-and-gap-analysis.md",
+        "02-specialized-skills/frontend-consistency-and-ui-ux.md"
+      ]
+    }
+  ],
+  "aggregate": {
+    "scoredCategoryCount": 6,
+    "coverageProbeCount": 1,
+    "precisionAt5": 0.2333333333333333,
+    "recallAt5": 1,
+    "mrr": 1,
+    "irrelevantResultRate": 0.6818181818181818,
+    "duplicateRate": 0,
+    "duplicateDeliveredSourceCount": 0,
+    "duplicateDeliveredRate": 0,
+    "meanScoredQueryContextChars": 2618.3333333333335,
+    "maxScoredQueryContextChars": 5245,
+    "staleSourceCount": 0,
+    "staleSourcePaths": [],
+    "meanContextChars": 2244.285714285714,
+    "maxContextChars": 5245,
+    "meanLatencyMs": 23.714285714285715,
+    "medianLatencyMs": 22,
+    "maxLatencyMs": 33,
+    "meanScoredQueryLatencyMs": 24
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "version": "1.0.0",
+  "createdOn": "2026-12-05",
+  "purpose": "New lexical retrieval baseline for canonical AI-SKILLS content; not a reconstruction or replacement of the unrecoverable historical benchmark.",
+  "judgmentPolicy": {
+    "frozenBeforeEvaluation": true,
+    "basis": "Judgments were made by inspecting the named canonical Markdown sources before running this dataset.",
+    "relevanceRule": "A source is relevant only when its inspected content directly supports the central task and at least two named concepts in the query, or is the direct primary adapter explicitly requested. Keyword overlap and broad topical association alone do not qualify.",
+    "scope": "Gold labels are restricted to approved canonical Markdown roots listed in corpus.includeRoots. Candidate Agent Skills under .agents/skills are excluded from the benchmark corpus.",
+    "limitations": "Judgments are transparent source-based task labels, not independently owner-reviewed or historical labels. The monetary-arithmetic query is a coverage probe and is excluded from ranking metrics because no directly relevant canonical source exists."
+  },
+  "corpus": {
+    "includeRoots": [
+      "00-core",
+      "01-universal-skills",
+      "02-specialized-skills",
+      "03-technology-adapters",
+      "04-agent-adapters",
+      "09-shared-knowledge",
+      "10-workflows",
+      "11-templates"
+    ],
+    "excludeRoots": [
+      ".agents/skills",
+      "05-project-context",
+      "06-audit",
+      "07-evaluation",
+      "12-archive",
+      "universal-installer",
+      "knowledge-updater",
+      "intelligence-engine",
+      "project-bootstrap"
+    ],
+    "sourceHashAlgorithm": "SHA-256",
+    "snapshotDefinition": "SHA-256 over sorted UTF-8 lines of relativePath<TAB>sourceSha256<LF> for every source accepted into the temporary canonical-only index."
+  },
+  "evaluation": {
+    "limit": 5,
+    "includeGraph": true,
+    "maxContextChars": 6000,
+    "projectContext": "",
+    "queryEnhancement": "",
+    "semanticRetrieval": "disabled; no embedding model or provider is configured",
+    "ranking": "Unmodified knowledge-brain search implementation; lexical scoring uses document terms and indexed body chunks. Graph-related context remains enabled but only direct ranked skills count toward top-five relevance metrics.",
+    "precisionAt5": "Relevant direct results in the first five divided by 5.",
+    "recallAt5": "Relevant direct results in the first five divided by the number of judged relevant sources.",
+    "mrr": "Reciprocal rank of the first relevant direct result; 0 when none is found.",
+    "irrelevantResultRate": "Non-relevant returned direct results divided by all returned direct results, aggregated over scored queries.",
+    "duplicateRate": "Repeated direct-result source paths divided by all returned direct results, aggregated over scored queries.",
+    "duplicateDeliveredRate": "Repeated source paths across direct results and graph-related context divided by all such delivered sources, aggregated over scored queries.",
+    "staleSourceCount": "Unique retrieved source paths rebuilt during search or whose returned provenance hash differs from the frozen source snapshot.",
+    "contextSize": "Characters in the complete returned context, including graph context, measured for all queries.",
+    "latency": "The retrieval API latencyMs per query; model calls are disabled. The runner reports all-query and scored-query means, median, and maximum."
+  },
+  "queries": [
+    {
+      "id": "javascript-fundamentals",
+      "category": "JavaScript fundamentals",
+      "query": "In a JavaScript codebase, what adapter guidance covers module-system conventions, rejected promises, and null, empty, or failure-path tests?",
+      "coverageProbe": false,
+      "relevantSources": [
+        {
+          "path": "03-technology-adapters/javascript/javascript.md",
+          "sha256": "b7fc0e7f2fc71419d90ac5c35b22969b9c9882f84aa7293b41d533cb127cf82a",
+          "section": "JavaScript Adapter",
+          "evidence": "Understand asynchronous behavior and handle rejected promises. Test edge cases, null/undefined values, empty collections, and failure paths.",
+          "rationale": "This is the direct JavaScript adapter and explicitly covers async failures and the requested edge cases."
+        }
+      ]
+    },
+    {
+      "id": "input-validation-security",
+      "category": "Input validation and security",
+      "query": "At application trust boundaries, what security baseline covers untrusted-input normalization, least privilege, server-side authorization, and secret handling?",
+      "coverageProbe": false,
+      "relevantSources": [
+        {
+          "path": "02-specialized-skills/security-engineering.md",
+          "sha256": "10e63b1817989ea6b40a1521fc919cbe592726b409071d88d3e66e5e36fa375a",
+          "section": "Baseline",
+          "evidence": "Use least privilege and deny by default. Authenticate identity and authorize every protected server-side action. Validate and normalize untrusted input at boundaries. Keep secrets in environment/secret management, not source control or logs.",
+          "rationale": "The source directly addresses all four named security controls."
+        }
+      ]
+    },
+    {
+      "id": "automated-testing",
+      "category": "Automated testing",
+      "query": "Which verification practices distinguish unit, integration, and end-to-end testing, and require recording actual commands and outcomes?",
+      "coverageProbe": false,
+      "relevantSources": [
+        {
+          "path": "02-specialized-skills/testing-and-verification.md",
+          "sha256": "a5a349fcd163ea3c317a1603129281bd3155dc1411a3d58b12fc74e972861f0f",
+          "section": "Test pyramid; Report",
+          "evidence": "Use focused unit tests for business logic, integration tests for component boundaries and data flows, and end-to-end tests for critical user journeys. For each check, record exact command or method, whether it actually ran, pass/fail/blocked, relevant output, and known limitations.",
+          "rationale": "The source explicitly defines the three test levels and evidence-reporting requirements."
+        }
+      ]
+    },
+    {
+      "id": "monetary-arithmetic-coverage",
+      "category": "Monetary arithmetic",
+      "query": "What canonical JavaScript guidance explains floating-point limits, integer minor-unit arithmetic, decimal libraries, currency precision, and rounding rules for money?",
+      "coverageProbe": true,
+      "relevantSources": [],
+      "coverageGap": "No inspected canonical source provides reusable JavaScript monetary-arithmetic guidance covering the queried topics.",
+      "nearestInsufficientSources": [
+        {
+          "path": "02-specialized-skills/security-engineering.md",
+          "sha256": "10e63b1817989ea6b40a1521fc919cbe592726b409071d88d3e66e5e36fa375a",
+          "section": "Payments",
+          "evidence": "validate amount/currency/order status server-side",
+          "rationale": "This payment-integration advice concerns validating transaction data; it does not explain arithmetic representation, precision, libraries, currency scales, or rounding."
+        }
+      ]
+    },
+    {
+      "id": "react-frontend",
+      "category": "React and frontend engineering",
+      "query": "What React adapter guidance covers stable list keys, minimal state, effect cleanup, and loading, empty, or error states?",
+      "coverageProbe": false,
+      "relevantSources": [
+        {
+          "path": "03-technology-adapters/react/react.md",
+          "sha256": "e91a2c9734fa092264fc860d3f231e5496051d9b7223804aedd60d1326359428",
+          "section": "React Adapter",
+          "evidence": "Use stable keys for rendered lists. Keep state minimal and derived values derived where practical. Clean up effects when subscriptions or external resources require it. Handle loading, empty, error, and success states.",
+          "rationale": "This is the direct React adapter and covers each requested component-state concern."
+        }
+      ]
+    },
+    {
+      "id": "backend-api-engineering",
+      "category": "Backend/API engineering",
+      "query": "In a Node.js and Express API, where should request body, params, and query validation happen, and what middleware, async-error, and request-limit practices apply?",
+      "coverageProbe": false,
+      "relevantSources": [
+        {
+          "path": "03-technology-adapters/node-express/node-express.md",
+          "sha256": "e9f07556e9b101a260fda230bde94f72da150657176150260559d5efc7290613",
+          "section": "Node.js and Express Adapter",
+          "evidence": "Inspect Node version, package scripts, middleware order, and module system. Validate request body, params, and query values at API boundaries. Handle async errors, shutdown signals, and resource cleanup.",
+          "rationale": "This is the direct Node.js/Express adapter and directly addresses the requested API-boundary and middleware concerns."
+        }
+      ]
+    },
+    {
+      "id": "project-architecture-tooling",
+      "category": "Project architecture and tooling",
+      "query": "When planning a new system, which guidance should be selected and how should requirements, design trade-offs, module/API boundaries, data ownership, failure handling, and ADRs be assessed?",
+      "coverageProbe": false,
+      "relevantSources": [
+        {
+          "path": "02-specialized-skills/system-design-and-architecture.md",
+          "sha256": "df72717009379f08f676c67f99c1a2af1aa4cfc8c03e8a68290b889e3893f9e0",
+          "section": "Workflow",
+          "evidence": "Compare architecture options against complexity, delivery time, reliability, security, maintainability, and cost. Define module boundaries, API contracts, data ownership, error behavior, and observability. Record important decisions as ADRs.",
+          "rationale": "The source directly covers architecture trade-offs, module/API/data boundaries, error behavior, and ADRs."
+        },
+        {
+          "path": "00-core/skill-selection-and-routing.md",
+          "sha256": "a6dea091ae53d5fcfe6b7c3e29bb27b95fbd614a958323b9f55122e099a849b5",
+          "section": "Task signal; Selection rules",
+          "evidence": "New product, system, or major design | system-design-and-architecture.md, client discovery, requirements gap analysis. Select by actual task, not by filename count.",
+          "rationale": "The routing table identifies the architecture guidance to load for a new system or major design."
+        }
+      ]
+    }
+  ]
+}

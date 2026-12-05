@@ -9,6 +9,6 @@
   },
   "scripts": {
     "test": "node --test",
-    "check": "node --check src/discover-agents.mjs && node --check src/verify-agents.mjs && node --check src/setup.mjs && node --check src/sync.mjs && node --check src/cli.mjs"
+    "check": "node --check src/discover-agents.mjs && node --check src/verify-agents.mjs && node --check src/ollama-adapter.mjs && node --check src/knowledge-brain.mjs && node --check src/setup.mjs && node --check src/sync.mjs && node --check src/cli.mjs"
   }
 }

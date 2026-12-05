@@ -1,6 +1,11 @@
 ---
 name: project-evidence-documentation
 description: Keep project documentation accurate, evidence-based, and synchronized with repository work. Use when starting a project, creating implementation plans, recording architecture decisions, completing features, changing requirements, or updating project status.
+license: MIT
+metadata:
+  approval_status: APPROVED
+  host_scope: CODEX_COMPATIBLE_AGENTS_ONLY
+  provenance: ../../../06-audit/APPROVED-CODEX-SKILLS-20261206.json
 ---
 
 # Project Evidence Documentation

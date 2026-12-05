@@ -6,9 +6,8 @@
       "args": ["knowledge-updater/src/mcp-server.mjs"],
       "tools": [
         "search_knowledge",
-        "capture_verified_knowledge",
-        "capture_provider_event",
-        "rollback_knowledge_update"
+        "brain_search",
+        "brain_status"
       ]
     }
   }

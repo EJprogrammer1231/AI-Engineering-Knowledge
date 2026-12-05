@@ -57,6 +57,12 @@ async function findMarkdownFiles(relativeDirectory = "") {
 }
 
 const manifest = await readJson("MANIFEST.json");
+const distributionManifest = manifest?.public_distribution_manifest
+  ? await readJson(manifest.public_distribution_manifest)
+  : null;
+const distributionClassByPath = new Map((distributionManifest?.files || []).map((entry) => [entry.path, entry.classification]));
+const candidateSkillPaths = new Set(manifest?.candidate_agent_skills || []);
+const approvedCodexOnlySkillPaths = new Set(manifest?.approved_codex_only_agent_skills || []);
 const indexText = await readFile(path.join(root, "09-shared-knowledge/skill-index.md"), "utf8");
 const changelog = await readFile(path.join(root, "08-governance/changelog.md"), "utf8");
 const latestVersion = changelog.match(/^##\s+(Unreleased|\d+\.\d+\.\d+)\s*[-—–]/im)?.[1];
@@ -70,13 +76,23 @@ for (const relativePath of manifest?.root_files || []) {
   if (!await exists(relativePath)) errors.push(`MANIFEST.json: missing root file ${relativePath}.`);
 }
 
-for (const relativePath of [...(manifest?.agent_skills || []), ...(manifest?.candidate_agent_skills || [])]) {
+for (const relativePath of manifest?.agent_skills || []) {
   if (!await exists(relativePath)) errors.push(`MANIFEST.json: missing Agent Skill ${relativePath}.`);
+}
+for (const relativePath of manifest?.approved_codex_only_agent_skills || []) {
+  if (!await exists(relativePath)) errors.push(`MANIFEST.json: missing approved Codex-only Agent Skill ${relativePath}.`);
+}
+for (const relativePath of manifest?.candidate_agent_skills || []) {
+  if (!await exists(relativePath) && distributionClassByPath.get(relativePath) !== "NEEDS_OWNER_REVIEW") {
+    errors.push(`MANIFEST.json: missing candidate Agent Skill is not explicitly deferred for owner review: ${relativePath}.`);
+  }
 }
 
 const indexReferences = [...indexText.matchAll(/`([^`]+\.md)`/g)].map((match) => match[1]);
 for (const relativePath of new Set(indexReferences)) {
-  if (!await exists(relativePath)) errors.push(`09-shared-knowledge/skill-index.md: broken reference ${relativePath}.`);
+  if (!await exists(relativePath) && distributionClassByPath.get(relativePath) !== "NEEDS_OWNER_REVIEW") {
+    errors.push(`09-shared-knowledge/skill-index.md: broken reference ${relativePath}.`);
+  }
 }
 
 const markdownFiles = await findMarkdownFiles();
@@ -96,7 +112,9 @@ for (const sourcePath of markdownFiles) {
       continue;
     }
     const destination = path.posix.normalize(path.posix.join(path.posix.dirname(sourcePath), decoded));
-    if (!await exists(destination)) errors.push(`${sourcePath}: broken Markdown link ${target}.`);
+    if (!await exists(destination) && distributionClassByPath.get(destination) !== "NEEDS_OWNER_REVIEW") {
+      errors.push(`${sourcePath}: broken Markdown link ${target}.`);
+    }
   }
 }
 
@@ -112,6 +130,7 @@ for (const relativePath of manifest?.candidate_agent_skills || []) {
 const agentSkillFiles = await findAgentSkills();
 const declaredAgentSkills = new Set([
   ...(manifest?.agent_skills || []),
+  ...(manifest?.approved_codex_only_agent_skills || []),
   ...(manifest?.candidate_agent_skills || [])
 ]);
 for (const relativePath of agentSkillFiles) {
@@ -123,15 +142,57 @@ for (const relativePath of agentSkillFiles) {
     errors.push(`${relativePath}: missing or invalid Agent Skill name frontmatter.`);
   }
   if (!description) errors.push(`${relativePath}: missing Agent Skill description frontmatter.`);
+  if (approvedCodexOnlySkillPaths.has(relativePath)) {
+    const approvalStatus = frontmatter.match(/^  approval_status:\s*(.+?)\s*$/m)?.[1];
+    const hostScope = frontmatter.match(/^  host_scope:\s*(.+?)\s*$/m)?.[1];
+    const licenseName = frontmatter.match(/^license:\s*(.+?)\s*$/m)?.[1];
+    const provenance = frontmatter.match(/^  provenance:\s*(.+?)\s*$/m)?.[1];
+    if (approvalStatus !== "APPROVED") errors.push(`${relativePath}: approval_status metadata must be APPROVED.`);
+    if (hostScope !== "CODEX_COMPATIBLE_AGENTS_ONLY") errors.push(`${relativePath}: host_scope metadata must be CODEX_COMPATIBLE_AGENTS_ONLY.`);
+    if (!licenseName) errors.push(`${relativePath}: missing license metadata.`);
+    if (!provenance) errors.push(`${relativePath}: missing provenance metadata.`);
+  }
   if (!declaredAgentSkills.has(relativePath)) {
     errors.push(`${relativePath}: not classified in MANIFEST.json as approved or candidate.`);
   }
 }
 for (const relativePath of declaredAgentSkills) {
-  if (!agentSkillFiles.includes(relativePath)) {
+  const absentReviewedCandidate = candidateSkillPaths.has(relativePath) &&
+    distributionClassByPath.get(relativePath) === "NEEDS_OWNER_REVIEW" &&
+    !await exists(relativePath);
+  if (!agentSkillFiles.includes(relativePath) && !absentReviewedCandidate) {
     errors.push(`MANIFEST.json: declared Agent Skill is not a discovered SKILL.md file: ${relativePath}.`);
   }
 }
+
+for (const relativePath of approvedCodexOnlySkillPaths) {
+  const directory = path.posix.dirname(relativePath);
+  const publicEntry = distributionManifest?.files?.find((entry) => entry.path === relativePath);
+  if (!publicEntry) {
+    errors.push(`PUBLIC-DISTRIBUTION-MANIFEST: missing approved Codex-only skill ${relativePath}.`);
+  } else if (publicEntry.classification !== "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY") {
+    errors.push(`${relativePath}: public manifest classification must be APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY.`);
+  }
+  for (const entry of distributionManifest?.files || []) {
+    if (entry.path.startsWith(`${directory}/`) &&
+        entry.classification !== "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY") {
+      errors.push(`${entry.path}: skill subtree must use APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY classification.`);
+    }
+  }
+}
+
+const copilotSkillDirectory = path.join(root, ".github", "skills");
+try {
+  await readdir(copilotSkillDirectory);
+  const entries = await readdir(copilotSkillDirectory, { withFileTypes: true });
+  for (const entry of entries) {
+    if (entry.isDirectory() && [...approvedCodexOnlySkillPaths].some((approvedPath) =>
+      entry.name === path.posix.basename(path.posix.dirname(approvedPath))
+    )) {
+      errors.push(`GitHub Copilot discovery directory exposes approved Codex-only skill: .github/skills/${entry.name}.`);
+    }
+  }
+} catch {}
 
 if (errors.length) {
   console.error(`Knowledge validation failed with ${errors.length} issue(s):`);

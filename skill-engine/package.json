@@ -1,0 +1,17 @@
+{
+  "name": "ai-skills-skill-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local Universal Skills Engine lifecycle, governance, and trust tooling",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "canonicalize": "^2.1.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/cli.mjs && node --check src/copilot-adapter.mjs && node --check src/governance-cli.mjs && node --check src/governance-store.mjs && node --check src/governance.mjs && node --check src/inventory.mjs && node --check src/key-custody.mjs && node --check src/lifecycle.mjs && node --check src/preview.mjs && node --check src/skill-package.mjs && node --check src/trust-bootstrap.mjs && node --check src/trust-registry.mjs && node --check src/trust-store.mjs && node --check src/trust-verification.mjs && node --check src/windows-provider-prototype.mjs"
+  }
+}

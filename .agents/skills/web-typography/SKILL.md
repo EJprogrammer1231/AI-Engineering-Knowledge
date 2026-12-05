@@ -1,6 +1,11 @@
 ---
 name: web-typography
 description: Make typography decisions for text-heavy interfaces and digital content. Use when choosing or pairing fonts, defining type roles or responsive scales, improving readability or multilingual support, loading web fonts, or checking text accessibility in HTML, CSS, React, Tailwind, or Next.js.
+license: MIT
+metadata:
+  approval_status: APPROVED
+  host_scope: CODEX_COMPATIBLE_AGENTS_ONLY
+  provenance: SOURCES.md
 ---
 
 # Web Typography

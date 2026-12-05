@@ -1,6 +1,11 @@
 ---
 name: web-content-clarity
 description: Improve the clarity and restraint of web interfaces by refining interface copy, labels, icon use, visual hierarchy, and information density while preserving useful information, functionality, and accessibility. Use when creating, reviewing, or simplifying product UI; not as a substitute for typography, color-system, or responsive-layout guidance.
+license: MIT
+metadata:
+  approval_status: APPROVED
+  host_scope: CODEX_COMPATIBLE_AGENTS_ONLY
+  provenance: SOURCES-AND-ATTRIBUTION.md
 ---
 
 # Web Content Clarity

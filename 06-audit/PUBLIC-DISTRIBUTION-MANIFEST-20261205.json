@@ -1,0 +1,2624 @@
+{
+  "schema_version": "1.0.0",
+  "generated_date": "2026-12-05",
+  "repository": "EJprogrammer1231/AI-Engineering-Knowledge",
+  "purpose": "File-level classification of the complete current candidate worktree for public developer distribution and Codex-only approved Agent Skill discovery.",
+  "scope": "Regular files under the candidate workspace, including ignored runtime/cache files; excludes .git internals and node_modules.",
+  "snapshot_warning": "This inventory records the local candidate worktree, including uncommitted files. It is not proof that these files exist in a remote clone or are approved for publication.",
+  "self_hash_note": "The file-level manifest and RELEASE-INTEGRITY-MANIFEST.json are not self-hashed here; the release inventory separately hashes this manifest.",
+  "hash_policy": "SHA-256 is recorded for required, optional, and approved Codex-only public files, except the two inventory files to avoid self-reference. Owner-review and excluded files have null SHA-256.",
+  "file_count": 370,
+  "classification_counts": {
+    "REQUIRED_PUBLIC_DISTRIBUTION": 174,
+    "OPTIONAL_PUBLIC_DOCUMENTATION": 40,
+    "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY": 28,
+    "EXCLUDE_PRIVATE_OR_RUNTIME": 53,
+    "EXCLUDE_SECRET_OR_SENSITIVE": 0,
+    "EXCLUDE_MOPA": 0,
+    "EXCLUDE_UNRELATED_OR_UNAPPROVED": 16,
+    "NEEDS_OWNER_REVIEW": 59
+  },
+  "classes": [
+    "REQUIRED_PUBLIC_DISTRIBUTION",
+    "OPTIONAL_PUBLIC_DOCUMENTATION",
+    "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+    "EXCLUDE_PRIVATE_OR_RUNTIME",
+    "EXCLUDE_SECRET_OR_SENSITIVE",
+    "EXCLUDE_MOPA",
+    "EXCLUDE_UNRELATED_OR_UNAPPROVED",
+    "NEEDS_OWNER_REVIEW"
+  ],
+  "files": [
+    {
+      "path": ".agents/skills/agent-skill-builder/SKILL.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Approved baseline Agent Skill and its complete skill content.",
+      "size_bytes": 2225,
+      "sha256": "90a231ade0d312651f086941c61bcbf1bb3af12830a8e3f354ead3d3032a7a83"
+    },
+    {
+      "path": ".agents/skills/knowledge-updater/SKILL.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Approved baseline Agent Skill and its complete skill content.",
+      "size_bytes": 3310,
+      "sha256": "2dc26da867c879982ef1da02371e7b537eb7a84d5ae1d5b65c7d6185c7800de5"
+    },
+    {
+      "path": ".agents/skills/project-evidence-documentation/SKILL.md",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "size_bytes": 4683,
+      "sha256": "39ce17fc81ab39a8cbe3f99083b791d62cdab25700a1883d50aa0cb5db97f9d0"
+    },
+    {
+      "path": ".agents/skills/web-color-system/EVALUATION.md",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "size_bytes": 4816,
+      "sha256": "9608b16f9046a053e7602308c74b0c39642d2c645118fff418af6cab6fca055d"
+    },
+    {
+      "path": ".agents/skills/web-color-system/SKILL.md",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "size_bytes": 5317,
+      "sha256": "47798adc088bd9254b6fbabcd2a3ab1d3c7e8eb8a400dade13adffada23ba78c"
+    },
+    {
+      "path": ".agents/skills/web-color-system/SOURCES.md",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "size_bytes": 6129,
+      "sha256": "e2d38d69a4674b3314e1b70229458e7d072e48626d9152991f6c4b15c62a63dc"
+    },
+    {
+      "path": ".agents/skills/web-color-system/eval/check-contrast.mjs",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "size_bytes": 1457,
+      "sha256": "cadfd9afc2c70b57ef589d1bd654b4939c9c5cdf880744ee476578126cc9bcb4"
+    },
+    {
+      "path": ".agents/skills/web-color-system/references/accessibility-and-charts.md",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "size_bytes": 3946,
+      "sha256": "c31f5f2fda9295ce38d3b7c2757de64c0a37552a69c84f5b57031671425023e8"
+    },
+    {
+      "path": ".agents/skills/web-color-system/references/palette-and-theme-method.md",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "size_bytes": 6346,
+      "sha256": "8f61fda0977f1850af5725ba123d0f94372192d9c4208478d00fbdffb9e66268"
+    },
+    {
+      "path": ".agents/skills/web-content-clarity/SKILL.md",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "size_bytes": 6902,
+      "sha256": "8be92a31a5800e7a617e5b72f6ec65b2f2c4fd9f33f0f5460d4fd5715abb93b2"
+    },
+    {
+      "path": ".agents/skills/web-content-clarity/SOURCES-AND-ATTRIBUTION.md",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "size_bytes": 5884,
+      "sha256": "a1a0c654cc218637101da36ce8fded4b5f7d01f8ae3e49b80940bb15f1702339"
+    },
+    {
+      "path": ".agents/skills/web-content-clarity/references/EVALUATION.md",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "size_bytes": 4972,
+      "sha256": "bd5929366a1ef02faee1fead9e830e80f7f81115bc9fada121a8fdf8c1a5c75e"
+    },
+    {
+      "path": ".agents/skills/web-content-clarity/references/accessibility.md",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "size_bytes": 1439,
+      "sha256": "20672ef60ebe93bcc65d675ff561aef77500a170c974767e8527e9cfa1919d98"
+    },
+    {
+      "path": ".agents/skills/web-content-clarity/references/icon-discipline.md",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "size_bytes": 1126,
+      "sha256": "c7634e827f9acc613e5312ea97014a2214b74c1bee75f046729428e9625c3f07"
+    },
+    {
+      "path": ".agents/skills/web-content-clarity/references/information-density.md",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "size_bytes": 1363,
+      "sha256": "c4a098e4b2c2d7af585985a0f814aa4f0698eb8be582d1f109201f19f78b68e7"
+    },
+    {
+      "path": ".agents/skills/web-content-clarity/references/professional-ui-style.md",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "size_bytes": 1604,
+      "sha256": "6ab333c287c39452763dda951df197ffe86159941ad947eaf4d17b8b6b2372b2"
+    },
+    {
+      "path": ".agents/skills/web-content-clarity/references/text-discipline.md",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "size_bytes": 2339,
+      "sha256": "6d140dec7d155e1a7d83fe7f92b0f47f3fa421f22d423dcbf0e386407505d2ed"
+    },
+    {
+      "path": ".agents/skills/web-content-clarity/references/visual-hierarchy.md",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "size_bytes": 1267,
+      "sha256": "d65851354f7603115db016f6fa3f4e57a3297dcffb44abb2b64a35acab9b148a"
+    },
+    {
+      "path": ".agents/skills/web-responsive-design/SKILL.md",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "size_bytes": 5947,
+      "sha256": "795023e9924777dad0d0916cc13fc7d08a8cea501338e210111e04a27511ac29"
+    },
+    {
+      "path": ".agents/skills/web-responsive-design/references/EVALUATION.md",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "size_bytes": 3654,
+      "sha256": "9aab6a8a70791a5a6f8777978136f69997cc6384d7dc61160aa04898c2f9d384"
+    },
+    {
+      "path": ".agents/skills/web-responsive-design/references/SOURCES-AND-ATTRIBUTION.md",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "size_bytes": 3196,
+      "sha256": "d7bb1f380d8e9ebfde9fa5406427982417d45c356537e1f92c3aa31adb7f4ec9"
+    },
+    {
+      "path": ".agents/skills/web-responsive-design/references/framework-guidance.md",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "size_bytes": 1283,
+      "sha256": "1542b2004fccb9ba95c59d76b65112e1181f68a00542e64724d479fb54fcb2df"
+    },
+    {
+      "path": ".agents/skills/web-responsive-design/references/intrinsic-layouts.md",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "size_bytes": 1384,
+      "sha256": "be6c9eb1702a581185ffb627f7f6a33538f91ae662140d0748ef7e9b74c96857"
+    },
+    {
+      "path": ".agents/skills/web-responsive-design/references/mobile-first-design.md",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "size_bytes": 1374,
+      "sha256": "f8c0e0f31c73971c00b0bfda8448e2cd9a03cc7cc8b780122281c59a52de2ada"
+    },
+    {
+      "path": ".agents/skills/web-responsive-design/references/responsive-components.md",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "size_bytes": 2056,
+      "sha256": "0bf050833169303819647403d2ea8fbbcbcafed4f8141c2c309ae687ad85bf88"
+    },
+    {
+      "path": ".agents/skills/web-responsive-design/references/testing-and-verification.md",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "size_bytes": 1690,
+      "sha256": "f66e711000b94fe0ff7f3006706bc92d4b55480a686f445bcb41b6e609737ced"
+    },
+    {
+      "path": ".agents/skills/web-typography/SKILL.md",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "size_bytes": 5364,
+      "sha256": "52f3943a72f0c5fcfad734cf0b3dc317c0cc9abc0a0d4c4af3cfd4d45278c520"
+    },
+    {
+      "path": ".agents/skills/web-typography/SOURCES.md",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "size_bytes": 2571,
+      "sha256": "9698f516b8d7cdc1cf13ab504baaa7f73c07cd91dcaf8c8fe02b904e164880ec"
+    },
+    {
+      "path": ".agents/skills/web-typography/references/implementation-patterns.md",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "size_bytes": 5719,
+      "sha256": "3a6443d25239f2540e4023641e6134276b7d6f16c3a0056e1bfa3be251b6140c"
+    },
+    {
+      "path": ".agents/skills/web-typography/references/quality-checklist.md",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "size_bytes": 2973,
+      "sha256": "cd0715c16b48d0b31d952168677641f0a211dfe18ef84c7b9259dbe26799aac4"
+    },
+    {
+      "path": ".ai-skills-brain/embeddings.json",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Ignored local index, cache, or retrieval runtime state; never part of the public distribution.",
+      "size_bytes": 3726730,
+      "sha256": null
+    },
+    {
+      "path": ".ai-skills-brain/index.json",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Ignored local index, cache, or retrieval runtime state; never part of the public distribution.",
+      "size_bytes": 359794,
+      "sha256": null
+    },
+    {
+      "path": ".ai-skills-brain/knowledge-graph.json",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Ignored local index, cache, or retrieval runtime state; never part of the public distribution.",
+      "size_bytes": 234670,
+      "sha256": null
+    },
+    {
+      "path": ".ai-skills-brain/retrievals.jsonl",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Ignored local index, cache, or retrieval runtime state; never part of the public distribution.",
+      "size_bytes": 53903,
+      "sha256": null
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Public contribution-support form; not required to install or run the tools.",
+      "size_bytes": 943,
+      "sha256": "a85bac5fb404425dafe36fe384fd9786ed436c3c29616ea6c809569231a2c311"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Public contribution-support form; not required to install or run the tools.",
+      "size_bytes": 918,
+      "sha256": "cecb5a9665e26bf0628211044d88fb8398e0603b792d75740cdffcda438462e7"
+    },
+    {
+      "path": ".github/copilot-instructions.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Core repository instructions, legal/privacy/safety notice, or configuration required for developer use.",
+      "size_bytes": 1276,
+      "sha256": "fe587f57a67e6431383f6c9ac589d14d634cc9adcadf0bb468a3dff2e6fb279d"
+    },
+    {
+      "path": ".gitignore",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Core repository instructions, legal/privacy/safety notice, or configuration required for developer use.",
+      "size_bytes": 638,
+      "sha256": "3190e72f3b4c272a2f342098845425f66df53ac758fdce60295ea7fe04d087be"
+    },
+    {
+      "path": ".knowledge-updater/index.json",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Ignored local index, cache, or retrieval runtime state; never part of the public distribution.",
+      "size_bytes": 194407,
+      "sha256": null
+    },
+    {
+      "path": ".mcp.json",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Workspace MCP configuration exposes read-only tools; write operations are disabled by default in the server.",
+      "size_bytes": 263,
+      "sha256": "d859b69a6a322af023383bd88ce94e944c7f882e8cfa581f36f3e216530c99b4"
+    },
+    {
+      "path": "00-core/brain-operating-contract.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 1609,
+      "sha256": "a028b1a8f239c9dd6b2dc9b04d287b23e76500ae26e2e6758a01e9673ac49910"
+    },
+    {
+      "path": "00-core/knowledge-lifecycle-and-retrieval.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 1430,
+      "sha256": "5ef319f56c7f731dba956d3ab7481f3254b8fe57c2b6f57f7adc4f51b63f9686"
+    },
+    {
+      "path": "00-core/skill-selection-and-routing.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 1321,
+      "sha256": "a6dea091ae53d5fcfe6b7c3e29bb27b95fbd614a958323b9f55122e099a849b5"
+    },
+    {
+      "path": "01-universal-skills/engineering-experience-capture.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 501,
+      "sha256": "f26451a57634fa9b433415a448583486acf4c2261ad2f63381ad40908743a817"
+    },
+    {
+      "path": "01-universal-skills/knowledge-freshness-and-invalidation.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 541,
+      "sha256": "d140cf045dbf5944db5436fc3847274b4e0afaa0f4db64e112ef6f7273e688ad"
+    },
+    {
+      "path": "01-universal-skills/knowledge-retrieval-and-token-efficiency.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 834,
+      "sha256": "aed64ca205c4bcd91a91eebee5e84cb8d86ff3d802324fb696eb4cbdb86337a6"
+    },
+    {
+      "path": "01-universal-skills/persistent-project-memory.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 872,
+      "sha256": "84a30dd72df01a1abf53b04952f360690a4b0d27b80c17c1d5e16c3e7c4044ce"
+    },
+    {
+      "path": "01-universal-skills/temporary-to-durable-learning.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 701,
+      "sha256": "a85a0096f6d266d3b3fef31c4b7b6dacd6e84661e85340f777678c7ee65a252b"
+    },
+    {
+      "path": "02-specialized-skills/client-discovery-and-business-analysis.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 865,
+      "sha256": "299b312ca1cf3833f826b5960292fbf1f8cec0cb3a43939e9a90dd972e2976e0"
+    },
+    {
+      "path": "02-specialized-skills/frontend-consistency-and-ui-ux.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 1357,
+      "sha256": "58b066e3006adbe5eedd8a6a3b4d97e6591e8b93e9d55b29e7c3d8688789323d"
+    },
+    {
+      "path": "02-specialized-skills/production-deployment-and-operations.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 867,
+      "sha256": "d10c372314779d26392d30b12f86b17d4abadfa6e6d7bd09d1cd22281ebda7ca"
+    },
+    {
+      "path": "02-specialized-skills/proposal-and-scope-management.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 641,
+      "sha256": "c4c534e8811071cee78f7f0f83d156db91befcf922659bf7747dcf6b5c46160f"
+    },
+    {
+      "path": "02-specialized-skills/requirements-intelligence-and-gap-analysis.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 602,
+      "sha256": "c04e816ce287715ed862a0b38a0dc6f38814cc4aa8beaebdebed81626a4a6f1a"
+    },
+    {
+      "path": "02-specialized-skills/sdlc-and-change-management.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 836,
+      "sha256": "88eeb6ffaa02439a71e3dcfd3657a27c0cb3c99b89c18e6319de03e05b936999"
+    },
+    {
+      "path": "02-specialized-skills/security-engineering.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 1610,
+      "sha256": "10e63b1817989ea6b40a1521fc919cbe592726b409071d88d3e66e5e36fa375a"
+    },
+    {
+      "path": "02-specialized-skills/solution-expansion-and-feature-prioritization.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 428,
+      "sha256": "304fa1379fc19f047661cf4d8e95270d0f86035f3682ca17a14e9831b291e3d3"
+    },
+    {
+      "path": "02-specialized-skills/system-design-and-architecture.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 1005,
+      "sha256": "df72717009379f08f676c67f99c1a2af1aa4cfc8c03e8a68290b889e3893f9e0"
+    },
+    {
+      "path": "02-specialized-skills/testing-and-verification.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 802,
+      "sha256": "a5a349fcd163ea3c317a1603129281bd3155dc1411a3d58b12fc74e972861f0f"
+    },
+    {
+      "path": "03-technology-adapters/README.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 247,
+      "sha256": "f21d461cfd3f6bfde7e9c8c7593bf5e1ffc2677d73b1763c6a147a25cd128710"
+    },
+    {
+      "path": "03-technology-adapters/deployment/deployment.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 496,
+      "sha256": "631ab7c8dc1d8b755fc631256e5985327921a0aa406425d654d3291bc7d93ae3"
+    },
+    {
+      "path": "03-technology-adapters/javascript/javascript.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 522,
+      "sha256": "b7fc0e7f2fc71419d90ac5c35b22969b9c9882f84aa7293b41d533cb127cf82a"
+    },
+    {
+      "path": "03-technology-adapters/mongodb/mongodb.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 564,
+      "sha256": "fb22c15184101350393684829eb4a58c413f86d3f4b1139cc71314eecc89e088"
+    },
+    {
+      "path": "03-technology-adapters/node-express/node-express.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 617,
+      "sha256": "e9f07556e9b101a260fda230bde94f72da150657176150260559d5efc7290613"
+    },
+    {
+      "path": "03-technology-adapters/react/react.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 563,
+      "sha256": "e91a2c9734fa092264fc860d3f231e5496051d9b7223804aedd60d1326359428"
+    },
+    {
+      "path": "04-agent-adapters/agent-integration-contract.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 1192,
+      "sha256": "0a91d77dfcb368fabb0e42dc4e1e29cc53bb44509350bdf808eab245c44c7479"
+    },
+    {
+      "path": "04-agent-adapters/codex/README.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 2324,
+      "sha256": "dcaff422502217271751ece7729fef15d6fe80fb101e4019d2c5b024b9c2b756"
+    },
+    {
+      "path": "04-agent-adapters/other-agents/README.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 280,
+      "sha256": "48636e615ccb5758f9be683010ee3b90cb3066006ac6f112e76bd77ebc232ca5"
+    },
+    {
+      "path": "04-agent-adapters/provider-event-contract.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 4346,
+      "sha256": "3df4a2eb6c499345a968ac0bd4a824ea9ff9b053a8c176bab713447c33f949cb"
+    },
+    {
+      "path": "04-agent-adapters/vscode-agents/README.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 1775,
+      "sha256": "7f18d0da2c06e87d2e012b33d11294f49454af7a22cb937bcbe1a5cb882c79f4"
+    },
+    {
+      "path": "04-agent-adapters/vscode-agents/knowledge-updater-integration.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 2185,
+      "sha256": "7d90f26857a7a65c6b018b7a2d9092071aefac7076c7dd9b616a6f53584d9977"
+    },
+    {
+      "path": "05-project-context/project-context-template.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 591,
+      "sha256": "6ac6a308c6bbf487f4807bf3dd5c40f9db40ef61005c4228cc799acc35244798"
+    },
+    {
+      "path": "05-project-context/projects/m10-windows-provider-prototype/README.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Project-specific context for an isolated prototype or implementation workflow; not reusable public canonical knowledge.",
+      "size_bytes": 2855,
+      "sha256": null
+    },
+    {
+      "path": "05-project-context/projects/m10-windows-provider-prototype/change-log.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Project-specific context for an isolated prototype or implementation workflow; not reusable public canonical knowledge.",
+      "size_bytes": 3678,
+      "sha256": null
+    },
+    {
+      "path": "05-project-context/projects/m10-windows-provider-prototype/implementation-plan.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Project-specific context for an isolated prototype or implementation workflow; not reusable public canonical knowledge.",
+      "size_bytes": 424,
+      "sha256": null
+    },
+    {
+      "path": "05-project-context/projects/m10-windows-provider-prototype/requirements-register.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Project-specific context for an isolated prototype or implementation workflow; not reusable public canonical knowledge.",
+      "size_bytes": 1111,
+      "sha256": null
+    },
+    {
+      "path": "06-audit/AI-SKILLS-AUDIT-20261205-080004.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution.",
+      "size_bytes": 15280,
+      "sha256": null
+    },
+    {
+      "path": "06-audit/AI-SKILLS-BENCHMARK-RECOVERY-AND-BASELINE-20261205-2314.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution.",
+      "size_bytes": 21185,
+      "sha256": null
+    },
+    {
+      "path": "06-audit/AI-SKILLS-DISTRIBUTION-VALIDATION-20261205.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Sanitized observed fresh-copy validation report for the unreleased candidate distribution.",
+      "size_bytes": 14093,
+      "sha256": "b22a3fd81ce5db6fd7cfac19ab232e88de996d5f2606dc85c7cd70a0ea92a57d"
+    },
+    {
+      "path": "06-audit/AI-SKILLS-PUBLIC-DISTRIBUTION-AUDIT-20261205.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Audit deliverable documenting distribution scope, evidence, and validation planning.",
+      "size_bytes": 8673,
+      "sha256": "80df3eb8b310891faed2517a1b10d2260aa0475f71cc48570f4958ce2a265277"
+    },
+    {
+      "path": "06-audit/AI-SKILLS-RELIABILITY-AUDIT-20261205-081500.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution.",
+      "size_bytes": 13099,
+      "sha256": null
+    },
+    {
+      "path": "06-audit/AI-SKILLS-RELIABILITY-INTEGRATION-VALIDATION-20261205-082000.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution.",
+      "size_bytes": 14121,
+      "sha256": null
+    },
+    {
+      "path": "06-audit/AI-SKILLS-RETRIEVAL-IMPROVEMENT-AND-FINAL-VALIDATION-20261205-2248.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Historical or current audit report; useful context but not a runtime dependency.",
+      "size_bytes": 14128,
+      "sha256": "197e4dfdb862d8fe3b014b545d0b4cbb7d3b8b1488d67ef09c7e58e485a9cb6d"
+    },
+    {
+      "path": "06-audit/APPROVED-CODEX-SKILLS-20261206.json",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Owner-approval, provenance, license, dependency, and host-scope record for the five approved Codex-only Agent Skills.",
+      "size_bytes": 6297,
+      "sha256": "480e10417fc75dffaa96428f898642de4149faa5a3bc72212b2ffbd091553071"
+    },
+    {
+      "path": "06-audit/FRESH-CLONE-VALIDATION-PLAN-20261205.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Audit deliverable documenting distribution scope, evidence, and validation planning.",
+      "size_bytes": 6034,
+      "sha256": "5919352341419174f9ed3c4ab9110285557aa5ab2e3b5986d3759be3025a48cc"
+    },
+    {
+      "path": "06-audit/PUBLIC-DISTRIBUTION-MANIFEST-20261205.json",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Audit deliverable documenting distribution scope, evidence, and validation planning.",
+      "size_bytes": null,
+      "sha256": null
+    },
+    {
+      "path": "06-experience/README.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 1839,
+      "sha256": "18f8676b8d963ec384ea1e24d879604e19f71ef62be49d90ded2d47ed0818ec6"
+    },
+    {
+      "path": "06-experience/candidates/README.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 249,
+      "sha256": "12cd460beacb03d0129691bfee5ce85e544b30977441f792d1e161c74f1adb67"
+    },
+    {
+      "path": "06-experience/experience-record-schema.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 556,
+      "sha256": "36642c098337709070276eb1ef7bdfa43352de915c2373e4d0db0bbb2d9f6e74"
+    },
+    {
+      "path": "06-experience/inbox/README.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 215,
+      "sha256": "7fd4b17046704b68f6f8260cf7f88b8db4f8082a476326f8e6270f012871b02b"
+    },
+    {
+      "path": "06-experience/rejected/README.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 233,
+      "sha256": "54923ceaf66fb20a44b121dae0ee37537ad566f4af5fee4388a459db01cda70c"
+    },
+    {
+      "path": "07-evaluation/knowledge-reuse-and-token-efficiency-tests.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Evaluation procedure for the reusable knowledge and retrieval system.",
+      "size_bytes": 1035,
+      "sha256": "39e01122c2c1cfeb15056bae81e149e9c92b02ff5930e2a87e00498e326dcbf3"
+    },
+    {
+      "path": "07-evaluation/real-agent-knowledge-delivery/A-codex-events.jsonl",
+      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
+      "rationale": "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails.",
+      "size_bytes": 1583,
+      "sha256": null
+    },
+    {
+      "path": "07-evaluation/real-agent-knowledge-delivery/A-last-message.md",
+      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
+      "rationale": "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails.",
+      "size_bytes": 0,
+      "sha256": null
+    },
+    {
+      "path": "07-evaluation/real-agent-knowledge-delivery/A-no-retrieval/README.md",
+      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
+      "rationale": "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails.",
+      "size_bytes": 348,
+      "sha256": null
+    },
+    {
+      "path": "07-evaluation/real-agent-knowledge-delivery/A-no-retrieval/package.json",
+      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
+      "rationale": "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails.",
+      "size_bytes": 136,
+      "sha256": null
+    },
+    {
+      "path": "07-evaluation/real-agent-knowledge-delivery/A-no-retrieval/src/registration-validation.mjs",
+      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
+      "rationale": "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails.",
+      "size_bytes": 124,
+      "sha256": null
+    },
+    {
+      "path": "07-evaluation/real-agent-knowledge-delivery/A-no-retrieval/test/registration-validation.test.mjs",
+      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
+      "rationale": "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails.",
+      "size_bytes": 2558,
+      "sha256": null
+    },
+    {
+      "path": "07-evaluation/real-agent-knowledge-delivery/B-brain-retrieval/README.md",
+      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
+      "rationale": "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails.",
+      "size_bytes": 348,
+      "sha256": null
+    },
+    {
+      "path": "07-evaluation/real-agent-knowledge-delivery/B-brain-retrieval/package.json",
+      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
+      "rationale": "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails.",
+      "size_bytes": 136,
+      "sha256": null
+    },
+    {
+      "path": "07-evaluation/real-agent-knowledge-delivery/B-brain-retrieval/src/registration-validation.mjs",
+      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
+      "rationale": "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails.",
+      "size_bytes": 124,
+      "sha256": null
+    },
+    {
+      "path": "07-evaluation/real-agent-knowledge-delivery/B-brain-retrieval/test/registration-validation.test.mjs",
+      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
+      "rationale": "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails.",
+      "size_bytes": 2558,
+      "sha256": null
+    },
+    {
+      "path": "07-evaluation/real-agent-knowledge-delivery/seed/README.md",
+      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
+      "rationale": "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails.",
+      "size_bytes": 348,
+      "sha256": null
+    },
+    {
+      "path": "07-evaluation/real-agent-knowledge-delivery/seed/package.json",
+      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
+      "rationale": "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails.",
+      "size_bytes": 136,
+      "sha256": null
+    },
+    {
+      "path": "07-evaluation/real-agent-knowledge-delivery/seed/src/registration-validation.mjs",
+      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
+      "rationale": "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails.",
+      "size_bytes": 124,
+      "sha256": null
+    },
+    {
+      "path": "07-evaluation/real-agent-knowledge-delivery/seed/test/registration-validation.test.mjs",
+      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
+      "rationale": "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails.",
+      "size_bytes": 2558,
+      "sha256": null
+    },
+    {
+      "path": "07-evaluation/retrieval-benchmark-v1/dataset.json",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Versioned retrieval benchmark dataset, runner, or recorded results required to reproduce the new baseline.",
+      "size_bytes": 10702,
+      "sha256": "4615195a03444a33e7f2c29e2ccc5eefcfb3d552456188f89443dd828a8cf628"
+    },
+    {
+      "path": "07-evaluation/retrieval-benchmark-v1/results-20261205-final-snapshot.json",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Reproduced v1 benchmark results for the current candidate corpus snapshot, including source hashes and per-category metrics.",
+      "size_bytes": 19680,
+      "sha256": "48bbe61c0e5aada2e67435deaed9931f8e115439b8b3a0b5ad89df92d03ab005"
+    },
+    {
+      "path": "07-evaluation/retrieval-benchmark-v1/results.json",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Versioned retrieval benchmark dataset, runner, or recorded results required to reproduce the new baseline.",
+      "size_bytes": 19696,
+      "sha256": "b3fabfc8808243f4143767cd08280402ac4ca8d60d9e0b76226c23ed3deb2561"
+    },
+    {
+      "path": "07-evaluation/retrieval-benchmark-v1/run.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Versioned retrieval benchmark dataset, runner, or recorded results required to reproduce the new baseline.",
+      "size_bytes": 10445,
+      "sha256": "62058b9ca5db3c2031cf10420bd0a825bf4ef9b7c73f396b41321d6797cbed9e"
+    },
+    {
+      "path": "08-governance/approval-policy.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 821,
+      "sha256": "3db00a3236f7eb4afdc02ddf138a24882097cc47b4d3f7ecfb2d9975248fb2df"
+    },
+    {
+      "path": "08-governance/changelog.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 4275,
+      "sha256": "ab764f2868bb3f2ff957e63b2348ff28711b94a220e1b5a7e1c9b9e51341abd8"
+    },
+    {
+      "path": "08-governance/knowledge-conflict-and-deprecation.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 614,
+      "sha256": "6cc045f7093eae02abe96e94a2149f4dc0291777362775cb58f4fbb2e4cdc83f"
+    },
+    {
+      "path": "08-governance/skill-promotion-and-versioning.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 712,
+      "sha256": "59950d1747acbd0cf5c7a3ccbaa81f403fa553c4545278bdf2e36126de6085f9"
+    },
+    {
+      "path": "09-shared-knowledge/skill-index.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 4232,
+      "sha256": "f10417116d33c7b1ce48da59e4ad80d46d91bd96213844492cae036757f64691"
+    },
+    {
+      "path": "09-shared-knowledge/skill-metadata-template.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 489,
+      "sha256": "43b021192603bf85c7b9e0dc613ef7dcc18afcb526cfd7367f76a90ca2d88519"
+    },
+    {
+      "path": "10-workflows/approved-requirements-to-implementation.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 601,
+      "sha256": "5c2572882616233930b23496e01ccec20b930ac8e83228af62644cafc9a95298"
+    },
+    {
+      "path": "10-workflows/bug-investigation-workflow.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 588,
+      "sha256": "7bd1937e283bc10a4a40c808bc239c98b50335636ab4c0ebc9b302c9c997b1d0"
+    },
+    {
+      "path": "10-workflows/change-request-and-scope-review.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 501,
+      "sha256": "9151d72a56594c59797b9914e76870b546d5481ddae3d0b6ced75c37a2dfdd8b"
+    },
+    {
+      "path": "10-workflows/client-to-system-proposal.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 751,
+      "sha256": "a743ea80b805c31ac8df0f697a2891e39b3bed6b23df6883cbb8402d141dafde"
+    },
+    {
+      "path": "10-workflows/feature-development-workflow.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 636,
+      "sha256": "2dbad785fe90ccdeff8ba81af26b5e9c38f7d2f52d6734d0bdf929cee98baf96"
+    },
+    {
+      "path": "10-workflows/new-project-workflow.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 685,
+      "sha256": "1301ef1ed0ffbdc69bb65ed78be717dd07e5487dce691f5740182d12c0bd618e"
+    },
+    {
+      "path": "10-workflows/release-and-deployment-workflow.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 603,
+      "sha256": "d77ae390d1d69d77bd09382ddbfdcb04471b39cb180688d1102e02de97d0ed1f"
+    },
+    {
+      "path": "10-workflows/security-review-workflow.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 616,
+      "sha256": "842cb403f87300b9365ce22cf5e29686659ca4ee9941175819055abcbb91e669"
+    },
+    {
+      "path": "11-templates/acceptance-criteria-template.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 296,
+      "sha256": "8f3105d00f9ae88716f444562c717034fbe16cf1a99962c40351cfa00edb7ad2"
+    },
+    {
+      "path": "11-templates/architecture-decision-template.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 314,
+      "sha256": "b163d6b1736124c5f69c6a64be02e9a8124b5a634cfa7af5d37027d2c31944c8"
+    },
+    {
+      "path": "11-templates/client-discovery-template.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 530,
+      "sha256": "ca27ee7018f18601b3a0676cd76027b07a7898009812ee250a8e5625eea62554"
+    },
+    {
+      "path": "11-templates/experience-record-template.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 404,
+      "sha256": "4ba4c32353e1e6ca4296325688fde887122882865bdd31638c65d5483247c17d"
+    },
+    {
+      "path": "11-templates/project-brief-template.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 398,
+      "sha256": "a135c2b0f8f2c4bba5f03cefdc8f2eb5f00d867bd8ddb8974f42e879dd5a13f5"
+    },
+    {
+      "path": "11-templates/requirements-register-template.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 362,
+      "sha256": "f26360a061d07235ffa693d75961c6d6cd867bc0d55f23264a841ddb7ef161b3"
+    },
+    {
+      "path": "11-templates/review-checklist-template.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 630,
+      "sha256": "bca10ba0054ef218902b6dc10a23e4972bffc220a5b5c5c872ebbf0b928a26b3"
+    },
+    {
+      "path": "11-templates/skill-template.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 325,
+      "sha256": "c6708a0933680f502975ecddb0b7c3d18bcf47e4b2865c76582ef1ee15fd7f2e"
+    },
+    {
+      "path": "11-templates/system-proposal-template.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
+      "size_bytes": 454,
+      "sha256": "b2b81c6336a09497d02c3aff1c3e7899a278e0d7abb3f5fa9445c971f1fdfc99"
+    },
+    {
+      "path": "ACCEPTANCE-CRITERIA.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Related repository documentation or evidence; not required to run the core packages.",
+      "size_bytes": 1956,
+      "sha256": "55498d6ee02336559507531afde235482f538446409654c03f630826038ec594"
+    },
+    {
+      "path": "AGENT-INTEGRATION-SPEC.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution.",
+      "size_bytes": 1767,
+      "sha256": null
+    },
+    {
+      "path": "AGENTS.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Core repository instructions, legal/privacy/safety notice, or configuration required for developer use.",
+      "size_bytes": 907,
+      "sha256": "a7752e2ea596793ef4c10ec71b4b28624ad0b1f3bca97fcdc2e4dff7b2dc5a0f"
+    },
+    {
+      "path": "CODEX-MCP-INTEGRATION-TEST.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution.",
+      "size_bytes": 4658,
+      "sha256": null
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Contribution or planning documentation.",
+      "size_bytes": 1453,
+      "sha256": "4ac5d591baaf6563bf6b0f314b6c58f745cdcf853dff87d1c3ba5f714abb4b6e"
+    },
+    {
+      "path": "COPILOT-KNOWLEDGE-DELIVERY-VALIDATION.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution.",
+      "size_bytes": 11678,
+      "sha256": null
+    },
+    {
+      "path": "COPILOT-MCP-CONNECTION-REPAIR-REPORT.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution.",
+      "size_bytes": 7678,
+      "sha256": null
+    },
+    {
+      "path": "INSTALLATION-FLOW.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Related repository documentation or evidence; not required to run the core packages.",
+      "size_bytes": 1709,
+      "sha256": "dc4f091088bccc3578f12dbcbcdb83acba17fe40c8e7573f4369da56c9666108"
+    },
+    {
+      "path": "INSTALLER-ARCHITECTURE.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Related repository documentation or evidence; not required to run the core packages.",
+      "size_bytes": 2247,
+      "sha256": "9c5db7ac111a1e82e2fc9399a441eb4c87be2359db52005afe28993abb3fbd2a"
+    },
+    {
+      "path": "LICENSE",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Core repository instructions, legal/privacy/safety notice, or configuration required for developer use.",
+      "size_bytes": 1073,
+      "sha256": "be908f6356b815dea09ce8cfd126f491d2c083b07c59d55279f07654afcac71d"
+    },
+    {
+      "path": "LOCAL-BRAIN-END-TO-END-ACCEPTANCE.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Related repository documentation or evidence; not required to run the core packages.",
+      "size_bytes": 5373,
+      "sha256": "9cb7ae8dc978701fba7fb5b1f15b3aabde706620cfb2c4c4aa963e3a45d14407"
+    },
+    {
+      "path": "LOCAL-ENGINEERING-BRAIN-ARCHITECTURE.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Related repository documentation or evidence; not required to run the core packages.",
+      "size_bytes": 3347,
+      "sha256": "158050f6e01f6a4759d60e5c1065defe9265850efe6141115a34465c4396ee8f"
+    },
+    {
+      "path": "LOCAL-ENGINEERING-BRAIN-BENCHMARK.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Related repository documentation or evidence; not required to run the core packages.",
+      "size_bytes": 1159,
+      "sha256": "f7183f5d31f90c7c1494333841caacf2e98cec5d0fed8b90d5eb14fe58883144"
+    },
+    {
+      "path": "LOCAL-ENGINEERING-BRAIN-TEST-REPORT.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Related repository documentation or evidence; not required to run the core packages.",
+      "size_bytes": 1517,
+      "sha256": "b8dc0e2da228bd62edb239451a935f900fe553ee06f7009940924f995ae5dc74"
+    },
+    {
+      "path": "M10-PHASE1-INSPECTION.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 7013,
+      "sha256": null
+    },
+    {
+      "path": "M10-PHASE2-CAPABILITY-FINDINGS.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 5026,
+      "sha256": null
+    },
+    {
+      "path": "M10-PHASE3-VALIDATION.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 7864,
+      "sha256": null
+    },
+    {
+      "path": "M11-CHECKPOINT-ARCHITECTURE-DECISION.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 7062,
+      "sha256": null
+    },
+    {
+      "path": "M11-CNG-TPM-FINDINGS.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 11351,
+      "sha256": null
+    },
+    {
+      "path": "M11-OWNER-AUTHENTICATION-DECISION.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 7303,
+      "sha256": null
+    },
+    {
+      "path": "M11-PRODUCTION-PROVIDER-DECISION.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 11218,
+      "sha256": null
+    },
+    {
+      "path": "M11-RECOVERY-ROTATION-PLAN.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 8012,
+      "sha256": null
+    },
+    {
+      "path": "M11-SECURITY-GAP-MATRIX.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 9028,
+      "sha256": null
+    },
+    {
+      "path": "M11-SECURITY-REVIEW.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 7238,
+      "sha256": null
+    },
+    {
+      "path": "M12-ALGORITHM-AND-PLATFORM-DECISION.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 6005,
+      "sha256": null
+    },
+    {
+      "path": "M12-CHECKPOINT-VALIDATION.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 4447,
+      "sha256": null
+    },
+    {
+      "path": "M12-IMPLEMENTATION-ROADMAP.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 6109,
+      "sha256": null
+    },
+    {
+      "path": "M12-OWNER-AUTHORIZATION-VALIDATION.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 3729,
+      "sha256": null
+    },
+    {
+      "path": "M12-OWNER-SECURITY-DECISIONS.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 13498,
+      "sha256": null
+    },
+    {
+      "path": "M12-RECOVERY-VALIDATION.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 3827,
+      "sha256": null
+    },
+    {
+      "path": "M12-SECURITY-GAP-STATUS.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 6592,
+      "sha256": null
+    },
+    {
+      "path": "M12-SECURITY-REVIEW.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 8131,
+      "sha256": null
+    },
+    {
+      "path": "M13-CORE-ENGINE-PARALLEL-ROADMAP.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 7181,
+      "sha256": null
+    },
+    {
+      "path": "M13-EXIT-CRITERIA.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 4848,
+      "sha256": null
+    },
+    {
+      "path": "M13-IMPLEMENTATION-AUTHORIZATION-MATRIX.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 6221,
+      "sha256": null
+    },
+    {
+      "path": "M13-OWNER-DECISION-REQUEST.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 12876,
+      "sha256": null
+    },
+    {
+      "path": "M13-PROVIDER-IMPLEMENTATION-OPTIONS.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 6191,
+      "sha256": null
+    },
+    {
+      "path": "M13-SECURITY-PREREQUISITES.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 6143,
+      "sha256": null
+    },
+    {
+      "path": "M14-COPILOT-INTEGRATION-VALIDATION.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Sanitized milestone evidence documenting implementation status, limitations, and validation results.",
+      "size_bytes": 1207,
+      "sha256": "6d218d6e8adce35b938a84f44c014061599c60c9756cdd8f1b0d6e0729aeb1a3"
+    },
+    {
+      "path": "M14-END-TO-END-WORKFLOW-REPORT.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Sanitized milestone evidence documenting implementation status, limitations, and validation results.",
+      "size_bytes": 4305,
+      "sha256": "829aa8952be84909dee5a01cf694fcf9fcd68c623f10f8fa8ee4e89ff50bae08"
+    },
+    {
+      "path": "M14-IMPLEMENTATION-GAPS.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Sanitized milestone evidence documenting implementation status, limitations, and validation results.",
+      "size_bytes": 1220,
+      "sha256": "2029b785283d62cf65a64fd10b4f23f14c3d6839fd63d1887d82ec6c47375ea4"
+    },
+    {
+      "path": "M14-PROPOSAL-AND-GOVERNANCE-SIMULATION.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Sanitized milestone evidence documenting implementation status, limitations, and validation results.",
+      "size_bytes": 966,
+      "sha256": "829a1cad975aa60235f32c2beef3cf4a8eb3b53ca83b5e91dacd562b2cbb1261"
+    },
+    {
+      "path": "M14-ROLLBACK-VALIDATION.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Sanitized milestone evidence documenting implementation status, limitations, and validation results.",
+      "size_bytes": 445,
+      "sha256": "673bf4108a2f1ac52fbcb2f65d87c4969d7c8f3cb43e6387dd2d50eabbdee0a4"
+    },
+    {
+      "path": "M14-SECURITY-AND-PROVENANCE-REPORT.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Sanitized milestone evidence documenting implementation status, limitations, and validation results.",
+      "size_bytes": 833,
+      "sha256": "508dbe0d053b16444eb96c96ca425cd2ab9d10f72a1594e72cc92cb04b1be5b7"
+    },
+    {
+      "path": "M14-SKILL-DISCOVERY-VALIDATION.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Sanitized milestone evidence documenting implementation status, limitations, and validation results.",
+      "size_bytes": 1193,
+      "sha256": "2ff72871f8ea60cf318e7e8e8d2a1c7123ca6c4aef298fbf5710471f42e4e02d"
+    },
+    {
+      "path": "M14-VERSION-UPDATE-VALIDATION.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Sanitized milestone evidence documenting implementation status, limitations, and validation results.",
+      "size_bytes": 618,
+      "sha256": "48f33d02d5db4b4e32c81dda9523424c08bef566b9dafe47330da5bffaaa83f2"
+    },
+    {
+      "path": "M15-COPILOT-DISCOVERY-EVIDENCE.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Sanitized milestone evidence documenting implementation status, limitations, and validation results.",
+      "size_bytes": 1306,
+      "sha256": "4d1d6dbf2a9752307e321ccd00727d29c4ac4ad6f9e874c14a3f6c9bb34550c6"
+    },
+    {
+      "path": "M15-COPILOT-INVOCATION-RESULTS.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Sanitized milestone evidence documenting implementation status, limitations, and validation results.",
+      "size_bytes": 976,
+      "sha256": "97497a4573765c0d144955951e91bb9c554e3ea68ee9ed19bdb46945dc19ed48"
+    },
+    {
+      "path": "M15-END-TO-END-ACCEPTANCE-REPORT.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Sanitized milestone evidence documenting implementation status, limitations, and validation results.",
+      "size_bytes": 2784,
+      "sha256": "633163f0f5248ca7e111d0e5ca4f701a71e7fe7e12801555b5c03582c47553ad"
+    },
+    {
+      "path": "M15-ENVIRONMENT-CAPABILITY-AUDIT.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Sanitized milestone evidence documenting implementation status, limitations, and validation results.",
+      "size_bytes": 1206,
+      "sha256": "31b228c3129fe56fc52751b8f05e991b206ce6c601fd74a6f045a63c5c3cd36d"
+    },
+    {
+      "path": "M15-IMPLEMENTATION-GAPS.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Sanitized milestone evidence documenting implementation status, limitations, and validation results.",
+      "size_bytes": 749,
+      "sha256": "a17918000eeb039fa4c46e1595b0c1725eae44f6fdb664815bd9ffbff4e8efe6"
+    },
+    {
+      "path": "M15-PROJECT-ISOLATION-VALIDATION.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Sanitized milestone evidence documenting implementation status, limitations, and validation results.",
+      "size_bytes": 823,
+      "sha256": "4e432ff70da54a98dfec7332bea97bbc2a753d024e3b0c172c746abe084159f7"
+    },
+    {
+      "path": "M15-REAL-DEVELOPMENT-WORKFLOW.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Sanitized milestone evidence documenting implementation status, limitations, and validation results.",
+      "size_bytes": 2615,
+      "sha256": "33a9e577a0ad5f8b7c5d5196735531dc26d8ac4dd2b0c46a36996de40c1afcad"
+    },
+    {
+      "path": "M15-SKILL-PROPOSAL-VALIDATION.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Sanitized milestone evidence documenting implementation status, limitations, and validation results.",
+      "size_bytes": 1129,
+      "sha256": "eee266d63a012f3d58c501abe90e91ba9cd60483c547f5e8a44848e51d73391a"
+    },
+    {
+      "path": "M15-UPDATE-WORKFLOW-VALIDATION.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Sanitized milestone evidence documenting implementation status, limitations, and validation results.",
+      "size_bytes": 819,
+      "sha256": "81fce6e034de5f777f245d79408489b13e6747f95595ed411a3c98a95f82b5ab"
+    },
+    {
+      "path": "M16-CLEAN-CLONE-VALIDATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Historical M16 clean-clone evidence is superseded by M17 and retained internally; not selected as current public engineering documentation.",
+      "size_bytes": 1027,
+      "sha256": null
+    },
+    {
+      "path": "M16-DEPENDENCY-AND-INSTALLATION-AUDIT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Contains temporary observed host versions and superseded four-workspace installation evidence; retain internally, exclude from public payload.",
+      "size_bytes": 3772,
+      "sha256": null
+    },
+    {
+      "path": "M16-DEVELOPER-ONBOARDING.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Contains machine-specific host and local model observations and is superseded by the M17 README review; retain internally.",
+      "size_bytes": 1334,
+      "sha256": null
+    },
+    {
+      "path": "M16-DISTRIBUTION-INVENTORY.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Superseded M16 file counts and candidate inventory; retain as internal audit evidence, not current public documentation.",
+      "size_bytes": 1855,
+      "sha256": null
+    },
+    {
+      "path": "M16-END-TO-END-REPORT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Historical M16 test and clean-clone evidence is superseded by M17; retain internally, exclude from public payload.",
+      "size_bytes": 2596,
+      "sha256": null
+    },
+    {
+      "path": "M16-M10-INTEGRITY-BLOCKER-INVESTIGATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Contains project-specific M10 blocker and context references; preserve internally and exclude from public payload.",
+      "size_bytes": 1890,
+      "sha256": null
+    },
+    {
+      "path": "M16-PUBLIC-RELEASE-SAFETY-AUDIT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Historical bounded safety-audit evidence is superseded by M17/M19; retain internally, not as current public guidance.",
+      "size_bytes": 1669,
+      "sha256": null
+    },
+    {
+      "path": "M16-RELEASE-READINESS-MATRIX.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Historical M16 readiness statuses are superseded by M17/M19; retain as internal audit evidence.",
+      "size_bytes": 1481,
+      "sha256": null
+    },
+    {
+      "path": "M17-DEPENDENCY-AND-LOCKFILE-REPORT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Candidate-specific dependency evidence is retained internally; the current README and M19 report provide release-facing information.",
+      "size_bytes": 1817,
+      "sha256": null
+    },
+    {
+      "path": "M17-DEVELOPER-ONBOARDING-REVIEW.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "README review is historical evidence; current onboarding remains in the root README, so retain this report internally.",
+      "size_bytes": 1645,
+      "sha256": null
+    },
+    {
+      "path": "M17-DISTRIBUTION-COMPLETENESS-REPORT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "M17 inventory includes the sample now excluded by owner decision; retain internally as historical audit evidence.",
+      "size_bytes": 5012,
+      "sha256": null
+    },
+    {
+      "path": "M17-END-TO-END-REPORT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "M17 worktree status and validation evidence are historical; retain internally, not in the final public payload.",
+      "size_bytes": 4239,
+      "sha256": null
+    },
+    {
+      "path": "M17-PUBLIC-RELEASE-SAFETY-REPORT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Historical safety and rights findings are superseded by the M19 owner declaration and review; retain internally.",
+      "size_bytes": 4350,
+      "sha256": null
+    },
+    {
+      "path": "M17-RELEASE-READINESS-MATRIX.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "M17 readiness state is historical and not the current release decision; retain internally.",
+      "size_bytes": 1889,
+      "sha256": null
+    },
+    {
+      "path": "M17-REPRODUCIBILITY-VALIDATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "M17 snapshot included the now-excluded proposed sample; retain internally and do not use as proof for the final payload.",
+      "size_bytes": 3566,
+      "sha256": null
+    },
+    {
+      "path": "M17-ROOT-PACKAGING-IMPLEMENTATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "M17 packaging implementation report is historical candidate evidence; current public onboarding is in README, so retain internally.",
+      "size_bytes": 2812,
+      "sha256": null
+    },
+    {
+      "path": "M18-COMMIT-AUTHORIZATION-PLAN.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "M18 commit plan is internal owner-review history; retain locally and exclude from the public payload.",
+      "size_bytes": 4672,
+      "sha256": null
+    },
+    {
+      "path": "M18-END-TO-END-REPORT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "M18 end-to-end owner-review report is internal history; retain locally and exclude from the public payload.",
+      "size_bytes": 5683,
+      "sha256": null
+    },
+    {
+      "path": "M18-EXCLUSION-MANIFEST.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "M18 exclusion and conditional sample decision are internal audit evidence; retain locally and exclude from the public payload.",
+      "size_bytes": 25438,
+      "sha256": null
+    },
+    {
+      "path": "M18-PROTECTED-CONTENT-INTEGRITY.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "M18 protected-file hash evidence is internal audit history; retain locally and exclude from the public payload.",
+      "size_bytes": 3070,
+      "sha256": null
+    },
+    {
+      "path": "M18-RELEASE-CANDIDATE-MANIFEST.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "M18 conditional manifest is internal owner-review evidence; retain locally and exclude from the public payload.",
+      "size_bytes": 109432,
+      "sha256": null
+    },
+    {
+      "path": "M18-RIGHTS-AND-PROVENANCE-REVIEW.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "M18 rights and provenance review is internal evidence, superseded by the M19 owner declaration; retain locally.",
+      "size_bytes": 4989,
+      "sha256": null
+    },
+    {
+      "path": "M18-SKILL-SAMPLE-OWNER-REVIEW.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "M18 proposed-skill review is internal validation evidence; retain locally and exclude from the public payload.",
+      "size_bytes": 2696,
+      "sha256": null
+    },
+    {
+      "path": "M18-WORKTREE-CLASSIFICATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "M18 owner-review classification is internal audit evidence; retain locally and exclude from the public payload.",
+      "size_bytes": 92425,
+      "sha256": null
+    },
+    {
+      "path": "M19-END-TO-END-REPORT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "M19 end-to-end report contains owner declarations and commit scope; retain internally, exclude from public payload.",
+      "size_bytes": 2699,
+      "sha256": null
+    },
+    {
+      "path": "M19-FINAL-EXCLUSION-MANIFEST.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "M19 exclusion inventory is internal audit evidence; retain internally, exclude from public payload.",
+      "size_bytes": 42690,
+      "sha256": null
+    },
+    {
+      "path": "M19-FINAL-RELEASE-MANIFEST.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "M19 final candidate manifest contains owner scope and authorization status; retain internally, exclude from public payload.",
+      "size_bytes": 134307,
+      "sha256": null
+    },
+    {
+      "path": "M19-HISTORICAL-EVIDENCE-CLASSIFICATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "M19 report classification and internal-source disposition are owner-review evidence; retain internally.",
+      "size_bytes": 8425,
+      "sha256": null
+    },
+    {
+      "path": "M19-PRE-COMMIT-VALIDATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "M19 pre-commit scope and COMMIT_NOT_AUTHORIZED status are internal owner-review evidence.",
+      "size_bytes": 3257,
+      "sha256": null
+    },
+    {
+      "path": "M19-PROTECTED-CONTENT-INTEGRITY.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "M19 protected-content hash comparison is internal audit evidence; retain locally and exclude from public payload.",
+      "size_bytes": 3070,
+      "sha256": null
+    },
+    {
+      "path": "M19-PUBLIC-PAYLOAD-VALIDATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "M19 bounded safety and integrity validation evidence is internal; retain locally and exclude from public payload.",
+      "size_bytes": 7674,
+      "sha256": null
+    },
+    {
+      "path": "M19-ROOT-PACKAGING-REVIEW.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "M19 root packaging decision and historical installation evidence are internal review documentation.",
+      "size_bytes": 2366,
+      "sha256": null
+    },
+    {
+      "path": "M20-END-TO-END-REPORT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "M20 end-to-end owner-review report is internal audit evidence; retain locally and exclude from the public payload and M19's historical 242/101 counts.",
+      "size_bytes": 3356,
+      "sha256": null
+    },
+    {
+      "path": "M20-EXACT-COMMIT-PREVIEW.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "M20 exact staging preview is internal authorization-preparation evidence; retain locally and exclude from the public payload and M19's historical 242/101 counts.",
+      "size_bytes": 33878,
+      "sha256": null
+    },
+    {
+      "path": "M20-FINAL-SCOPE-RECONCILIATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "M20 scope reconciliation is internal owner-review evidence; retain locally and exclude from the public payload and M19's historical 242/101 counts.",
+      "size_bytes": 2175,
+      "sha256": null
+    },
+    {
+      "path": "M20-PACKAGING-CONSISTENCY-REPORT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "M20 package/workspace consistency evidence is internal owner-review documentation; retain locally and exclude from the public payload and M19's historical 242/101 counts.",
+      "size_bytes": 2813,
+      "sha256": null
+    },
+    {
+      "path": "M20-POST-COMMIT-VALIDATION-PLAN.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "M20 post-commit validation plan is internal authorization-preparation evidence; retain locally and exclude from the public payload and M19's historical 242/101 counts.",
+      "size_bytes": 2789,
+      "sha256": null
+    },
+    {
+      "path": "M20-PROTECTED-CONTENT-VERIFICATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "M20 protected-content hash verification is internal audit evidence; retain locally and exclude from the public payload and M19's historical 242/101 counts.",
+      "size_bytes": 2620,
+      "sha256": null
+    },
+    {
+      "path": "M21-COMMIT-AUTHORIZATION-REQUEST.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
+      "size_bytes": 9999,
+      "sha256": null
+    },
+    {
+      "path": "M21-END-TO-END-REPORT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
+      "size_bytes": 1558,
+      "sha256": null
+    },
+    {
+      "path": "M21-EXACT-STAGING-REVIEW.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
+      "size_bytes": 49866,
+      "sha256": null
+    },
+    {
+      "path": "M21-POST-COMMIT-VALIDATION-PLAN.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
+      "size_bytes": 760,
+      "sha256": null
+    },
+    {
+      "path": "M21-PROTECTED-CONTENT-VERIFICATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
+      "size_bytes": 1688,
+      "sha256": null
+    },
+    {
+      "path": "M21-RELEASE-SCOPE-RECONCILIATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
+      "size_bytes": 1558,
+      "sha256": null
+    },
+    {
+      "path": "M22-DEPENDENCY-AND-INSTALLATION-REVIEW.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
+      "size_bytes": 1758,
+      "sha256": null
+    },
+    {
+      "path": "M22-END-TO-END-REPORT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
+      "size_bytes": 1829,
+      "sha256": null
+    },
+    {
+      "path": "M22-OWNER-DECISIONS-REQUIRED.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
+      "size_bytes": 546,
+      "sha256": null
+    },
+    {
+      "path": "M22-PUBLIC-CONTENT-REVIEW.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
+      "size_bytes": 61565,
+      "sha256": null
+    },
+    {
+      "path": "M22-RELEASE-SCOPE-RECONCILIATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
+      "size_bytes": 1267,
+      "sha256": null
+    },
+    {
+      "path": "M22-SECRET-AND-PRIVACY-REVIEW.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
+      "size_bytes": 2011,
+      "sha256": null
+    },
+    {
+      "path": "M22-SECURITY-CLAIMS-REVIEW.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
+      "size_bytes": 2033,
+      "sha256": null
+    },
+    {
+      "path": "M22-SKILL-AND-PROVENANCE-REVIEW.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
+      "size_bytes": 1361,
+      "sha256": null
+    },
+    {
+      "path": "M23-DISTRIBUTION-SCOPE-RECONCILIATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
+      "size_bytes": 944,
+      "sha256": null
+    },
+    {
+      "path": "M23-END-TO-END-REPORT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
+      "size_bytes": 1116,
+      "sha256": null
+    },
+    {
+      "path": "M23-EXACT-STAGING-PREVIEW.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
+      "size_bytes": 692,
+      "sha256": null
+    },
+    {
+      "path": "M23-RELEASE-INTEGRITY-VALIDATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
+      "size_bytes": 668,
+      "sha256": null
+    },
+    {
+      "path": "M23-V1.2.1-ROOT-CAUSE-ANALYSIS.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
+      "size_bytes": 1254,
+      "sha256": null
+    },
+    {
+      "path": "M23-VERSION-RECONCILIATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
+      "size_bytes": 869,
+      "sha256": null
+    },
+    {
+      "path": "M9-IMPLEMENTATION-ROADMAP.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 7745,
+      "sha256": null
+    },
+    {
+      "path": "M9-PRODUCTION-PROVIDER-EVALUATION.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 22335,
+      "sha256": null
+    },
+    {
+      "path": "M9-PROVIDER-ARCHITECTURE.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 13374,
+      "sha256": null
+    },
+    {
+      "path": "M9-THREAT-MODEL.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 12626,
+      "sha256": null
+    },
+    {
+      "path": "MANIFEST.json",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Release metadata declares all workspaces, prerequisites, and the file-level distribution manifest.",
+      "size_bytes": 2667,
+      "sha256": "921b0157f5c740fa61075cf4d8a1e209d32f58935231ba080018de000de7508b"
+    },
+    {
+      "path": "MASTER-PROMPT.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Core repository instructions, legal/privacy/safety notice, or configuration required for developer use.",
+      "size_bytes": 7632,
+      "sha256": "65216f29c395d33e846c6066c90b038751a1fa48533057519d6f6fed498d4ee6"
+    },
+    {
+      "path": "OLLAMA-COMPATIBILITY-REPORT.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution.",
+      "size_bytes": 1698,
+      "sha256": null
+    },
+    {
+      "path": "OLLAMA-INTEGRATION-SPEC.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Related repository documentation or evidence; not required to run the core packages.",
+      "size_bytes": 2829,
+      "sha256": "30e0b472a5efa77e0b1101fbdfb84cac1ea6b47451f4698456c1c99481397cf0"
+    },
+    {
+      "path": "OLLAMA-SETUP-GUIDE.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution.",
+      "size_bytes": 1622,
+      "sha256": null
+    },
+    {
+      "path": "OLLAMA-TEST-REPORT.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution.",
+      "size_bytes": 1764,
+      "sha256": null
+    },
+    {
+      "path": "OWNER-TRUST-ARCHITECTURE.md",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
+      "size_bytes": 35200,
+      "sha256": null
+    },
+    {
+      "path": "README.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Root developer documentation covers the complete workspace, packages, setup, MCP, security, and known release limitations.",
+      "size_bytes": 12734,
+      "sha256": "d36599081e0504a58429eb6bca196e3b1833e33687c1f71cb680ec64c9a4627c"
+    },
+    {
+      "path": "REAL-AGENT-KNOWLEDGE-DELIVERY-REPORT.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Related repository documentation or evidence; not required to run the core packages.",
+      "size_bytes": 6372,
+      "sha256": "7ea56aa1e7baa451046914f04a7bf712cae0624f947963ce7a8431b47ee75611"
+    },
+    {
+      "path": "RELEASE-INTEGRITY-MANIFEST.json",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Generated integrity inventory for the exact required and optional public distribution files.",
+      "size_bytes": null,
+      "sha256": null
+    },
+    {
+      "path": "ROADMAP.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Contribution or planning documentation.",
+      "size_bytes": 10122,
+      "sha256": "a0c02e82f66ead5fffe0814c40b2509cd5f528ba7827d04bc04013b4a7e1ff2c"
+    },
+    {
+      "path": "SECURITY-AND-SAFETY-SPEC.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Core repository instructions, legal/privacy/safety notice, or configuration required for developer use.",
+      "size_bytes": 1735,
+      "sha256": "fbc563e171e79294e1384e28934737e7db87125e32c9efcfb05ccccb3ab46160"
+    },
+    {
+      "path": "SEMANTIC-RETRIEVAL-VALIDATION.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Related repository documentation or evidence; not required to run the core packages.",
+      "size_bytes": 2540,
+      "sha256": "a49712dd2e23ce52615ebc93596af8b0eeea392128e1b0afadbfe2028163434a"
+    },
+    {
+      "path": "TOKEN-EFFICIENCY-COMPARISON.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Related repository documentation or evidence; not required to run the core packages.",
+      "size_bytes": 3759,
+      "sha256": "c11f79869eb3b23831fa9ea3fb1bc5204574f9f906638610da4ee79797cc6d98"
+    },
+    {
+      "path": "UNIVERSAL-INSTALLER-AUDIT-REPORT.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Related repository documentation or evidence; not required to run the core packages.",
+      "size_bytes": 9712,
+      "sha256": "9dd51d922c12268333877b90da5a33726dffb0ea3ed52bc4aac11a39a3222114"
+    },
+    {
+      "path": "UNIVERSAL-INSTALLER-ROADMAP.md",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Related repository documentation or evidence; not required to run the core packages.",
+      "size_bytes": 3454,
+      "sha256": "a76063e3f56d265ca5d4de0e95ce5be7b5f5eba3067c07045ac5fa64b0a3b5f7"
+    },
+    {
+      "path": "UNIVERSAL-SKILLS-ENGINE-ARCHITECTURE.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 35260,
+      "sha256": "40d5619ccf0f3693c88e75058d9e5201311ed4ec78fe0eeb6e95484644317511"
+    },
+    {
+      "path": "V1.2.1-RELEASE-NOTES-DRAFT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal v1.2.1 release-notes draft is excluded from the public payload.",
+      "size_bytes": 1483,
+      "sha256": null
+    },
+    {
+      "path": "docs/PRIVACY.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Core repository instructions, legal/privacy/safety notice, or configuration required for developer use.",
+      "size_bytes": 2980,
+      "sha256": "ce41dc09a410b1ebd55155e38976c51202473928719d85de0398c359734f45e2"
+    },
+    {
+      "path": "docs/PROVENANCE.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Core repository instructions, legal/privacy/safety notice, or configuration required for developer use.",
+      "size_bytes": 1870,
+      "sha256": "86ecaac29d92eec453f10c6f9fac6426e895041d93b5fa34106d306c879d03b1"
+    },
+    {
+      "path": "intelligence-engine/README.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Required package documentation for the experimental Intelligence Engine library and its approval boundaries.",
+      "size_bytes": 1785,
+      "sha256": "1700ab9ce417613c5749fd7c21d1e18b64b75b561563e6bc23541e80362f34c3"
+    },
+    {
+      "path": "intelligence-engine/package.json",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 389,
+      "sha256": "3e167216d5aad14cacebde5a63a6064aded95091d1e860c1139639f5f106fa36"
+    },
+    {
+      "path": "intelligence-engine/src/lifecycle.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 4180,
+      "sha256": "91e6583a19768056dcae24a601388c42d4e2b4afb304f1953257738cd7589ff3"
+    },
+    {
+      "path": "intelligence-engine/test/lifecycle.test.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 3076,
+      "sha256": "9e457fb54684f9f13ab3ee2c8e63eb668a74576f373b0e8c2734a785be02b23f"
+    },
+    {
+      "path": "knowledge-updater/README.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Required package documentation for Knowledge Updater setup, retrieval, MCP, and privacy boundaries.",
+      "size_bytes": 2774,
+      "sha256": "0d15b6eed8ffae1e876a81bf46d15e63063e1152c76ec73b4c925ecb4f7d0704"
+    },
+    {
+      "path": "knowledge-updater/package.json",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 521,
+      "sha256": "8fdbe6a9b73b24a49883d8c69c01620b80a4e01f49868173e8d3023b28e0cde7"
+    },
+    {
+      "path": "knowledge-updater/src/adapters/codex.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 268,
+      "sha256": "db3f313c63f88f086e5f9b00c3c8a851cb2ce8442d92e93686a3e633e75a3815"
+    },
+    {
+      "path": "knowledge-updater/src/adapters/copilot.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 272,
+      "sha256": "260744109fc304916b2070e0bb3700cc7f04f3ae5bd3a15fd7b9f1f50e099b5c"
+    },
+    {
+      "path": "knowledge-updater/src/adapters/event-contract.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 2264,
+      "sha256": "aa3d802ceb3ba808b429b64f0e2ed304df7c909e83e9cfd7dca961738c74a745"
+    },
+    {
+      "path": "knowledge-updater/src/cli.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 1803,
+      "sha256": "2db620fe97745555dcd8b7e5b9097cd0bc5af25e69ecfe21c72fdde144b45809"
+    },
+    {
+      "path": "knowledge-updater/src/conflict-policy.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 12638,
+      "sha256": "c53ff0d608bf94815793d2b084a8eab3a32c8a9056bb82eaa9408ab5b02eff29"
+    },
+    {
+      "path": "knowledge-updater/src/mcp-server.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 8245,
+      "sha256": "d42b935add07f1b192ad2d8d1689fdf4962d5bc5c6d761d3bffaa70ff4ff00f4"
+    },
+    {
+      "path": "knowledge-updater/src/scope-policy.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 2970,
+      "sha256": "e8aed82ff3bb4959a339a0086eeafc8f2675ef1315d3be03b9b455fa9658317c"
+    },
+    {
+      "path": "knowledge-updater/src/updater.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 17791,
+      "sha256": "cebbd95d1b8b09622e28048c976338f320fee5d08b4d52ed48a50faf02c72881"
+    },
+    {
+      "path": "knowledge-updater/test/updater.test.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 26369,
+      "sha256": "a9a9cbf5a2698f5a0a60414816c52650b9602bcfd5c2d5f9221db2438176a994"
+    },
+    {
+      "path": "package-lock.json",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Root npm lockfile for reproducible workspace installation.",
+      "size_bytes": 2302,
+      "sha256": "7dee8d5556f857ede71d80e07a8b3df008e48ff9ff2177e4f5ea1aebb63d02cb"
+    },
+    {
+      "path": "package.json",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Root npm workspace manifest for centralized installation and aggregate developer commands.",
+      "size_bytes": 1153,
+      "sha256": "21d21c7544761eb21f328e86e0bb0db12e503b43c7b9534add873b3888ba039e"
+    },
+    {
+      "path": "project-bootstrap/README.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 9546,
+      "sha256": "7d302860e032719365bd542f00b808fa68dfbbf217b80d34ec300016a19923ed"
+    },
+    {
+      "path": "project-bootstrap/package.json",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 981,
+      "sha256": "8caf24d0ac835abd3b66a2d361b4173f9fcc697c551b33e1487c3af5be6a6490"
+    },
+    {
+      "path": "project-bootstrap/src/apply-bootstrap.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 7416,
+      "sha256": "85708bbd8975eab48742eb8ef37d05bbd74bb1e0c6d72c3a58c37de60e93b5ee"
+    },
+    {
+      "path": "project-bootstrap/src/cli.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 16435,
+      "sha256": "2b90bc6ac01ba18a8349efd08838d901961fe5f7785f0cfc5031efd9063ddf0f"
+    },
+    {
+      "path": "project-bootstrap/src/detect-project.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 32272,
+      "sha256": "b8ee6f1a0ba963a2d9d1c9d18bf118c9a7e2649809502eccb422d2fb387a3975"
+    },
+    {
+      "path": "project-bootstrap/src/init-git.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 8234,
+      "sha256": "fff1b9356d9bfa7015fb6b416292b5156efe1d8dfd74192fb5e44fa2d07dc4d9"
+    },
+    {
+      "path": "project-bootstrap/src/plan-bootstrap.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 9255,
+      "sha256": "23a53b1fb94670780ec03438b669f4457504f11e2af141358181b2d28ca35f2f"
+    },
+    {
+      "path": "project-bootstrap/src/resolve-templates.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 6842,
+      "sha256": "b4fb367a06db4b9d189cfc57e95ab67827a070f8f4f41e2a422a71ccba48ab9d"
+    },
+    {
+      "path": "project-bootstrap/src/validate-project.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 6657,
+      "sha256": "30e758c433057db1994b47915ff6b1640e937aff8b7d06264041a26fc32fb52f"
+    },
+    {
+      "path": "project-bootstrap/templates/common/AGENTS.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 1212,
+      "sha256": "3944e971ce744b995f05de2391f4b57c5e1226e32b64b90fa085bfd2654788ea"
+    },
+    {
+      "path": "project-bootstrap/templates/common/README.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 526,
+      "sha256": "8dfaf211b1fa361f1c0a0832bd493bd4565e630603e4251d789bea44cbc2ced7"
+    },
+    {
+      "path": "project-bootstrap/templates/gitignore/generic",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 147,
+      "sha256": "4596636f5a9682736775c6548836d6d8d1f5f23b7771415a86b9248e8f30d75b"
+    },
+    {
+      "path": "project-bootstrap/templates/gitignore/javascript",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 240,
+      "sha256": "21bf6589d3bcaf99b9a7319b795af5e84f69f55b58c18952c33da06862db2344"
+    },
+    {
+      "path": "project-bootstrap/templates/gitignore/mern",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 252,
+      "sha256": "da43e3fa0f596eb32b906b359446a73f62b42e36394a498b7ea50b373a30fede"
+    },
+    {
+      "path": "project-bootstrap/templates/gitignore/node-express",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 237,
+      "sha256": "4da440f848e42bdcb69794606e8f8a8346e38426d63cf52be3ae4b27d173ba2b"
+    },
+    {
+      "path": "project-bootstrap/templates/gitignore/react-vite",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 252,
+      "sha256": "da43e3fa0f596eb32b906b359446a73f62b42e36394a498b7ea50b373a30fede"
+    },
+    {
+      "path": "project-bootstrap/templates/gitignore/typescript",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 269,
+      "sha256": "c8efce2327f74318cea5a82ac20bf0a4a93ed283dfb1df6a661ffda5b62ad934"
+    },
+    {
+      "path": "project-bootstrap/test/apply-bootstrap.test.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 12191,
+      "sha256": "8e9ff57863dab47dabb1fec7a6c4a52881cb80d88010777e90c4ec2f0ef0b71c"
+    },
+    {
+      "path": "project-bootstrap/test/cli.test.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 13347,
+      "sha256": "50289795de08dd40f91a03d804644dd946eeb6d456546c438f9c784e65dfa003"
+    },
+    {
+      "path": "project-bootstrap/test/detect-project.test.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 25123,
+      "sha256": "55af452a4dd8cd5f2e88decb9c94c13c63cc70cf22e14a80b79c68477c24ac9a"
+    },
+    {
+      "path": "project-bootstrap/test/end-to-end.test.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 16416,
+      "sha256": "5df69b9329cd1c0abe5d40ad7e33d1af2de2404621e748355dcbb5687f1ecb03"
+    },
+    {
+      "path": "project-bootstrap/test/git-test-env.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 13164,
+      "sha256": "3ec1b18b1aef83f673554180c9bfaf91c84ec6f74a9bb402b9b4b76a3422b2b5"
+    },
+    {
+      "path": "project-bootstrap/test/git-test-env.test.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 17406,
+      "sha256": "afb487f56f6c193ca423586d298af656d972fbb0f29c71b43af98112990dbd3c"
+    },
+    {
+      "path": "project-bootstrap/test/plan-bootstrap.test.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 9820,
+      "sha256": "e3cc2e8ffa6b5850d33a8e924b681d24011e2cfdc345c8970a99fe304a83bf38"
+    },
+    {
+      "path": "project-bootstrap/test/resolve-templates.test.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 6748,
+      "sha256": "4a790ae845b817a11d489c1700eba266f157b5628f4f31bab77e2ab72bfbbd5f"
+    },
+    {
+      "path": "project-bootstrap/test/validate-project.test.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 4867,
+      "sha256": "d0523089ec4b49beb801fe4f78e2b29d9fc76086b704e18dbc6379d61c9de9ea"
+    },
+    {
+      "path": "scripts/generate-release-integrity.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Reproducibly generates and checks file-level distribution hashes and the release integrity inventory.",
+      "size_bytes": 26157,
+      "sha256": "37c736810d10dd142a8098b4e70d975e0e953feb4ec1ba65026a363eb7413820"
+    },
+    {
+      "path": "scripts/validate-agent-skill-discovery.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Automated validation for approved Codex-only skill metadata, public manifests, and Copilot discovery exclusion.",
+      "size_bytes": 7092,
+      "sha256": "8dc5e11ef5b9acab6ff012f53e0f82bd1b4ec248f85d0bb3c4ef029b6095f41d"
+    },
+    {
+      "path": "scripts/validate-knowledge.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository validator invoked by documented package scripts and release checks.",
+      "size_bytes": 9757,
+      "sha256": "2b5f067d17b02cc44b7e8a75b2e3d8546f2996df2b8c376153a5a21f9bf247e8"
+    },
+    {
+      "path": "skill-engine/GOVERNANCE.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 12070,
+      "sha256": "ef13c439847c7960785e7406dff1661d088eb7fb92410c3cf95b4c49d083572c"
+    },
+    {
+      "path": "skill-engine/OWNER-TRUST-SECURITY-TEST-PLAN.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 9433,
+      "sha256": "31ab86b4be9938839354662ee615e48acf76bac8f9c9d25f4d4d4a183e892643"
+    },
+    {
+      "path": "skill-engine/README.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 14242,
+      "sha256": "6eccad4838d5e5e0e7d26b0817ce27add47f558b3b18a0856d5b0ecb9b43e725"
+    },
+    {
+      "path": "skill-engine/package.json",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Workspace package manifest for Universal Skills Engine source, tests, and checks.",
+      "size_bytes": 926,
+      "sha256": "b5bff3d8fa4b8475e19301d80a4b7bd722657062ed6538895e7194f19404065f"
+    },
+    {
+      "path": "skill-engine/schema/approval-record.v1.schema.json",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 1960,
+      "sha256": "6df1b7e6226ef6dde384ddc31e4f6c4d53666e4414e7eb4e8fda1d88a4814e64"
+    },
+    {
+      "path": "skill-engine/schema/approval-record.v2.schema.json",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 2247,
+      "sha256": "6c3790e83bdd355075950eea0318b293aa91f8dbc5b42185f445ca1438a7ad09"
+    },
+    {
+      "path": "skill-engine/schema/approval-request.v1.schema.json",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 1672,
+      "sha256": "53c19a3aa78c9f97e8b095d4594394ac0ee4fa3eda2e6d51d4c52558e3c7f51a"
+    },
+    {
+      "path": "skill-engine/schema/governance-event.v1.schema.json",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 1078,
+      "sha256": "6a621b5d2b8dc6544c81abc118ab7048c65665c478db074e7ff9fc0a2d0d88d5"
+    },
+    {
+      "path": "skill-engine/schema/owner-authorization-payload.v1.schema.json",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 2176,
+      "sha256": "55fee072c60a24c77542e1407db2d71a6f294b1249628b0c7dcf93db870544f2"
+    },
+    {
+      "path": "skill-engine/schema/owner-trust-registry.v1.schema.json",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 3578,
+      "sha256": "c5773955ab003c3bf9355340d80e9a7c3073d06941f59f345bda3d5bd0ec96e2"
+    },
+    {
+      "path": "skill-engine/schema/release-manifest.v1.schema.json",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 1728,
+      "sha256": "f3a31e938018e289caf56687f46fd40619bb5b6317e8e68caeedb09d09fc5cf7"
+    },
+    {
+      "path": "skill-engine/schema/skill-metadata.v1.schema.json",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 4158,
+      "sha256": "f87c576a28caac5b4266641f3ebb82ed1bba215e99d6cc96e6071c4232a6029d"
+    },
+    {
+      "path": "skill-engine/src/cli.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 3272,
+      "sha256": "67aeabb9041cb344820cc621293132711f12ece3b51ad7ae73a3537e9eb4e9fd"
+    },
+    {
+      "path": "skill-engine/src/copilot-adapter.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 9522,
+      "sha256": "39f248411f142c291cd0d454875813c3907affd7f16b14bc94228ba10f627db4"
+    },
+    {
+      "path": "skill-engine/src/governance-cli.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 12896,
+      "sha256": "e3114ff8d3ebec2eab7ad32adba0b310d5ddf507c70c76cd9432765fc1ad06d7"
+    },
+    {
+      "path": "skill-engine/src/governance-store.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 10245,
+      "sha256": "535d88ad1247e77d30e28487cdc8404901c09b9d332b50b033971859a94444df"
+    },
+    {
+      "path": "skill-engine/src/governance.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 14644,
+      "sha256": "41c0df87d59d87dddbb76e19d20af593b6c12c74d025eafcbaa3b509131a9625"
+    },
+    {
+      "path": "skill-engine/src/inventory.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 23981,
+      "sha256": "72014b1d8975e10804cbc5987516051bb28505d02d34412dec141efba8f5091b"
+    },
+    {
+      "path": "skill-engine/src/key-custody.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 1288,
+      "sha256": "400360f388fb65f624ff2dd8ab0a1207115fbf1be9e64cddd06f2048100a6ec5"
+    },
+    {
+      "path": "skill-engine/src/lifecycle.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 14251,
+      "sha256": "5924c7faaa6c8a8e830ef159b7b8fb1b25528a740ebba177b1ccbb34213935bf"
+    },
+    {
+      "path": "skill-engine/src/preview.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 5280,
+      "sha256": "bcd6aac53ac2da0fb11297b684c2080cdf17941a58241d6ad9973f1cba7a0728"
+    },
+    {
+      "path": "skill-engine/src/skill-package.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 17576,
+      "sha256": "0c609d321d47a267c9f70f3dfc568d542add95711d73e05b530e43cc8581d9f3"
+    },
+    {
+      "path": "skill-engine/src/trust-bootstrap.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 9891,
+      "sha256": "c3bdd1fe5134b86fad20f6035fddcc077db800e21d3dd9e5cad85cc3b7c0040d"
+    },
+    {
+      "path": "skill-engine/src/trust-registry.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 16269,
+      "sha256": "51edc1cfc09e7ca923cb62bd1731efa3f35d7487f1dd0a491596c291fb708952"
+    },
+    {
+      "path": "skill-engine/src/trust-store.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 940,
+      "sha256": "8c73cf5ea964cf454ab9d32c9f6f6c22643872d47e49effe2b79d8f61da90429"
+    },
+    {
+      "path": "skill-engine/src/trust-verification.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 11177,
+      "sha256": "2143f69c2fc25acc5e407123bf1769626c79d292d85b721f808829cd7c37716e"
+    },
+    {
+      "path": "skill-engine/src/windows-provider-prototype.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 9700,
+      "sha256": "3d068fee45ccafa660279ca1e19f000ad115e5d11f43ae1fbffd92e05f7d192e"
+    },
+    {
+      "path": "skill-engine/test/fixtures/sample-skill/SKILL.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 475,
+      "sha256": "3e8f544742294fc3fdef4d3c6cc8fcfcf9c1b5b72fb0be00288420d46cd19477"
+    },
+    {
+      "path": "skill-engine/test/fixtures/sample-skill/references/checklist.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 148,
+      "sha256": "303438c79c6b2f972cac4783f87f5573ce3d0f0795642857aeeaeff5620f55a7"
+    },
+    {
+      "path": "skill-engine/test/fixtures/sample-skill/skill.json",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 1077,
+      "sha256": "5fd80db6a7c0bee7be1f0dad0fba3a3ce96cc08bbbe0989c6edfbff95c86ae90"
+    },
+    {
+      "path": "skill-engine/test/m12-security-validation.test.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 27642,
+      "sha256": "d53b7a7831407065a3a730c0009fe10f9e6f794944a00a60879eab47cae73956"
+    },
+    {
+      "path": "skill-engine/test/m14-lifecycle.test.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 6294,
+      "sha256": "9e207b8009a4f00780e900f54c1524aef72f851ffa4961102995c90d2aeb6b3e"
+    },
+    {
+      "path": "skill-engine/test/m15-lifecycle.test.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 4647,
+      "sha256": "12e7709f2c6ad2839674fe4dd3b40390c02fb7c41e079dc01c37cdd9dd13ada3"
+    },
+    {
+      "path": "skill-engine/test/m16-distribution.test.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 1153,
+      "sha256": "c80c762684d94828017fa60e31b9def1458dee8990dd24f55791e20d18ae2c0e"
+    },
+    {
+      "path": "skill-engine/test/skill-engine.test.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 48409,
+      "sha256": "1e8ff1e639a613eb0c77b88c5a82de801a1c4f40e9ff20f7b0cf69bb14c94d98"
+    },
+    {
+      "path": "skill-engine/test/trust-registry.test.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 28915,
+      "sha256": "637b49fec5d72938497380825ee469342793090949de3fd2205e727ae91e7ca9"
+    },
+    {
+      "path": "skill-engine/test/windows-provider-prototype.test.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
+      "size_bytes": 8467,
+      "sha256": "8d2a2c69bf242ea904e0973cb6f3fb049f355a4c703c02b392419b3611bf8da0"
+    },
+    {
+      "path": "skill-library/skills/read-only-change-review/SKILL.md",
+      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
+      "rationale": "Owner-directed exclusion of a proposed, unapproved engine sample; retain source and validation evidence internally, with no public or host-discoverable package.",
+      "size_bytes": 1184,
+      "sha256": null
+    },
+    {
+      "path": "skill-library/skills/read-only-change-review/skill.json",
+      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
+      "rationale": "Owner-directed exclusion of a proposed, unapproved engine sample; retain source and validation evidence internally, with no public or host-discoverable package.",
+      "size_bytes": 1221,
+      "sha256": null
+    },
+    {
+      "path": "universal-installer/.ai-skills-brain/embeddings.json",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Generated local indexes, embeddings, graph data, or retrieval logs; excluded by repository ignore rules.",
+      "size_bytes": 115,
+      "sha256": null
+    },
+    {
+      "path": "universal-installer/.ai-skills-brain/index.json",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Generated local indexes, embeddings, graph data, or retrieval logs; excluded by repository ignore rules.",
+      "size_bytes": 298,
+      "sha256": null
+    },
+    {
+      "path": "universal-installer/.ai-skills-brain/knowledge-graph.json",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Generated local indexes, embeddings, graph data, or retrieval logs; excluded by repository ignore rules.",
+      "size_bytes": 184,
+      "sha256": null
+    },
+    {
+      "path": "universal-installer/.ai-skills-brain/retrievals.jsonl",
+      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
+      "rationale": "Generated local indexes, embeddings, graph data, or retrieval logs; excluded by repository ignore rules.",
+      "size_bytes": 313,
+      "sha256": null
+    },
+    {
+      "path": "universal-installer/README.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 4394,
+      "sha256": "6d9c1650892db2c30161357ac99a25f44953d28120adb9b57233a9ec2b53823f"
+    },
+    {
+      "path": "universal-installer/package.json",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 625,
+      "sha256": "a2daeb1996dcf1b50605f9d16b49f8de8f17738448cf0ab5ec463f6f8f4a2880"
+    },
+    {
+      "path": "universal-installer/src/cli.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 14365,
+      "sha256": "9d8cc9078be912328155b7a43e3ab9fd2594d76daa27c3ba4e3450b3a4140621"
+    },
+    {
+      "path": "universal-installer/src/discover-agents.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 1401,
+      "sha256": "3be2070c39da38a03c54bfef9badc3e50b847c889c265a25c795834a1c74ab30"
+    },
+    {
+      "path": "universal-installer/src/knowledge-brain.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 37963,
+      "sha256": "f220462e966fb3a62eeea1dfe713c06ebd3d17056ca55cdc3c3140951ff04075"
+    },
+    {
+      "path": "universal-installer/src/ollama-adapter.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 8209,
+      "sha256": "e91b181931dce3b0049627f7d98ce118e67936cc1b4a2ac47a44a117035ecad2"
+    },
+    {
+      "path": "universal-installer/src/setup.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 10233,
+      "sha256": "cc26e5157dd5a2bb414d83940bb9a481caf21b1e14ffe238acf98b096cce9885"
+    },
+    {
+      "path": "universal-installer/src/sync.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 6425,
+      "sha256": "8452c84fc63e26a2572e1abc88b0df5cb2f6a9d532cf328aba5ed3c692e3f1fe"
+    },
+    {
+      "path": "universal-installer/src/verify-agents.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 1493,
+      "sha256": "22df6b8b69568e38ed0df3ac4cb49ea61d158c8af0be5d64575d5d88ea752fe4"
+    },
+    {
+      "path": "universal-installer/test/knowledge-brain.test.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 17675,
+      "sha256": "47a101a67b16c3c861a15eee3e278f2bc2878b20451fc500c477868ab4e50c73"
+    },
+    {
+      "path": "universal-installer/test/ollama-adapter.test.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 7554,
+      "sha256": "8b32e698dd8e8e4b736a5d4a56c85bc52391b91b0e770cec5596a195e2ec30b0"
+    },
+    {
+      "path": "universal-installer/test/setup.test.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
+      "size_bytes": 12668,
+      "sha256": "ea757723637f00b4dcb6619c18b413e4c76ae749094d4a953118165fe21dad0b"
+    }
+  ],
+  "approved_codex_only_agent_skills_record": "APPROVED-CODEX-SKILLS-20261206.json"
+}

@@ -1,6 +1,11 @@
 ---
 name: web-responsive-design
 description: Design, implement, or review responsive web layouts and components across phone, tablet, and desktop widths. Use for navigation, dashboards, tables, forms, dialogs, grids, overflow, touch behavior, and responsive verification in any web stack.
+license: MIT
+metadata:
+  approval_status: APPROVED
+  host_scope: CODEX_COMPATIBLE_AGENTS_ONLY
+  provenance: references/SOURCES-AND-ATTRIBUTION.md
 ---
 
 # Web Responsive Design

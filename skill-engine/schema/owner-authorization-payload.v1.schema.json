@@ -1,0 +1,48 @@
+{
+  "$id": "urn:ai-skills:owner-authorization-payload:1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI-SKILLS Owner Authorization Payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "payloadVersion",
+    "authorizationType",
+    "recordId",
+    "skillId",
+    "version",
+    "contentSha256",
+    "metadataSha256",
+    "approvalRequestRef",
+    "scope",
+    "targetAgents",
+    "riskLevel",
+    "action",
+    "keyId",
+    "issuedAt"
+  ],
+  "properties": {
+    "payloadVersion": { "const": "1.0.0" },
+    "authorizationType": { "enum": ["skill-approval", "skill-release", "skill-publishing"] },
+    "recordId": { "type": "string", "pattern": "^(apr|rel|pub)-[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "skillId": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$" },
+    "contentSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "metadataSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "approvalRequestRef": { "type": "string", "pattern": "^req-[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "scope": { "enum": ["baseline", "host-limited", "project-local"] },
+    "targetAgents": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["codex", "copilot"] }
+    },
+    "riskLevel": { "enum": ["low", "moderate", "high", "critical"] },
+    "action": { "enum": ["skill.approve", "skill.release", "skill.publish"] },
+    "keyId": { "type": "string", "pattern": "^ed25519-sha256:[a-f0-9]{64}$" },
+    "issuedAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$" },
+    "expiresAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$" },
+    "projectReference": { "type": "string", "minLength": 1 },
+    "approvalRecordRef": { "type": "string", "pattern": "^apr-[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "releaseId": { "type": "string", "pattern": "^rel-[a-z0-9]+(?:-[a-z0-9]+)*$" }
+  }
+}

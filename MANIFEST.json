@@ -1,26 +1,42 @@
 {
   "name": "AI-SKILLS",
-  "version": "1.2.0",
-  "published_releases": ["v1.0.0"],
-  "updated_date": "2026-12-05",
-  "status": "release-candidate",
+  "version": "1.2.1",
+  "published_releases": [
+    "v1.0.0",
+    "v1.1.0",
+    "v1.2.0"
+  ],
+  "updated_date": "2026-12-06",
+  "status": "release-candidate-v1.2.1",
   "license": "MIT",
   "purpose": "A provider-agnostic engineering knowledge base with reusable skills, workflows, project setup tools, and privacy-guarded knowledge updates for AI coding agents",
   "runtime_requirements": {
     "node": ">=20",
-    "external_runtime_dependencies": []
+    "npm": ">=9",
+    "external_runtime_dependencies": [
+      "canonicalize@^2.1.0 (skill-engine canonical JSON serialization)"
+    ]
   },
+  "workspace_packages": [
+    "knowledge-updater",
+    "universal-installer",
+    "project-bootstrap",
+    "intelligence-engine",
+    "skill-engine"
+  ],
+  "public_distribution_manifest": "06-audit/PUBLIC-DISTRIBUTION-MANIFEST-20261205.json",
   "agent_skills": [
     ".agents/skills/agent-skill-builder/SKILL.md",
     ".agents/skills/knowledge-updater/SKILL.md"
   ],
-  "candidate_agent_skills": [
+  "approved_codex_only_agent_skills": [
     ".agents/skills/project-evidence-documentation/SKILL.md",
     ".agents/skills/web-color-system/SKILL.md",
     ".agents/skills/web-content-clarity/SKILL.md",
     ".agents/skills/web-responsive-design/SKILL.md",
     ".agents/skills/web-typography/SKILL.md"
   ],
+  "candidate_agent_skills": [],
   "root_files": [
     "README.md",
     "AGENTS.md",
@@ -28,6 +44,8 @@
     "LICENSE",
     "CONTRIBUTING.md",
     "MANIFEST.json",
+    "package.json",
+    "package-lock.json",
     ".github/copilot-instructions.md",
     ".mcp.json",
     ".github/ISSUE_TEMPLATE/bug_report.yml",
@@ -37,21 +55,29 @@
     "docs/PRIVACY.md",
     "docs/PROVENANCE.md",
     "ROADMAP.md",
+    "knowledge-updater/README.md",
     "universal-installer/README.md",
-    "RELEASE-INTEGRITY-MANIFEST.json"
+    "intelligence-engine/README.md",
+    "skill-engine/package.json",
+    "skill-engine/README.md",
+    "06-audit/PUBLIC-DISTRIBUTION-MANIFEST-20261205.json",
+    "RELEASE-INTEGRITY-MANIFEST.json",
+    "06-audit/APPROVED-CODEX-SKILLS-20261206.json",
+    "scripts/validate-agent-skill-discovery.mjs"
   ],
   "integrity_manifest": "RELEASE-INTEGRITY-MANIFEST.json",
   "validation_commands": [
-    "node scripts/validate-knowledge.mjs",
-    "npm test and npm run validate in knowledge-updater/",
-    "npm test and npm run check in project-bootstrap/",
-    "npm test and npm run check in universal-installer/",
-    "npm test and npm run check in intelligence-engine/"
+    "npm install",
+    "npm ci",
+    "npm test",
+    "npm run check",
+    "npm run integrity -- --check",
+    "npm run validate"
   ],
   "integration_status": {
-    "codex": "documented; unavailable on this host",
-    "github_copilot": "documented; command shim present but live CLI behavior not verified",
-    "claude": "documented; unavailable on this host",
+    "codex": "documented; deferred until compatible host access is available",
+    "github_copilot": "documented; live discovery and invocation not verified",
+    "claude": "documented; deferred until compatible host access is available",
     "other_agents": "integration contract only"
   }
 }
