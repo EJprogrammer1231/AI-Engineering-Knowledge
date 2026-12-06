@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distributionPath = "06-audit/PUBLIC-DISTRIBUTION-MANIFEST-20261205.json";
 const integrityPath = "RELEASE-INTEGRITY-MANIFEST.json";
+const textExtensions = new Set([".md", ".json", ".mjs", ".yml"]);
+const textFileNames = new Set([".gitignore", "LICENSE"]);
 const distributable = new Set([
   "REQUIRED_PUBLIC_DISTRIBUTION",
   "OPTIONAL_PUBLIC_DOCUMENTATION",
@@ -93,10 +95,20 @@ function hash(content) {
   return createHash("sha256").update(content).digest("hex");
 }
 
-function canonicalTextBytes(content) {
-  const text = content.toString("utf8");
-  const canonical = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
-  return Buffer.from(canonical, "utf8");
+function integrityModeForPath(relativePath) {
+  const name = path.posix.basename(relativePath);
+  return textExtensions.has(path.posix.extname(name).toLowerCase()) ||
+    textFileNames.has(name) ||
+    (relativePath.startsWith("project-bootstrap/templates/gitignore/") && !name.includes("."))
+    ? "text-lf"
+    : "binary";
+}
+
+function integrityBytes(content, mode) {
+  if (mode === "binary") return content;
+  if (mode !== "text-lf") throw new Error(`Unknown integrity mode: ${mode}`);
+  const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(content);
+  return Buffer.from(text.replace(/\r\n/g, "\n"), "utf8");
 }
 
 function safePath(value) {
@@ -130,8 +142,9 @@ async function actualEntry(relativePath, classification) {
   const absolute = path.join(root, ...relativePath.split("/"));
   const info = await lstat(absolute);
   if (!info.isFile()) throw new Error(`Distribution entry is not a regular file: ${relativePath}`);
-  const content = canonicalTextBytes(await readFile(absolute));
-  return { path: relativePath, size_bytes: content.byteLength, sha256: hash(content), classification };
+  const integrity_mode = integrityModeForPath(relativePath);
+  const content = integrityBytes(await readFile(absolute), integrity_mode);
+  return { path: relativePath, size_bytes: content.byteLength, sha256: hash(content), classification, integrity_mode };
 }
 
 async function updateInventory() {
@@ -208,12 +221,14 @@ async function updateInventory() {
 
     if (!classes.has(entry.classification)) throw new Error(`Unknown classification for ${file}: ${entry.classification}`);
     const absolute = path.join(root, ...file.split("/"));
-    const info = await lstat(absolute);
+    await lstat(absolute);
+    entry.integrity_mode = integrityModeForPath(file);
+    const content = integrityBytes(await readFile(absolute), entry.integrity_mode);
     entry.size_bytes = file === distributionPath || file === integrityPath
       ? null
-      : canonicalTextBytes(await readFile(absolute)).byteLength;
+      : content.byteLength;
     entry.sha256 = distributable.has(entry.classification) && file !== distributionPath && file !== integrityPath
-      ? hash(canonicalTextBytes(await readFile(absolute)))
+      ? hash(content)
       : null;
     manifest.files.push(entry);
   }
@@ -227,7 +242,7 @@ async function updateInventory() {
   manifest.classification_counts = counts;
   manifest.snapshot_warning = "This inventory records the local candidate worktree, including uncommitted files. It is not proof that these files exist in a remote clone or are approved for publication.";
   manifest.self_hash_note = "The file-level manifest and RELEASE-INTEGRITY-MANIFEST.json are not self-hashed here; the release inventory separately hashes this manifest.";
-  manifest.hash_policy = "SHA-256 is recorded for required, optional, and approved Codex-only public files, except the two inventory files to avoid self-reference. Owner-review and excluded files have null SHA-256.";
+  manifest.hash_policy = "Known UTF-8 text files use CRLF-to-LF canonical bytes; binary and unrecognized file types use exact raw bytes. SHA-256 and size are recorded for required, optional, and approved Codex-only public files, except the two inventory files to avoid self-reference. Owner-review and excluded files have null SHA-256.";
   await writeJson(distributionPath, manifest);
   await writeReleaseInventory(manifest);
   return manifest;
@@ -240,7 +255,7 @@ async function writeReleaseInventory(manifest) {
     if (!distributable.has(entry.classification) || entry.path === integrityPath) continue;
     files.push(await actualEntry(entry.path, entry.classification));
   }
-  files.sort((left, right) => left.path.localeCompare(right.path));
+  files.sort((left, right) => left.path < right.path ? -1 : left.path > right.path ? 1 : 0);
   release.generated_date = new Date().toISOString().slice(0, 10);
   release.candidate_status = "OWNER_APPROVAL_RESOLVED";
   release.inventory_scope = "Regular files classified REQUIRED_PUBLIC_DISTRIBUTION, OPTIONAL_PUBLIC_DOCUMENTATION, or APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY; excludes runtime, owner-review, secret/sensitive, MOPA, unrelated/unapproved files, .git/**, node_modules/**, and this inventory itself.";
@@ -283,11 +298,13 @@ async function checkInventory() {
     expectedPaths.add(entry.path);
     const actual = await actualEntry(entry.path, entry.classification);
     const inventoryEntry = releaseByPath.get(entry.path);
-    if (!inventoryEntry || inventoryEntry.sha256 !== actual.sha256 || inventoryEntry.size_bytes !== actual.size_bytes) {
+    if (!inventoryEntry || inventoryEntry.integrity_mode !== actual.integrity_mode ||
+        inventoryEntry.sha256 !== actual.sha256 || inventoryEntry.size_bytes !== actual.size_bytes) {
       throw new Error(`Release integrity mismatch: ${entry.path}`);
     }
     if (entry.path !== distributionPath && entry.path !== integrityPath &&
-        (entry.sha256 !== actual.sha256 || entry.size_bytes !== actual.size_bytes)) {
+        (entry.integrity_mode !== actual.integrity_mode ||
+         entry.sha256 !== actual.sha256 || entry.size_bytes !== actual.size_bytes)) {
       throw new Error(`Distribution manifest hash mismatch: ${entry.path}`);
     }
   }

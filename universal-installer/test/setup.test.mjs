@@ -10,6 +10,69 @@ import { setupWorkspace, connectProject } from "../src/setup.mjs";
 import { planSync, applySync, rollbackSync, validateSyncCandidate, verifySync } from "../src/sync.mjs";
 import { verifyAgents } from "../src/verify-agents.mjs";
 
+function canonicalTextBytes(content) {
+  const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(content);
+  return Buffer.from(text.replace(/\r\n/g, "\n"), "utf8");
+}
+
+function makeIntegrityEntry(filePath, content, integrityMode) {
+  const integrityContent = integrityMode === "text-lf" ? canonicalTextBytes(content) : content;
+  return {
+    path: filePath,
+    classification: "REQUIRED_PUBLIC_DISTRIBUTION",
+    integrity_mode: integrityMode,
+    size_bytes: integrityContent.byteLength,
+    sha256: createHash("sha256").update(integrityContent).digest("hex")
+  };
+}
+
+async function createIntegritySource(source, { guideContent = "# Verified guide\n", binaryContent } = {}) {
+  const manifestPath = "06-audit/PUBLIC-DISTRIBUTION-MANIFEST.json";
+  const metadata = { name: "AI-SKILLS", public_distribution_manifest: manifestPath };
+  await mkdir(path.join(source, "06-audit"), { recursive: true });
+  const metadataContent = Buffer.from(`${JSON.stringify(metadata)}\n`, "utf8");
+  await writeFile(path.join(source, "MANIFEST.json"), metadataContent);
+  const guideBytes = Buffer.isBuffer(guideContent) ? guideContent : Buffer.from(guideContent, "utf8");
+  await mkdir(path.join(source, "docs"), { recursive: true });
+  await writeFile(path.join(source, "docs", "guide.md"), guideBytes);
+  const entries = [
+    makeIntegrityEntry("MANIFEST.json", metadataContent, "text-lf"),
+    makeIntegrityEntry("docs/guide.md", guideBytes, "text-lf")
+  ];
+  if (binaryContent) {
+    await mkdir(path.join(source, "assets"), { recursive: true });
+    await writeFile(path.join(source, "assets", "payload.bin"), binaryContent);
+    entries.push(makeIntegrityEntry("assets/payload.bin", binaryContent, "binary"));
+  }
+  entries.push({
+    path: manifestPath,
+    classification: "REQUIRED_PUBLIC_DISTRIBUTION",
+    integrity_mode: "text-lf",
+    size_bytes: null,
+    sha256: null
+  });
+  await writeFile(
+    path.join(source, manifestPath),
+    `${JSON.stringify({ files: entries }, null, 2)}\n`,
+    "utf8"
+  );
+  return { manifestPath, guidePath: path.join(source, "docs", "guide.md") };
+}
+
+function runGit(directory, args) {
+  return new Promise((resolve, reject) => {
+    const child = spawn("git", ["-C", directory, ...args], { windowsHide: true });
+    let stdout = "";
+    let stderr = "";
+    child.stdout.setEncoding("utf8").on("data", (chunk) => { stdout += chunk; });
+    child.stderr.setEncoding("utf8").on("data", (chunk) => { stderr += chunk; });
+    child.on("error", reject);
+    child.on("close", (code) => code === 0
+      ? resolve(stdout)
+      : reject(new Error(`git ${args.join(" ")} failed: ${stderr}`)));
+  });
+}
+
 test("first-time setup creates a project and project-local knowledge copy without overwriting", async () => {
   const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-installer-"));
   const workspace = path.join(root, "workspace");
@@ -80,11 +143,11 @@ test("AI-SKILLS setup copies only hash-validated public distribution files", asy
   await writeFile(path.join(source, "MANIFEST.json"), `${JSON.stringify(rootMetadata)}\n`, "utf8");
   const hash = (content) => createHash("sha256").update(content).digest("hex");
   const entries = [
-    { path: "MANIFEST.json", classification: "REQUIRED_PUBLIC_DISTRIBUTION", size_bytes: Buffer.byteLength(`${JSON.stringify(rootMetadata)}\n`), sha256: hash(`${JSON.stringify(rootMetadata)}\n`) },
-    { path: approvedPath, classification: "REQUIRED_PUBLIC_DISTRIBUTION", size_bytes: Buffer.byteLength(approvedContent), sha256: hash(approvedContent) },
+    { path: "MANIFEST.json", classification: "REQUIRED_PUBLIC_DISTRIBUTION", integrity_mode: "text-lf", size_bytes: Buffer.byteLength(`${JSON.stringify(rootMetadata)}\n`), sha256: hash(`${JSON.stringify(rootMetadata)}\n`) },
+    { path: approvedPath, classification: "REQUIRED_PUBLIC_DISTRIBUTION", integrity_mode: "text-lf", size_bytes: Buffer.byteLength(approvedContent), sha256: hash(approvedContent) },
     { path: candidatePath, classification: "NEEDS_OWNER_REVIEW", size_bytes: Buffer.byteLength(candidateContent), sha256: null },
     { path: runtimePath, classification: "EXCLUDE_PRIVATE_OR_RUNTIME", size_bytes: Buffer.byteLength(runtimeContent), sha256: null },
-    { path: manifestPath, classification: "REQUIRED_PUBLIC_DISTRIBUTION", size_bytes: null, sha256: null }
+    { path: manifestPath, classification: "REQUIRED_PUBLIC_DISTRIBUTION", integrity_mode: "text-lf", size_bytes: null, sha256: null }
   ];
   await writeFile(path.join(source, manifestPath), `${JSON.stringify({ files: entries })}\n`, "utf8");
   try {
@@ -105,6 +168,125 @@ test("AI-SKILLS setup copies only hash-validated public distribution files", asy
       knowledgeSource: source
     }, { confirm: true }), /hash does not match/i);
     await assert.rejects(readFile(path.join(workspace, "tampered", "README.md")), { code: "ENOENT" });
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("distribution integrity accepts LF and CRLF text checkouts", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-line-endings-"));
+  const lfSource = path.join(root, "lf-source");
+  const crlfSource = path.join(root, "crlf-source");
+  const workspace = path.join(root, "workspace");
+  const expected = "# Verified guide\nFirst line\nSecond line\n";
+  try {
+    await createIntegritySource(lfSource, { guideContent: expected });
+    await createIntegritySource(crlfSource, { guideContent: expected.replace(/\n/g, "\r\n") });
+    const lf = await setupWorkspace({
+      workspace,
+      projectName: "lf",
+      knowledgeSource: lfSource
+    }, { confirm: true });
+    const crlf = await setupWorkspace({
+      workspace,
+      projectName: "crlf",
+      knowledgeSource: crlfSource
+    }, { confirm: true });
+    assert.equal(lf.status, "SUCCEEDED");
+    assert.equal(crlf.status, "SUCCEEDED");
+    assert.equal(
+      await readFile(path.join(workspace, "crlf", "AI-SKILLS", "docs", "guide.md"), "utf8"),
+      expected.replace(/\n/g, "\r\n")
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("distribution integrity accepts a Git core.autocrlf=true checkout", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-autocrlf-"));
+  const source = path.join(root, "source");
+  const workspace = path.join(root, "workspace");
+  const expected = "# Verified guide\nFirst line\nSecond line\n";
+  try {
+    const { guidePath } = await createIntegritySource(source, { guideContent: expected });
+    await runGit(source, ["init"]);
+    await runGit(source, ["config", "core.autocrlf", "true"]);
+    await runGit(source, ["config", "user.email", "test@example.invalid"]);
+    await runGit(source, ["config", "user.name", "Synthetic Test"]);
+    await runGit(source, ["add", "."]);
+    await runGit(source, ["commit", "-m", "line-ending fixture"]);
+    await rm(guidePath);
+    await runGit(source, ["checkout", "--", "docs/guide.md"]);
+    const checkedOutBytes = await readFile(guidePath);
+    assert.equal((await runGit(source, ["config", "--get", "core.autocrlf"])).trim(), "true");
+    assert.ok(checkedOutBytes.includes(Buffer.from([0x0d, 0x0a])));
+    assert.equal(
+      checkedOutBytes.byteLength,
+      Buffer.byteLength(expected) + (expected.match(/\n/g) || []).length
+    );
+
+    const result = await setupWorkspace({
+      workspace,
+      projectName: "autocrlf",
+      knowledgeSource: source
+    }, { confirm: true });
+    assert.equal(result.status, "SUCCEEDED");
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("distribution integrity rejects modified and missing text files", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-integrity-errors-"));
+  const modifiedSource = path.join(root, "modified-source");
+  const missingSource = path.join(root, "missing-source");
+  const workspace = path.join(root, "workspace");
+  try {
+    const modified = await createIntegritySource(modifiedSource);
+    await writeFile(modified.guidePath, "# Tampered guide\n", "utf8");
+    await assert.rejects(setupWorkspace({
+      workspace,
+      projectName: "modified",
+      knowledgeSource: modifiedSource
+    }, { confirm: true }), /hash does not match/i);
+
+    const missing = await createIntegritySource(missingSource);
+    await rm(missing.guidePath);
+    await assert.rejects(setupWorkspace({
+      workspace,
+      projectName: "missing",
+      knowledgeSource: missingSource
+    }, { confirm: true }), { code: "ENOENT" });
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("binary distribution integrity remains byte-exact", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-binary-integrity-"));
+  const source = path.join(root, "source");
+  const workspace = path.join(root, "workspace");
+  const binaryContent = Buffer.from([0x00, 0x0a, 0xff, 0x42]);
+  try {
+    await createIntegritySource(source, { binaryContent });
+    const valid = await setupWorkspace({
+      workspace,
+      projectName: "binary-valid",
+      knowledgeSource: source
+    }, { confirm: true });
+    assert.equal(valid.status, "SUCCEEDED");
+    assert.deepEqual(
+      await readFile(path.join(workspace, "binary-valid", "AI-SKILLS", "assets", "payload.bin")),
+      binaryContent
+    );
+
+    await writeFile(path.join(source, "assets", "payload.bin"), Buffer.from([0x00, 0x0d, 0x0a, 0xff, 0x42]));
+    await assert.rejects(setupWorkspace({
+      workspace,
+      projectName: "binary-modified",
+      knowledgeSource: source
+    }, { confirm: true }), /size does not match|hash does not match/i);
   } finally {
     await rm(root, { recursive: true, force: true });
   }

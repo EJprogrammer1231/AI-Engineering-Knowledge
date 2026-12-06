@@ -29,6 +29,8 @@ Existing sibling knowledge files are preserved.
 
 When the knowledge source is this AI-SKILLS repository, the installer validates each required/optional file against the public distribution manifest and copies only those files. Candidate Agent Skills, owner-review items, private audit artifacts, and local runtime state are excluded. Generic sources without AI-SKILLS release metadata retain the generic copy behavior, with runtime/cache directories always excluded.
 
+Distribution entries declare an `integrity_mode`. The generator classifies `.md`, `.json`, `.mjs`, and `.yml` files, `LICENSE`, `.gitignore`, and extensionless files under `project-bootstrap/templates/gitignore/` as UTF-8 text. Text is hashed and sized after CRLF-to-LF canonicalization, so Git checkouts using LF or Windows `core.autocrlf=true` validate identically. Every other file type is classified as binary and checked against exact raw bytes. The installer requires a recognized mode from each distributed manifest entry; missing modes, missing files, size mismatches, and hash mismatches fail installation. Text validation does not ignore content changes.
+
 ## Agent discovery and verification
 
 ```powershell

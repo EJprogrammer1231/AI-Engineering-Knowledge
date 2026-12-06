@@ -6,7 +6,7 @@
   "remote_verification": "not performed: gh authentication unavailable; remote main/tag observed by git ls-remote",
   "inventory_scope": "Regular files classified REQUIRED_PUBLIC_DISTRIBUTION, OPTIONAL_PUBLIC_DOCUMENTATION, or APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY; excludes runtime, owner-review, secret/sensitive, MOPA, unrelated/unapproved files, .git/**, node_modules/**, and this inventory itself.",
   "file_count": 241,
-  "total_bytes": 1356968,
+  "total_bytes": 1380516,
   "self_hash_note": "This inventory does not hash itself. The file-level classification manifest omits its hash for the same non-recursive-integrity reason.",
   "skills": {
     "discovered_count": 7,
@@ -80,1447 +80,1688 @@
       "path": ".agents/skills/agent-skill-builder/SKILL.md",
       "size_bytes": 2225,
       "sha256": "90a231ade0d312651f086941c61bcbf1bb3af12830a8e3f354ead3d3032a7a83",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/knowledge-updater/SKILL.md",
       "size_bytes": 3310,
       "sha256": "2dc26da867c879982ef1da02371e7b537eb7a84d5ae1d5b65c7d6185c7800de5",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/project-evidence-documentation/SKILL.md",
       "size_bytes": 4556,
       "sha256": "2c03d4ff5fe720419ecd96d14efc3f73f1e902e961730f811f06c98b8bd37182",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
-    },
-    {
-      "path": ".agents/skills/web-color-system/eval/check-contrast.mjs",
-      "size_bytes": 1457,
-      "sha256": "cadfd9afc2c70b57ef589d1bd654b4939c9c5cdf880744ee476578126cc9bcb4",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-color-system/EVALUATION.md",
       "size_bytes": 4816,
       "sha256": "9608b16f9046a053e7602308c74b0c39642d2c645118fff418af6cab6fca055d",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
-    },
-    {
-      "path": ".agents/skills/web-color-system/references/accessibility-and-charts.md",
-      "size_bytes": 3946,
-      "sha256": "c31f5f2fda9295ce38d3b7c2757de64c0a37552a69c84f5b57031671425023e8",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
-    },
-    {
-      "path": ".agents/skills/web-color-system/references/palette-and-theme-method.md",
-      "size_bytes": 6346,
-      "sha256": "8f61fda0977f1850af5725ba123d0f94372192d9c4208478d00fbdffb9e66268",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-color-system/SKILL.md",
       "size_bytes": 5317,
       "sha256": "47798adc088bd9254b6fbabcd2a3ab1d3c7e8eb8a400dade13adffada23ba78c",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-color-system/SOURCES.md",
       "size_bytes": 6129,
       "sha256": "e2d38d69a4674b3314e1b70229458e7d072e48626d9152991f6c4b15c62a63dc",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "integrity_mode": "text-lf"
     },
     {
-      "path": ".agents/skills/web-content-clarity/references/accessibility.md",
-      "size_bytes": 1439,
-      "sha256": "20672ef60ebe93bcc65d675ff561aef77500a170c974767e8527e9cfa1919d98",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
+      "path": ".agents/skills/web-color-system/eval/check-contrast.mjs",
+      "size_bytes": 1457,
+      "sha256": "cadfd9afc2c70b57ef589d1bd654b4939c9c5cdf880744ee476578126cc9bcb4",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "integrity_mode": "text-lf"
     },
     {
-      "path": ".agents/skills/web-content-clarity/references/EVALUATION.md",
-      "size_bytes": 4972,
-      "sha256": "bd5929366a1ef02faee1fead9e830e80f7f81115bc9fada121a8fdf8c1a5c75e",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
+      "path": ".agents/skills/web-color-system/references/accessibility-and-charts.md",
+      "size_bytes": 3946,
+      "sha256": "c31f5f2fda9295ce38d3b7c2757de64c0a37552a69c84f5b57031671425023e8",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "integrity_mode": "text-lf"
     },
     {
-      "path": ".agents/skills/web-content-clarity/references/icon-discipline.md",
-      "size_bytes": 1126,
-      "sha256": "c7634e827f9acc613e5312ea97014a2214b74c1bee75f046729428e9625c3f07",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
-    },
-    {
-      "path": ".agents/skills/web-content-clarity/references/information-density.md",
-      "size_bytes": 1363,
-      "sha256": "c4a098e4b2c2d7af585985a0f814aa4f0698eb8be582d1f109201f19f78b68e7",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
-    },
-    {
-      "path": ".agents/skills/web-content-clarity/references/professional-ui-style.md",
-      "size_bytes": 1604,
-      "sha256": "6ab333c287c39452763dda951df197ffe86159941ad947eaf4d17b8b6b2372b2",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
-    },
-    {
-      "path": ".agents/skills/web-content-clarity/references/text-discipline.md",
-      "size_bytes": 2339,
-      "sha256": "6d140dec7d155e1a7d83fe7f92b0f47f3fa421f22d423dcbf0e386407505d2ed",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
-    },
-    {
-      "path": ".agents/skills/web-content-clarity/references/visual-hierarchy.md",
-      "size_bytes": 1267,
-      "sha256": "d65851354f7603115db016f6fa3f4e57a3297dcffb44abb2b64a35acab9b148a",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
+      "path": ".agents/skills/web-color-system/references/palette-and-theme-method.md",
+      "size_bytes": 6346,
+      "sha256": "8f61fda0977f1850af5725ba123d0f94372192d9c4208478d00fbdffb9e66268",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-content-clarity/SKILL.md",
       "size_bytes": 6902,
       "sha256": "8be92a31a5800e7a617e5b72f6ec65b2f2c4fd9f33f0f5460d4fd5715abb93b2",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-content-clarity/SOURCES-AND-ATTRIBUTION.md",
       "size_bytes": 5884,
       "sha256": "a1a0c654cc218637101da36ce8fded4b5f7d01f8ae3e49b80940bb15f1702339",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "integrity_mode": "text-lf"
     },
     {
-      "path": ".agents/skills/web-responsive-design/references/EVALUATION.md",
-      "size_bytes": 3654,
-      "sha256": "9aab6a8a70791a5a6f8777978136f69997cc6384d7dc61160aa04898c2f9d384",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
+      "path": ".agents/skills/web-content-clarity/references/EVALUATION.md",
+      "size_bytes": 4972,
+      "sha256": "bd5929366a1ef02faee1fead9e830e80f7f81115bc9fada121a8fdf8c1a5c75e",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "integrity_mode": "text-lf"
     },
     {
-      "path": ".agents/skills/web-responsive-design/references/framework-guidance.md",
-      "size_bytes": 1283,
-      "sha256": "1542b2004fccb9ba95c59d76b65112e1181f68a00542e64724d479fb54fcb2df",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
+      "path": ".agents/skills/web-content-clarity/references/accessibility.md",
+      "size_bytes": 1439,
+      "sha256": "20672ef60ebe93bcc65d675ff561aef77500a170c974767e8527e9cfa1919d98",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "integrity_mode": "text-lf"
     },
     {
-      "path": ".agents/skills/web-responsive-design/references/intrinsic-layouts.md",
-      "size_bytes": 1384,
-      "sha256": "be6c9eb1702a581185ffb627f7f6a33538f91ae662140d0748ef7e9b74c96857",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
+      "path": ".agents/skills/web-content-clarity/references/icon-discipline.md",
+      "size_bytes": 1126,
+      "sha256": "c7634e827f9acc613e5312ea97014a2214b74c1bee75f046729428e9625c3f07",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "integrity_mode": "text-lf"
     },
     {
-      "path": ".agents/skills/web-responsive-design/references/mobile-first-design.md",
-      "size_bytes": 1374,
-      "sha256": "f8c0e0f31c73971c00b0bfda8448e2cd9a03cc7cc8b780122281c59a52de2ada",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
+      "path": ".agents/skills/web-content-clarity/references/information-density.md",
+      "size_bytes": 1363,
+      "sha256": "c4a098e4b2c2d7af585985a0f814aa4f0698eb8be582d1f109201f19f78b68e7",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "integrity_mode": "text-lf"
     },
     {
-      "path": ".agents/skills/web-responsive-design/references/responsive-components.md",
-      "size_bytes": 2056,
-      "sha256": "0bf050833169303819647403d2ea8fbbcbcafed4f8141c2c309ae687ad85bf88",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
+      "path": ".agents/skills/web-content-clarity/references/professional-ui-style.md",
+      "size_bytes": 1604,
+      "sha256": "6ab333c287c39452763dda951df197ffe86159941ad947eaf4d17b8b6b2372b2",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "integrity_mode": "text-lf"
     },
     {
-      "path": ".agents/skills/web-responsive-design/references/SOURCES-AND-ATTRIBUTION.md",
-      "size_bytes": 3196,
-      "sha256": "d7bb1f380d8e9ebfde9fa5406427982417d45c356537e1f92c3aa31adb7f4ec9",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
+      "path": ".agents/skills/web-content-clarity/references/text-discipline.md",
+      "size_bytes": 2339,
+      "sha256": "6d140dec7d155e1a7d83fe7f92b0f47f3fa421f22d423dcbf0e386407505d2ed",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "integrity_mode": "text-lf"
     },
     {
-      "path": ".agents/skills/web-responsive-design/references/testing-and-verification.md",
-      "size_bytes": 1690,
-      "sha256": "f66e711000b94fe0ff7f3006706bc92d4b55480a686f445bcb41b6e609737ced",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
+      "path": ".agents/skills/web-content-clarity/references/visual-hierarchy.md",
+      "size_bytes": 1267,
+      "sha256": "d65851354f7603115db016f6fa3f4e57a3297dcffb44abb2b64a35acab9b148a",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-responsive-design/SKILL.md",
       "size_bytes": 5947,
       "sha256": "795023e9924777dad0d0916cc13fc7d08a8cea501338e210111e04a27511ac29",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "integrity_mode": "text-lf"
     },
     {
-      "path": ".agents/skills/web-typography/references/implementation-patterns.md",
-      "size_bytes": 5719,
-      "sha256": "3a6443d25239f2540e4023641e6134276b7d6f16c3a0056e1bfa3be251b6140c",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
+      "path": ".agents/skills/web-responsive-design/references/EVALUATION.md",
+      "size_bytes": 3654,
+      "sha256": "9aab6a8a70791a5a6f8777978136f69997cc6384d7dc61160aa04898c2f9d384",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "integrity_mode": "text-lf"
     },
     {
-      "path": ".agents/skills/web-typography/references/quality-checklist.md",
-      "size_bytes": 2973,
-      "sha256": "cd0715c16b48d0b31d952168677641f0a211dfe18ef84c7b9259dbe26799aac4",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
+      "path": ".agents/skills/web-responsive-design/references/SOURCES-AND-ATTRIBUTION.md",
+      "size_bytes": 3196,
+      "sha256": "d7bb1f380d8e9ebfde9fa5406427982417d45c356537e1f92c3aa31adb7f4ec9",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".agents/skills/web-responsive-design/references/framework-guidance.md",
+      "size_bytes": 1283,
+      "sha256": "1542b2004fccb9ba95c59d76b65112e1181f68a00542e64724d479fb54fcb2df",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".agents/skills/web-responsive-design/references/intrinsic-layouts.md",
+      "size_bytes": 1384,
+      "sha256": "be6c9eb1702a581185ffb627f7f6a33538f91ae662140d0748ef7e9b74c96857",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".agents/skills/web-responsive-design/references/mobile-first-design.md",
+      "size_bytes": 1374,
+      "sha256": "f8c0e0f31c73971c00b0bfda8448e2cd9a03cc7cc8b780122281c59a52de2ada",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".agents/skills/web-responsive-design/references/responsive-components.md",
+      "size_bytes": 2056,
+      "sha256": "0bf050833169303819647403d2ea8fbbcbcafed4f8141c2c309ae687ad85bf88",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".agents/skills/web-responsive-design/references/testing-and-verification.md",
+      "size_bytes": 1690,
+      "sha256": "f66e711000b94fe0ff7f3006706bc92d4b55480a686f445bcb41b6e609737ced",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-typography/SKILL.md",
       "size_bytes": 5364,
       "sha256": "52f3943a72f0c5fcfad734cf0b3dc317c0cc9abc0a0d4c4af3cfd4d45278c520",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-typography/SOURCES.md",
       "size_bytes": 2571,
       "sha256": "9698f516b8d7cdc1cf13ab504baaa7f73c07cd91dcaf8c8fe02b904e164880ec",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "integrity_mode": "text-lf"
     },
     {
-      "path": ".github/copilot-instructions.md",
-      "size_bytes": 1276,
-      "sha256": "fe587f57a67e6431383f6c9ac589d14d634cc9adcadf0bb468a3dff2e6fb279d",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "path": ".agents/skills/web-typography/references/implementation-patterns.md",
+      "size_bytes": 5719,
+      "sha256": "3a6443d25239f2540e4023641e6134276b7d6f16c3a0056e1bfa3be251b6140c",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".agents/skills/web-typography/references/quality-checklist.md",
+      "size_bytes": 2973,
+      "sha256": "cd0715c16b48d0b31d952168677641f0a211dfe18ef84c7b9259dbe26799aac4",
+      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "integrity_mode": "text-lf"
     },
     {
       "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
       "size_bytes": 943,
       "sha256": "a85bac5fb404425dafe36fe384fd9786ed436c3c29616ea6c809569231a2c311",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
       "size_bytes": 918,
       "sha256": "cecb5a9665e26bf0628211044d88fb8398e0603b792d75740cdffcda438462e7",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/copilot-instructions.md",
+      "size_bytes": 1276,
+      "sha256": "fe587f57a67e6431383f6c9ac589d14d634cc9adcadf0bb468a3dff2e6fb279d",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": ".gitignore",
       "size_bytes": 638,
       "sha256": "3190e72f3b4c272a2f342098845425f66df53ac758fdce60295ea7fe04d087be",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": ".mcp.json",
       "size_bytes": 263,
       "sha256": "d859b69a6a322af023383bd88ce94e944c7f882e8cfa581f36f3e216530c99b4",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "00-core/brain-operating-contract.md",
       "size_bytes": 1609,
       "sha256": "a028b1a8f239c9dd6b2dc9b04d287b23e76500ae26e2e6758a01e9673ac49910",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "00-core/knowledge-lifecycle-and-retrieval.md",
       "size_bytes": 1430,
       "sha256": "5ef319f56c7f731dba956d3ab7481f3254b8fe57c2b6f57f7adc4f51b63f9686",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "00-core/skill-selection-and-routing.md",
       "size_bytes": 1321,
       "sha256": "a6dea091ae53d5fcfe6b7c3e29bb27b95fbd614a958323b9f55122e099a849b5",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "01-universal-skills/engineering-experience-capture.md",
       "size_bytes": 501,
       "sha256": "f26451a57634fa9b433415a448583486acf4c2261ad2f63381ad40908743a817",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "01-universal-skills/knowledge-freshness-and-invalidation.md",
       "size_bytes": 541,
       "sha256": "d140cf045dbf5944db5436fc3847274b4e0afaa0f4db64e112ef6f7273e688ad",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "01-universal-skills/knowledge-retrieval-and-token-efficiency.md",
       "size_bytes": 834,
       "sha256": "aed64ca205c4bcd91a91eebee5e84cb8d86ff3d802324fb696eb4cbdb86337a6",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "01-universal-skills/persistent-project-memory.md",
       "size_bytes": 872,
       "sha256": "84a30dd72df01a1abf53b04952f360690a4b0d27b80c17c1d5e16c3e7c4044ce",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "01-universal-skills/temporary-to-durable-learning.md",
       "size_bytes": 701,
       "sha256": "a85a0096f6d266d3b3fef31c4b7b6dacd6e84661e85340f777678c7ee65a252b",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "02-specialized-skills/client-discovery-and-business-analysis.md",
       "size_bytes": 865,
       "sha256": "299b312ca1cf3833f826b5960292fbf1f8cec0cb3a43939e9a90dd972e2976e0",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "02-specialized-skills/frontend-consistency-and-ui-ux.md",
       "size_bytes": 1357,
       "sha256": "58b066e3006adbe5eedd8a6a3b4d97e6591e8b93e9d55b29e7c3d8688789323d",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "02-specialized-skills/production-deployment-and-operations.md",
       "size_bytes": 867,
       "sha256": "d10c372314779d26392d30b12f86b17d4abadfa6e6d7bd09d1cd22281ebda7ca",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "02-specialized-skills/proposal-and-scope-management.md",
       "size_bytes": 641,
       "sha256": "c4c534e8811071cee78f7f0f83d156db91befcf922659bf7747dcf6b5c46160f",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "02-specialized-skills/requirements-intelligence-and-gap-analysis.md",
       "size_bytes": 602,
       "sha256": "c04e816ce287715ed862a0b38a0dc6f38814cc4aa8beaebdebed81626a4a6f1a",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "02-specialized-skills/sdlc-and-change-management.md",
       "size_bytes": 836,
       "sha256": "88eeb6ffaa02439a71e3dcfd3657a27c0cb3c99b89c18e6319de03e05b936999",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "02-specialized-skills/security-engineering.md",
       "size_bytes": 1610,
       "sha256": "10e63b1817989ea6b40a1521fc919cbe592726b409071d88d3e66e5e36fa375a",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "02-specialized-skills/solution-expansion-and-feature-prioritization.md",
       "size_bytes": 428,
       "sha256": "304fa1379fc19f047661cf4d8e95270d0f86035f3682ca17a14e9831b291e3d3",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "02-specialized-skills/system-design-and-architecture.md",
       "size_bytes": 1005,
       "sha256": "df72717009379f08f676c67f99c1a2af1aa4cfc8c03e8a68290b889e3893f9e0",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "02-specialized-skills/testing-and-verification.md",
-      "size_bytes": 802,
-      "sha256": "a5a349fcd163ea3c317a1603129281bd3155dc1411a3d58b12fc74e972861f0f",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "03-technology-adapters/deployment/deployment.md",
-      "size_bytes": 496,
-      "sha256": "631ab7c8dc1d8b755fc631256e5985327921a0aa406425d654d3291bc7d93ae3",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "03-technology-adapters/javascript/javascript.md",
-      "size_bytes": 522,
-      "sha256": "b7fc0e7f2fc71419d90ac5c35b22969b9c9882f84aa7293b41d533cb127cf82a",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "03-technology-adapters/mongodb/mongodb.md",
-      "size_bytes": 564,
-      "sha256": "fb22c15184101350393684829eb4a58c413f86d3f4b1139cc71314eecc89e088",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "03-technology-adapters/node-express/node-express.md",
-      "size_bytes": 617,
-      "sha256": "e9f07556e9b101a260fda230bde94f72da150657176150260559d5efc7290613",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "03-technology-adapters/react/react.md",
-      "size_bytes": 563,
-      "sha256": "e91a2c9734fa092264fc860d3f231e5496051d9b7223804aedd60d1326359428",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "size_bytes": 1405,
+      "sha256": "e2252851c54c513cd02cac2bfa687d61e9878be4724b2909351ba1fc9e7a2155",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "03-technology-adapters/README.md",
       "size_bytes": 247,
       "sha256": "f21d461cfd3f6bfde7e9c8c7593bf5e1ffc2677d73b1763c6a147a25cd128710",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "03-technology-adapters/deployment/deployment.md",
+      "size_bytes": 496,
+      "sha256": "631ab7c8dc1d8b755fc631256e5985327921a0aa406425d654d3291bc7d93ae3",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "03-technology-adapters/javascript/javascript.md",
+      "size_bytes": 522,
+      "sha256": "b7fc0e7f2fc71419d90ac5c35b22969b9c9882f84aa7293b41d533cb127cf82a",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "03-technology-adapters/mongodb/mongodb.md",
+      "size_bytes": 564,
+      "sha256": "fb22c15184101350393684829eb4a58c413f86d3f4b1139cc71314eecc89e088",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "03-technology-adapters/node-express/node-express.md",
+      "size_bytes": 617,
+      "sha256": "e9f07556e9b101a260fda230bde94f72da150657176150260559d5efc7290613",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "03-technology-adapters/react/react.md",
+      "size_bytes": 563,
+      "sha256": "e91a2c9734fa092264fc860d3f231e5496051d9b7223804aedd60d1326359428",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "04-agent-adapters/agent-integration-contract.md",
       "size_bytes": 1192,
       "sha256": "0a91d77dfcb368fabb0e42dc4e1e29cc53bb44509350bdf808eab245c44c7479",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "04-agent-adapters/codex/README.md",
       "size_bytes": 2324,
       "sha256": "dcaff422502217271751ece7729fef15d6fe80fb101e4019d2c5b024b9c2b756",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "04-agent-adapters/other-agents/README.md",
       "size_bytes": 280,
       "sha256": "48636e615ccb5758f9be683010ee3b90cb3066006ac6f112e76bd77ebc232ca5",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "04-agent-adapters/provider-event-contract.md",
       "size_bytes": 4346,
       "sha256": "3df4a2eb6c499345a968ac0bd4a824ea9ff9b053a8c176bab713447c33f949cb",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "04-agent-adapters/vscode-agents/knowledge-updater-integration.md",
-      "size_bytes": 2185,
-      "sha256": "7d90f26857a7a65c6b018b7a2d9092071aefac7076c7dd9b616a6f53584d9977",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "04-agent-adapters/vscode-agents/README.md",
       "size_bytes": 1775,
       "sha256": "7f18d0da2c06e87d2e012b33d11294f49454af7a22cb937bcbe1a5cb882c79f4",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "04-agent-adapters/vscode-agents/knowledge-updater-integration.md",
+      "size_bytes": 2185,
+      "sha256": "7d90f26857a7a65c6b018b7a2d9092071aefac7076c7dd9b616a6f53584d9977",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "05-project-context/project-context-template.md",
       "size_bytes": 591,
       "sha256": "6ac6a308c6bbf487f4807bf3dd5c40f9db40ef61005c4228cc799acc35244798",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "06-audit/AI-SKILLS-DISTRIBUTION-VALIDATION-20261205.md",
       "size_bytes": 13924,
       "sha256": "6c0a1a2cd5b347fc5af15591aecea7273c6a6b6d437791772ce3d35eee05778c",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "06-audit/AI-SKILLS-PUBLIC-DISTRIBUTION-AUDIT-20261205.md",
       "size_bytes": 8598,
       "sha256": "8f4f27bde8b1e4b669312a01c44f0400a9af88eaf119eb8d3c9498669a49b904",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "06-audit/AI-SKILLS-RETRIEVAL-IMPROVEMENT-AND-FINAL-VALIDATION-20261205-2248.md",
       "size_bytes": 13960,
       "sha256": "d756251e554bb27c7f991e785c55587667ceda02f62dfbb9022e9b74ca198270",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "06-audit/APPROVED-CODEX-SKILLS-20261206.json",
       "size_bytes": 6218,
       "sha256": "e4d688e37e760fbc451aaa3074330c761d80fb95a5d122d1989c52b128006f69",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "06-audit/FRESH-CLONE-VALIDATION-PLAN-20261205.md",
       "size_bytes": 5972,
       "sha256": "9ecb141705d9a299661635f8b5b8f9d10b6cebc9a1cfc142c2a0c4dd8fd0db38",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "06-audit/PUBLIC-DISTRIBUTION-MANIFEST-20261205.json",
-      "size_bytes": 132168,
-      "sha256": "73d05ffbe07f9e8c7f98dc83ea84c61c1c4a27ddb7e92d94f124193a8fc199b7",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
-    },
-    {
-      "path": "06-experience/candidates/README.md",
-      "size_bytes": 249,
-      "sha256": "12cd460beacb03d0129691bfee5ce85e544b30977441f792d1e161c74f1adb67",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "06-experience/experience-record-schema.md",
-      "size_bytes": 556,
-      "sha256": "36642c098337709070276eb1ef7bdfa43352de915c2373e4d0db0bbb2d9f6e74",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "06-experience/inbox/README.md",
-      "size_bytes": 215,
-      "sha256": "7fd4b17046704b68f6f8260cf7f88b8db4f8082a476326f8e6270f012871b02b",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "size_bytes": 145237,
+      "sha256": "f4199e7240a460332175004978acbfc156d3274a5f1cf98e52e694d2c51933ef",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "06-experience/README.md",
       "size_bytes": 1817,
       "sha256": "8ad842160ee42c35a6cca760f296488623c734e1f23b7a711532fad31a3e3a5e",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "06-experience/candidates/README.md",
+      "size_bytes": 249,
+      "sha256": "12cd460beacb03d0129691bfee5ce85e544b30977441f792d1e161c74f1adb67",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "06-experience/experience-record-schema.md",
+      "size_bytes": 556,
+      "sha256": "36642c098337709070276eb1ef7bdfa43352de915c2373e4d0db0bbb2d9f6e74",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "06-experience/inbox/README.md",
+      "size_bytes": 215,
+      "sha256": "7fd4b17046704b68f6f8260cf7f88b8db4f8082a476326f8e6270f012871b02b",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "06-experience/rejected/README.md",
       "size_bytes": 233,
       "sha256": "54923ceaf66fb20a44b121dae0ee37537ad566f4af5fee4388a459db01cda70c",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "07-evaluation/knowledge-reuse-and-token-efficiency-tests.md",
       "size_bytes": 1035,
       "sha256": "39e01122c2c1cfeb15056bae81e149e9c92b02ff5930e2a87e00498e326dcbf3",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "07-evaluation/retrieval-benchmark-v1/dataset.json",
       "size_bytes": 10531,
       "sha256": "9585a70d447280b3b82d6289012b91bd348ce2af9c231d5c9f531ac7c71cb1fe",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "07-evaluation/retrieval-benchmark-v1/results-20261205-final-snapshot.json",
       "size_bytes": 19680,
       "sha256": "48bbe61c0e5aada2e67435deaed9931f8e115439b8b3a0b5ad89df92d03ab005",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "07-evaluation/retrieval-benchmark-v1/results.json",
       "size_bytes": 19696,
       "sha256": "b3fabfc8808243f4143767cd08280402ac4ca8d60d9e0b76226c23ed3deb2561",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "07-evaluation/retrieval-benchmark-v1/run.mjs",
       "size_bytes": 10220,
       "sha256": "f5a546ef0ea964e72f52c68db89be392a3f6f9918d390fac89dd98f88ff0bb3f",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "08-governance/approval-policy.md",
       "size_bytes": 821,
       "sha256": "3db00a3236f7eb4afdc02ddf138a24882097cc47b4d3f7ecfb2d9975248fb2df",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "08-governance/changelog.md",
       "size_bytes": 4275,
       "sha256": "ab764f2868bb3f2ff957e63b2348ff28711b94a220e1b5a7e1c9b9e51341abd8",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "08-governance/knowledge-conflict-and-deprecation.md",
       "size_bytes": 614,
       "sha256": "6cc045f7093eae02abe96e94a2149f4dc0291777362775cb58f4fbb2e4cdc83f",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "08-governance/skill-promotion-and-versioning.md",
       "size_bytes": 712,
       "sha256": "59950d1747acbd0cf5c7a3ccbaa81f403fa553c4545278bdf2e36126de6085f9",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "09-shared-knowledge/skill-index.md",
       "size_bytes": 4232,
       "sha256": "f10417116d33c7b1ce48da59e4ad80d46d91bd96213844492cae036757f64691",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "09-shared-knowledge/skill-metadata-template.md",
       "size_bytes": 489,
       "sha256": "43b021192603bf85c7b9e0dc613ef7dcc18afcb526cfd7367f76a90ca2d88519",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "10-workflows/approved-requirements-to-implementation.md",
       "size_bytes": 601,
       "sha256": "5c2572882616233930b23496e01ccec20b930ac8e83228af62644cafc9a95298",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "10-workflows/bug-investigation-workflow.md",
       "size_bytes": 588,
       "sha256": "7bd1937e283bc10a4a40c808bc239c98b50335636ab4c0ebc9b302c9c997b1d0",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "10-workflows/change-request-and-scope-review.md",
       "size_bytes": 501,
       "sha256": "9151d72a56594c59797b9914e76870b546d5481ddae3d0b6ced75c37a2dfdd8b",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "10-workflows/client-to-system-proposal.md",
       "size_bytes": 751,
       "sha256": "a743ea80b805c31ac8df0f697a2891e39b3bed6b23df6883cbb8402d141dafde",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "10-workflows/feature-development-workflow.md",
       "size_bytes": 636,
       "sha256": "2dbad785fe90ccdeff8ba81af26b5e9c38f7d2f52d6734d0bdf929cee98baf96",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "10-workflows/new-project-workflow.md",
       "size_bytes": 685,
       "sha256": "1301ef1ed0ffbdc69bb65ed78be717dd07e5487dce691f5740182d12c0bd618e",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "10-workflows/release-and-deployment-workflow.md",
       "size_bytes": 603,
       "sha256": "d77ae390d1d69d77bd09382ddbfdcb04471b39cb180688d1102e02de97d0ed1f",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "10-workflows/security-review-workflow.md",
       "size_bytes": 616,
       "sha256": "842cb403f87300b9365ce22cf5e29686659ca4ee9941175819055abcbb91e669",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "11-templates/acceptance-criteria-template.md",
       "size_bytes": 296,
       "sha256": "8f3105d00f9ae88716f444562c717034fbe16cf1a99962c40351cfa00edb7ad2",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "11-templates/architecture-decision-template.md",
       "size_bytes": 314,
       "sha256": "b163d6b1736124c5f69c6a64be02e9a8124b5a634cfa7af5d37027d2c31944c8",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "11-templates/client-discovery-template.md",
       "size_bytes": 530,
       "sha256": "ca27ee7018f18601b3a0676cd76027b07a7898009812ee250a8e5625eea62554",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "11-templates/experience-record-template.md",
       "size_bytes": 404,
       "sha256": "4ba4c32353e1e6ca4296325688fde887122882865bdd31638c65d5483247c17d",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "11-templates/project-brief-template.md",
       "size_bytes": 398,
       "sha256": "a135c2b0f8f2c4bba5f03cefdc8f2eb5f00d867bd8ddb8974f42e879dd5a13f5",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "11-templates/requirements-register-template.md",
       "size_bytes": 362,
       "sha256": "f26360a061d07235ffa693d75961c6d6cd867bc0d55f23264a841ddb7ef161b3",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "11-templates/review-checklist-template.md",
       "size_bytes": 630,
       "sha256": "bca10ba0054ef218902b6dc10a23e4972bffc220a5b5c5c872ebbf0b928a26b3",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "11-templates/skill-template.md",
       "size_bytes": 325,
       "sha256": "c6708a0933680f502975ecddb0b7c3d18bcf47e4b2865c76582ef1ee15fd7f2e",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "11-templates/system-proposal-template.md",
       "size_bytes": 454,
       "sha256": "b2b81c6336a09497d02c3aff1c3e7899a278e0d7abb3f5fa9445c971f1fdfc99",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "ACCEPTANCE-CRITERIA.md",
       "size_bytes": 1904,
       "sha256": "c725a24c72ff4c9ec35ef15dde0890da72f0260cb9c85dca0a9957867b821dba",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "AGENTS.md",
       "size_bytes": 907,
       "sha256": "a7752e2ea596793ef4c10ec71b4b28624ad0b1f3bca97fcdc2e4dff7b2dc5a0f",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "CONTRIBUTING.md",
       "size_bytes": 1453,
       "sha256": "4ac5d591baaf6563bf6b0f314b6c58f745cdcf853dff87d1c3ba5f714abb4b6e",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
-    },
-    {
-      "path": "docs/PRIVACY.md",
-      "size_bytes": 2980,
-      "sha256": "ce41dc09a410b1ebd55155e38976c51202473928719d85de0398c359734f45e2",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "docs/PROVENANCE.md",
-      "size_bytes": 1870,
-      "sha256": "86ecaac29d92eec453f10c6f9fac6426e895041d93b5fa34106d306c879d03b1",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "INSTALLATION-FLOW.md",
       "size_bytes": 1670,
       "sha256": "31fae397e913692e224513b4a18c5b92e5b5fc64957816944d4d7ae8e9268272",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "INSTALLER-ARCHITECTURE.md",
       "size_bytes": 2184,
       "sha256": "c49f706b75a1edeb746c1ad400d6b1d439ac8ac185fd32e2f5ebc2bb069e1b03",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
-    },
-    {
-      "path": "intelligence-engine/package.json",
-      "size_bytes": 377,
-      "sha256": "259077975ddd3aeed102d418b35146c92b71e676111c39658cf55bbd96a67ba6",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "intelligence-engine/README.md",
-      "size_bytes": 1742,
-      "sha256": "859c27063e93a824924982bd7eb9c112777eb6c9c4ddd43ce5379615de2c0c1c",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "intelligence-engine/src/lifecycle.mjs",
-      "size_bytes": 4088,
-      "sha256": "a2f937693e0ae7262066bfcf01ce040f77a1ee39a00f222dc564f85819e67e82",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "intelligence-engine/test/lifecycle.test.mjs",
-      "size_bytes": 3013,
-      "sha256": "ce62cd6a57725fcbaef377bd119e13bd0cb32a796626cb68676d7f27bfad6507",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "knowledge-updater/package.json",
-      "size_bytes": 521,
-      "sha256": "8fdbe6a9b73b24a49883d8c69c01620b80a4e01f49868173e8d3023b28e0cde7",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "knowledge-updater/README.md",
-      "size_bytes": 2724,
-      "sha256": "8bc0e8316e6451a517ab7f8306f92d5847257dd06d8d9491ef574ae0ec99395a",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "knowledge-updater/src/adapters/codex.mjs",
-      "size_bytes": 268,
-      "sha256": "db3f313c63f88f086e5f9b00c3c8a851cb2ce8442d92e93686a3e633e75a3815",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "knowledge-updater/src/adapters/copilot.mjs",
-      "size_bytes": 272,
-      "sha256": "260744109fc304916b2070e0bb3700cc7f04f3ae5bd3a15fd7b9f1f50e099b5c",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "knowledge-updater/src/adapters/event-contract.mjs",
-      "size_bytes": 2264,
-      "sha256": "aa3d802ceb3ba808b429b64f0e2ed304df7c909e83e9cfd7dca961738c74a745",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "knowledge-updater/src/cli.mjs",
-      "size_bytes": 1803,
-      "sha256": "2db620fe97745555dcd8b7e5b9097cd0bc5af25e69ecfe21c72fdde144b45809",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "knowledge-updater/src/conflict-policy.mjs",
-      "size_bytes": 12638,
-      "sha256": "c53ff0d608bf94815793d2b084a8eab3a32c8a9056bb82eaa9408ab5b02eff29",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "knowledge-updater/src/mcp-server.mjs",
-      "size_bytes": 8245,
-      "sha256": "d42b935add07f1b192ad2d8d1689fdf4962d5bc5c6d761d3bffaa70ff4ff00f4",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "knowledge-updater/src/scope-policy.mjs",
-      "size_bytes": 2970,
-      "sha256": "e8aed82ff3bb4959a339a0086eeafc8f2675ef1315d3be03b9b455fa9658317c",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "knowledge-updater/src/updater.mjs",
-      "size_bytes": 17791,
-      "sha256": "cebbd95d1b8b09622e28048c976338f320fee5d08b4d52ed48a50faf02c72881",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "knowledge-updater/test/updater.test.mjs",
-      "size_bytes": 26369,
-      "sha256": "a9a9cbf5a2698f5a0a60414816c52650b9602bcfd5c2d5f9221db2438176a994",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "LICENSE",
       "size_bytes": 1072,
       "sha256": "0183db265b2f857d6eb874949c890e6184f03aedea032f2e5eb834a6b8c8bf18",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "LOCAL-BRAIN-END-TO-END-ACCEPTANCE.md",
       "size_bytes": 5319,
       "sha256": "cc7f18471aec9fcbad039d862b95d7a3d58cfb047618ae4510c890cc130b0507",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "LOCAL-ENGINEERING-BRAIN-ARCHITECTURE.md",
       "size_bytes": 3301,
       "sha256": "2442c7c566310baabd95c8f76d70da10a0174b16f6cb8b2202d75007a63047f0",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "LOCAL-ENGINEERING-BRAIN-BENCHMARK.md",
       "size_bytes": 1122,
       "sha256": "c0259f6e25e3d08656b6e58130ed34efbe9bb932bc17c35f483bc86d1d483110",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "LOCAL-ENGINEERING-BRAIN-TEST-REPORT.md",
       "size_bytes": 1475,
       "sha256": "64eb6a0f7b18bcb4f5fa5b4f2d86c7ea1bc9d6dd9a0e2bcccff10802273f20d2",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "M14-COPILOT-INTEGRATION-VALIDATION.md",
       "size_bytes": 1176,
       "sha256": "34e629b822c249fbb7c9c90e812e01b94aba37673b2b1aa7dd311ac647ce6a25",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "M14-END-TO-END-WORKFLOW-REPORT.md",
       "size_bytes": 4229,
       "sha256": "bb4099be70e6b41a860e3ac6cb335f01e00ef74c2345705613e6e0beaaf37753",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "M14-IMPLEMENTATION-GAPS.md",
       "size_bytes": 1202,
       "sha256": "1dae290761662448c938efee1dad25e663a20bdb5a18a2f6b6a6e3c577a7635d",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "M14-PROPOSAL-AND-GOVERNANCE-SIMULATION.md",
       "size_bytes": 936,
       "sha256": "3084060cd5b513deb2bf8d5b441d319ad7bda553bfc49c262c24dbb6f186a92f",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "M14-ROLLBACK-VALIDATION.md",
       "size_bytes": 431,
       "sha256": "3daa1fb0d50eda7598e32aa052c36e3625c55cbed7b127abd5ddd8b1eb6da791",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "M14-SECURITY-AND-PROVENANCE-REPORT.md",
       "size_bytes": 818,
       "sha256": "ef3b1cb23ce2d1212a2adcbcb5e06f254030ac3695245ebe3070c67330d2c189",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "M14-SKILL-DISCOVERY-VALIDATION.md",
       "size_bytes": 1168,
       "sha256": "5f4f658d9ab4be32393dd33750e68b6476990d0d8bfa4464f09722ace8648736",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "M14-VERSION-UPDATE-VALIDATION.md",
       "size_bytes": 599,
       "sha256": "55b14de1af5380d6e1c547a83cb4338ce9d521a49892272b03a1457bedc43b24",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "M15-COPILOT-DISCOVERY-EVIDENCE.md",
       "size_bytes": 1281,
       "sha256": "d495e55355571d2b95d1212ace86221ee78fe3c352f42a858b3fe19fdd1d94a5",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "M15-COPILOT-INVOCATION-RESULTS.md",
       "size_bytes": 955,
       "sha256": "ab8d5bbfdf93e9a8429b0856a3ab18e80f917261011425d3afa14258ba6d3ee8",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "M15-END-TO-END-ACCEPTANCE-REPORT.md",
       "size_bytes": 2720,
       "sha256": "ca8b386a1651700e43adb7ddbe49086f689ac1cf33286577e6a8e185e4ba365d",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "M15-ENVIRONMENT-CAPABILITY-AUDIT.md",
       "size_bytes": 1175,
       "sha256": "ec8a77cd78387daaa3a283c89fcf2c9dcc49bc96b6cfa4923844b6a640eebd57",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "M15-IMPLEMENTATION-GAPS.md",
       "size_bytes": 739,
       "sha256": "408d4a55b9bacd2acb6d5915028c87f8da14fa06fc856c3a7f43a358e4411a13",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "M15-PROJECT-ISOLATION-VALIDATION.md",
       "size_bytes": 806,
       "sha256": "0adf9e2f6add0867c90959893c754673f88401a93606feb43932f0a9884ceb57",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "M15-REAL-DEVELOPMENT-WORKFLOW.md",
       "size_bytes": 2554,
       "sha256": "cdf8120400561eb9124bb8df8d6e7046f61337d6a322c1171b08451cb8ba9ce5",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "M15-SKILL-PROPOSAL-VALIDATION.md",
       "size_bytes": 1109,
       "sha256": "609a29b09f37de449a7480c5de76f785256599446391f7f9478f2d915a3711c0",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "M15-UPDATE-WORKFLOW-VALIDATION.md",
       "size_bytes": 795,
       "sha256": "4114c044d97a8fe1509a8e9f341abd52938d2f2113415f5f7a66fe1f8bf7b34c",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "MANIFEST.json",
       "size_bytes": 2667,
       "sha256": "921b0157f5c740fa61075cf4d8a1e209d32f58935231ba080018de000de7508b",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "MASTER-PROMPT.md",
       "size_bytes": 7632,
       "sha256": "65216f29c395d33e846c6066c90b038751a1fa48533057519d6f6fed498d4ee6",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "OLLAMA-INTEGRATION-SPEC.md",
       "size_bytes": 2761,
       "sha256": "0cf693825e526df7a3ffb7abfedd76cab8d53bc1e887948605d24b2cc17f4ae1",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
-    },
-    {
-      "path": "package-lock.json",
-      "size_bytes": 2212,
-      "sha256": "f94601172949efe649f8b549d3af8f6af4d76d892a686b9d2a2d169d859a2a48",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "package.json",
-      "size_bytes": 1122,
-      "sha256": "9fafc3ac776d2897d58b01c2b1d75db321f7dc7775766f1242f6d5ef3cb010be",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "project-bootstrap/package.json",
-      "size_bytes": 981,
-      "sha256": "8caf24d0ac835abd3b66a2d361b4173f9fcc697c551b33e1487c3af5be6a6490",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "project-bootstrap/README.md",
-      "size_bytes": 9546,
-      "sha256": "7d302860e032719365bd542f00b808fa68dfbbf217b80d34ec300016a19923ed",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "project-bootstrap/src/apply-bootstrap.mjs",
-      "size_bytes": 7416,
-      "sha256": "85708bbd8975eab48742eb8ef37d05bbd74bb1e0c6d72c3a58c37de60e93b5ee",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "project-bootstrap/src/cli.mjs",
-      "size_bytes": 16435,
-      "sha256": "2b90bc6ac01ba18a8349efd08838d901961fe5f7785f0cfc5031efd9063ddf0f",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "project-bootstrap/src/detect-project.mjs",
-      "size_bytes": 32272,
-      "sha256": "b8ee6f1a0ba963a2d9d1c9d18bf118c9a7e2649809502eccb422d2fb387a3975",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "project-bootstrap/src/init-git.mjs",
-      "size_bytes": 8234,
-      "sha256": "fff1b9356d9bfa7015fb6b416292b5156efe1d8dfd74192fb5e44fa2d07dc4d9",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "project-bootstrap/src/plan-bootstrap.mjs",
-      "size_bytes": 9255,
-      "sha256": "23a53b1fb94670780ec03438b669f4457504f11e2af141358181b2d28ca35f2f",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "project-bootstrap/src/resolve-templates.mjs",
-      "size_bytes": 6842,
-      "sha256": "b4fb367a06db4b9d189cfc57e95ab67827a070f8f4f41e2a422a71ccba48ab9d",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "project-bootstrap/src/validate-project.mjs",
-      "size_bytes": 6657,
-      "sha256": "30e758c433057db1994b47915ff6b1640e937aff8b7d06264041a26fc32fb52f",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "project-bootstrap/templates/common/AGENTS.md",
-      "size_bytes": 1212,
-      "sha256": "3944e971ce744b995f05de2391f4b57c5e1226e32b64b90fa085bfd2654788ea",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "project-bootstrap/templates/common/README.md",
-      "size_bytes": 526,
-      "sha256": "8dfaf211b1fa361f1c0a0832bd493bd4565e630603e4251d789bea44cbc2ced7",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "project-bootstrap/templates/gitignore/generic",
-      "size_bytes": 147,
-      "sha256": "4596636f5a9682736775c6548836d6d8d1f5f23b7771415a86b9248e8f30d75b",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "project-bootstrap/templates/gitignore/javascript",
-      "size_bytes": 240,
-      "sha256": "21bf6589d3bcaf99b9a7319b795af5e84f69f55b58c18952c33da06862db2344",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "project-bootstrap/templates/gitignore/mern",
-      "size_bytes": 252,
-      "sha256": "da43e3fa0f596eb32b906b359446a73f62b42e36394a498b7ea50b373a30fede",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "project-bootstrap/templates/gitignore/node-express",
-      "size_bytes": 237,
-      "sha256": "4da440f848e42bdcb69794606e8f8a8346e38426d63cf52be3ae4b27d173ba2b",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "project-bootstrap/templates/gitignore/react-vite",
-      "size_bytes": 252,
-      "sha256": "da43e3fa0f596eb32b906b359446a73f62b42e36394a498b7ea50b373a30fede",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "project-bootstrap/templates/gitignore/typescript",
-      "size_bytes": 269,
-      "sha256": "c8efce2327f74318cea5a82ac20bf0a4a93ed283dfb1df6a661ffda5b62ad934",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "project-bootstrap/test/apply-bootstrap.test.mjs",
-      "size_bytes": 12191,
-      "sha256": "8e9ff57863dab47dabb1fec7a6c4a52881cb80d88010777e90c4ec2f0ef0b71c",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "project-bootstrap/test/cli.test.mjs",
-      "size_bytes": 13347,
-      "sha256": "50289795de08dd40f91a03d804644dd946eeb6d456546c438f9c784e65dfa003",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "project-bootstrap/test/detect-project.test.mjs",
-      "size_bytes": 25123,
-      "sha256": "55af452a4dd8cd5f2e88decb9c94c13c63cc70cf22e14a80b79c68477c24ac9a",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "project-bootstrap/test/end-to-end.test.mjs",
-      "size_bytes": 16416,
-      "sha256": "5df69b9329cd1c0abe5d40ad7e33d1af2de2404621e748355dcbb5687f1ecb03",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "project-bootstrap/test/git-test-env.mjs",
-      "size_bytes": 13164,
-      "sha256": "3ec1b18b1aef83f673554180c9bfaf91c84ec6f74a9bb402b9b4b76a3422b2b5",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "project-bootstrap/test/git-test-env.test.mjs",
-      "size_bytes": 17406,
-      "sha256": "afb487f56f6c193ca423586d298af656d972fbb0f29c71b43af98112990dbd3c",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "project-bootstrap/test/plan-bootstrap.test.mjs",
-      "size_bytes": 9820,
-      "sha256": "e3cc2e8ffa6b5850d33a8e924b681d24011e2cfdc345c8970a99fe304a83bf38",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "project-bootstrap/test/resolve-templates.test.mjs",
-      "size_bytes": 6748,
-      "sha256": "4a790ae845b817a11d489c1700eba266f157b5628f4f31bab77e2ab72bfbbd5f",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "project-bootstrap/test/validate-project.test.mjs",
-      "size_bytes": 4867,
-      "sha256": "d0523089ec4b49beb801fe4f78e2b29d9fc76086b704e18dbc6379d61c9de9ea",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "README.md",
       "size_bytes": 12734,
       "sha256": "d36599081e0504a58429eb6bca196e3b1833e33687c1f71cb680ec64c9a4627c",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "REAL-AGENT-KNOWLEDGE-DELIVERY-REPORT.md",
       "size_bytes": 6314,
       "sha256": "8518a78fed061565d600fc399b9211e0fd20a423e5406701b634d56f800aaa54",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "ROADMAP.md",
       "size_bytes": 10012,
       "sha256": "98880fe4924352e914a8b83567fbcc50d9cc0e8abf8bc2c69291960c3c9b451e",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
-    },
-    {
-      "path": "scripts/generate-release-integrity.mjs",
-      "size_bytes": 26137,
-      "sha256": "3fc5435f5a99b4dec912d52f1819e2720423f7620ac75d6e5edb03f895bd5f8c",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "scripts/validate-agent-skill-discovery.mjs",
-      "size_bytes": 6929,
-      "sha256": "4e0bf5a94689ec539256d519069b88f4ba17a1109e4c72ed883b5e97bae9262c",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "scripts/validate-knowledge.mjs",
-      "size_bytes": 9757,
-      "sha256": "2b5f067d17b02cc44b7e8a75b2e3d8546f2996df2b8c376153a5a21f9bf247e8",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "SECURITY-AND-SAFETY-SPEC.md",
       "size_bytes": 1699,
       "sha256": "4891231b80c665999db396940de8c467fc04f1f1c84919a8c1f2fdf6c3f1ebe0",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "SEMANTIC-RETRIEVAL-VALIDATION.md",
       "size_bytes": 2514,
       "sha256": "8b8ab879d6e6302e2b191743c03a44621198d6c094dda0afa0e94543c52477fb",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
-    },
-    {
-      "path": "skill-engine/GOVERNANCE.md",
-      "size_bytes": 11974,
-      "sha256": "ece4fb473b6274d6f82a12459a94f04ffb5b8b22cce193394239cf2facc8a916",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/OWNER-TRUST-SECURITY-TEST-PLAN.md",
-      "size_bytes": 9385,
-      "sha256": "516d15d31f4b963869c4c0067942d9dd095f1f9eb541434f79670e319b407b60",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/package.json",
-      "size_bytes": 909,
-      "sha256": "f718df36e266758f1b792967a7e1cac7505c361d76c0644bf91a82b2dc2fcfe7",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/README.md",
-      "size_bytes": 14088,
-      "sha256": "345e5c11ca402aa015966838572140e20e8eca7d06f2b2d21f780cac83c46b8b",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/schema/approval-record.v1.schema.json",
-      "size_bytes": 1911,
-      "sha256": "11099c07bd7c7a1eba7a1c08c9599826acca48f46ef18c19279eeed18c0d38b0",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/schema/approval-record.v2.schema.json",
-      "size_bytes": 2192,
-      "sha256": "3f2e91d8d02dd1b1030d9f26096e2744aca3639fad40220270e233863735c546",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/schema/approval-request.v1.schema.json",
-      "size_bytes": 1631,
-      "sha256": "009b6eec5baae4bbbbbf4e0b61688acd8ab5e780cfc568e29b30f4ffd1101d2b",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/schema/governance-event.v1.schema.json",
-      "size_bytes": 1049,
-      "sha256": "db842b103af779a23db848eaf5be4497d36bf0fd698bdfdfb5890c5dfe78d2fc",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/schema/owner-authorization-payload.v1.schema.json",
-      "size_bytes": 2128,
-      "sha256": "7e9fbe9874f028ac989ca5a1a588b2100494d48e40d1a32f83e45475d8f3b875",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/schema/owner-trust-registry.v1.schema.json",
-      "size_bytes": 3503,
-      "sha256": "79f1dec7af8f654dd30cc6000c7c26089c102d9db4080111676c59779bd34435",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/schema/release-manifest.v1.schema.json",
-      "size_bytes": 1685,
-      "sha256": "ab14def48fe09069e5399e37ea8acbc6cdd27a464ad37d23464b03a2309f3768",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/schema/skill-metadata.v1.schema.json",
-      "size_bytes": 4001,
-      "sha256": "e3e3ef1f016564b27703bd18c287da3bf4c11a543a94acb4c28dcea38414e036",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/src/cli.mjs",
-      "size_bytes": 3180,
-      "sha256": "73ce19c2de537d7f24155aff5c64584cba25de1e6bcdfecf52de0e8bac550865",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/src/copilot-adapter.mjs",
-      "size_bytes": 9253,
-      "sha256": "6e73059753b5307c2ca5cac47411288f73cd78576e4af5c2f074396ed3b199f3",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/src/governance-cli.mjs",
-      "size_bytes": 12560,
-      "sha256": "1616694448498d2390f40cf77202af1e803387bfb18b5ab193cf53cc04b86248",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/src/governance-store.mjs",
-      "size_bytes": 9981,
-      "sha256": "a46c595269ee33734522cea26391e297373d9264f198692ca9f65b312034c403",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/src/governance.mjs",
-      "size_bytes": 14385,
-      "sha256": "ca79c223af223bf5dbda4262d90db8c7f8b60ecbe33049ff135e39d898bc5534",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/src/inventory.mjs",
-      "size_bytes": 23389,
-      "sha256": "0a0d5e14564d5e2956e9dccfcdd40e443f3068e29f9babfc8a00b5a0219d6537",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/src/key-custody.mjs",
-      "size_bytes": 1262,
-      "sha256": "5a577126b33ecedef635f1753934defa6914477666d95f3e7748b0030f0b98cb",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/src/lifecycle.mjs",
-      "size_bytes": 13909,
-      "sha256": "c6681c1689195ae82c60dc6d2bd2ccf7c2f68e89e13829e8a60b8a43c287ea16",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/src/preview.mjs",
-      "size_bytes": 5183,
-      "sha256": "4ada39b8160ec4118a9390ae0ba0eb8e8a1088b128d3a460ebdae896f08b4429",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/src/skill-package.mjs",
-      "size_bytes": 17334,
-      "sha256": "db0ada7d1ce5c48f7bf54789fb2fa15d1cc526ac7009e7a9395881315fd64df4",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/src/trust-bootstrap.mjs",
-      "size_bytes": 9648,
-      "sha256": "12f3cfc0ee9fb8a916d30e8fb85861888e55b6395f8d84ef9fd35861eec46cd4",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/src/trust-registry.mjs",
-      "size_bytes": 15893,
-      "sha256": "86901f06c077c1be58cc31d2f51cb83f1b304545341b87267d654136423d9967",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/src/trust-store.mjs",
-      "size_bytes": 913,
-      "sha256": "20bad0fa05913ebd28561c2b3e5f3bd082cfca0b67b7ad0382a9fc746ae3e578",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/src/trust-verification.mjs",
-      "size_bytes": 10937,
-      "sha256": "10e25daeef6985b02b55be53b25e68381bdda869c499e38bddf9d5814b2a40f2",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/src/windows-provider-prototype.mjs",
-      "size_bytes": 9442,
-      "sha256": "abf5d4e332e176174cefde693c9698441d4e79b92244c69e2469b9e2177b86a6",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/test/fixtures/sample-skill/references/checklist.md",
-      "size_bytes": 143,
-      "sha256": "f6f88277122f76223cbd6b5e94ad038f8847c7a92dfff2416cf96e208854d269",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/test/fixtures/sample-skill/skill.json",
-      "size_bytes": 1041,
-      "sha256": "b6756ffc599babfa362fd328fd4941f834538dbb497a564ebd649f9bd7358bae",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/test/fixtures/sample-skill/SKILL.md",
-      "size_bytes": 462,
-      "sha256": "7559812310f3876db6eb939075dc0fc5d509c48ce8fada78ed66bd03885bf7c0",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/test/m12-security-validation.test.mjs",
-      "size_bytes": 26961,
-      "sha256": "56239c07374908cb259788d4a4f42108d4d5fa05c01708f5b653c841111166b6",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/test/m14-lifecycle.test.mjs",
-      "size_bytes": 6150,
-      "sha256": "eeaeb4ccb8c091ec7a485bb81798c4c3477c4fb01868f952292758c1adb76e8a",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/test/m15-lifecycle.test.mjs",
-      "size_bytes": 4534,
-      "sha256": "8042b5b82cfb078548b1555727d0e539b3bae59327e9c3bf7f6bd757921d4eeb",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/test/m16-distribution.test.mjs",
-      "size_bytes": 1132,
-      "sha256": "5143597d22e6b227dd7ef775d3ca813386fafb1e7db3faaabed4c35ee232d383",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/test/skill-engine.test.mjs",
-      "size_bytes": 47294,
-      "sha256": "5a29c7f3b9cde69e658c1dcda86a1f6baec8325575fb96515c6ce4dcac188bf6",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/test/trust-registry.test.mjs",
-      "size_bytes": 28178,
-      "sha256": "8a366f411cc63a892fd0a2b9f4f79d37d94b51802f515840d4a0f64bd4fe0875",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "skill-engine/test/windows-provider-prototype.test.mjs",
-      "size_bytes": 8261,
-      "sha256": "9a9f16fc218eabccb686dabd877e147dc3d2a944dccfe4dc4c6f32f0f165fcb7",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "TOKEN-EFFICIENCY-COMPARISON.md",
       "size_bytes": 3713,
       "sha256": "9b2d1d7abb3933f4723a2bebf3ab5dfb2c8f9211ba179611873325749e3591a2",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "UNIVERSAL-INSTALLER-AUDIT-REPORT.md",
       "size_bytes": 9531,
       "sha256": "29b436fe3318ab7537cacd3a6f964725913e3587d546d7c779a406a93819876f",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "UNIVERSAL-INSTALLER-ROADMAP.md",
       "size_bytes": 3389,
       "sha256": "d8243620a5d2365cebd5c41030c566940a757803634cf29893761b7ec43c735f",
-      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
-    },
-    {
-      "path": "universal-installer/package.json",
-      "size_bytes": 611,
-      "sha256": "f17eaab8c096c25677d1500350906f57c2b02486a73528e2468c4239ccb72938",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "universal-installer/README.md",
-      "size_bytes": 4328,
-      "sha256": "14cd11057033126a33b1c28bf57c23bc78e8e50805cc1eb3efe5a0fe32adc6e2",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "universal-installer/src/cli.mjs",
-      "size_bytes": 14081,
-      "sha256": "018819c0a8d5fca4cb355b479fbe9666d260bbc6844d546dbfab325f07f833c3",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "universal-installer/src/discover-agents.mjs",
-      "size_bytes": 1358,
-      "sha256": "55fc5696ccabac8ec3ba7fce32e66d68dd840ebdd5296cb348861c4cc0a731cc",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "universal-installer/src/knowledge-brain.mjs",
-      "size_bytes": 37157,
-      "sha256": "34ec34b077adb5fa308f15da201a85f3618fac221a822add638fbaf327b49f65",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "universal-installer/src/ollama-adapter.mjs",
-      "size_bytes": 8003,
-      "sha256": "e86c99f9080384bccb28917235e3ca61a77f41ce711fc792c8f5fb05f9df3527",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "universal-installer/src/setup.mjs",
-      "size_bytes": 10032,
-      "sha256": "445b7f8aa3b66eb9004d65f118669261b44343c7178bf697d1c1b14826237121",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "universal-installer/src/sync.mjs",
-      "size_bytes": 6304,
-      "sha256": "7e2f496c09abb03801f9c98ebd42c3d7223331cd4e35c849ec0948c3b046b462",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "universal-installer/src/verify-agents.mjs",
-      "size_bytes": 1459,
-      "sha256": "c88ac6c3d0100032efd8e28b5a83d08ee4ec5958f013edfa3832eecdb00b4943",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "universal-installer/test/knowledge-brain.test.mjs",
-      "size_bytes": 17316,
-      "sha256": "bd9376a281b41a5c1685682565b0c880d5442d6bb508c54c91442921f4a70e3f",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "universal-installer/test/ollama-adapter.test.mjs",
-      "size_bytes": 7364,
-      "sha256": "e3dc73a4dcaf3e4a8a21ed327a61c656dbacadbfce80dfe5775d6a89389417bd",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
-    },
-    {
-      "path": "universal-installer/test/setup.test.mjs",
-      "size_bytes": 12435,
-      "sha256": "5ad17ffb94e4366599c56ec10e313356a143f1fabb5f821ed23f50ad1b42e8ef",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
     },
     {
       "path": "UNIVERSAL-SKILLS-ENGINE-ARCHITECTURE.md",
       "size_bytes": 34946,
       "sha256": "df6529264be14429c0d00b4c254cc96d88ebf86bbca1d4817a5e7f8b58f1f59c",
-      "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "docs/PRIVACY.md",
+      "size_bytes": 2980,
+      "sha256": "ce41dc09a410b1ebd55155e38976c51202473928719d85de0398c359734f45e2",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "docs/PROVENANCE.md",
+      "size_bytes": 1870,
+      "sha256": "86ecaac29d92eec453f10c6f9fac6426e895041d93b5fa34106d306c879d03b1",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "intelligence-engine/README.md",
+      "size_bytes": 1742,
+      "sha256": "859c27063e93a824924982bd7eb9c112777eb6c9c4ddd43ce5379615de2c0c1c",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "intelligence-engine/package.json",
+      "size_bytes": 377,
+      "sha256": "259077975ddd3aeed102d418b35146c92b71e676111c39658cf55bbd96a67ba6",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "intelligence-engine/src/lifecycle.mjs",
+      "size_bytes": 4088,
+      "sha256": "a2f937693e0ae7262066bfcf01ce040f77a1ee39a00f222dc564f85819e67e82",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "intelligence-engine/test/lifecycle.test.mjs",
+      "size_bytes": 3013,
+      "sha256": "ce62cd6a57725fcbaef377bd119e13bd0cb32a796626cb68676d7f27bfad6507",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "knowledge-updater/README.md",
+      "size_bytes": 2724,
+      "sha256": "8bc0e8316e6451a517ab7f8306f92d5847257dd06d8d9491ef574ae0ec99395a",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "knowledge-updater/package.json",
+      "size_bytes": 521,
+      "sha256": "8fdbe6a9b73b24a49883d8c69c01620b80a4e01f49868173e8d3023b28e0cde7",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "knowledge-updater/src/adapters/codex.mjs",
+      "size_bytes": 268,
+      "sha256": "db3f313c63f88f086e5f9b00c3c8a851cb2ce8442d92e93686a3e633e75a3815",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "knowledge-updater/src/adapters/copilot.mjs",
+      "size_bytes": 272,
+      "sha256": "260744109fc304916b2070e0bb3700cc7f04f3ae5bd3a15fd7b9f1f50e099b5c",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "knowledge-updater/src/adapters/event-contract.mjs",
+      "size_bytes": 2264,
+      "sha256": "aa3d802ceb3ba808b429b64f0e2ed304df7c909e83e9cfd7dca961738c74a745",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "knowledge-updater/src/cli.mjs",
+      "size_bytes": 1803,
+      "sha256": "2db620fe97745555dcd8b7e5b9097cd0bc5af25e69ecfe21c72fdde144b45809",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "knowledge-updater/src/conflict-policy.mjs",
+      "size_bytes": 12638,
+      "sha256": "c53ff0d608bf94815793d2b084a8eab3a32c8a9056bb82eaa9408ab5b02eff29",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "knowledge-updater/src/mcp-server.mjs",
+      "size_bytes": 8245,
+      "sha256": "d42b935add07f1b192ad2d8d1689fdf4962d5bc5c6d761d3bffaa70ff4ff00f4",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "knowledge-updater/src/scope-policy.mjs",
+      "size_bytes": 2970,
+      "sha256": "e8aed82ff3bb4959a339a0086eeafc8f2675ef1315d3be03b9b455fa9658317c",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "knowledge-updater/src/updater.mjs",
+      "size_bytes": 17791,
+      "sha256": "cebbd95d1b8b09622e28048c976338f320fee5d08b4d52ed48a50faf02c72881",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "knowledge-updater/test/updater.test.mjs",
+      "size_bytes": 26369,
+      "sha256": "a9a9cbf5a2698f5a0a60414816c52650b9602bcfd5c2d5f9221db2438176a994",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "package-lock.json",
+      "size_bytes": 2212,
+      "sha256": "f94601172949efe649f8b549d3af8f6af4d76d892a686b9d2a2d169d859a2a48",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "package.json",
+      "size_bytes": 1122,
+      "sha256": "9fafc3ac776d2897d58b01c2b1d75db321f7dc7775766f1242f6d5ef3cb010be",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "project-bootstrap/README.md",
+      "size_bytes": 9546,
+      "sha256": "7d302860e032719365bd542f00b808fa68dfbbf217b80d34ec300016a19923ed",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "project-bootstrap/package.json",
+      "size_bytes": 981,
+      "sha256": "8caf24d0ac835abd3b66a2d361b4173f9fcc697c551b33e1487c3af5be6a6490",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "project-bootstrap/src/apply-bootstrap.mjs",
+      "size_bytes": 7416,
+      "sha256": "85708bbd8975eab48742eb8ef37d05bbd74bb1e0c6d72c3a58c37de60e93b5ee",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "project-bootstrap/src/cli.mjs",
+      "size_bytes": 16435,
+      "sha256": "2b90bc6ac01ba18a8349efd08838d901961fe5f7785f0cfc5031efd9063ddf0f",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "project-bootstrap/src/detect-project.mjs",
+      "size_bytes": 32272,
+      "sha256": "b8ee6f1a0ba963a2d9d1c9d18bf118c9a7e2649809502eccb422d2fb387a3975",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "project-bootstrap/src/init-git.mjs",
+      "size_bytes": 8234,
+      "sha256": "fff1b9356d9bfa7015fb6b416292b5156efe1d8dfd74192fb5e44fa2d07dc4d9",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "project-bootstrap/src/plan-bootstrap.mjs",
+      "size_bytes": 9255,
+      "sha256": "23a53b1fb94670780ec03438b669f4457504f11e2af141358181b2d28ca35f2f",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "project-bootstrap/src/resolve-templates.mjs",
+      "size_bytes": 6842,
+      "sha256": "b4fb367a06db4b9d189cfc57e95ab67827a070f8f4f41e2a422a71ccba48ab9d",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "project-bootstrap/src/validate-project.mjs",
+      "size_bytes": 6657,
+      "sha256": "30e758c433057db1994b47915ff6b1640e937aff8b7d06264041a26fc32fb52f",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "project-bootstrap/templates/common/AGENTS.md",
+      "size_bytes": 1212,
+      "sha256": "3944e971ce744b995f05de2391f4b57c5e1226e32b64b90fa085bfd2654788ea",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "project-bootstrap/templates/common/README.md",
+      "size_bytes": 526,
+      "sha256": "8dfaf211b1fa361f1c0a0832bd493bd4565e630603e4251d789bea44cbc2ced7",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "project-bootstrap/templates/gitignore/generic",
+      "size_bytes": 147,
+      "sha256": "4596636f5a9682736775c6548836d6d8d1f5f23b7771415a86b9248e8f30d75b",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "project-bootstrap/templates/gitignore/javascript",
+      "size_bytes": 240,
+      "sha256": "21bf6589d3bcaf99b9a7319b795af5e84f69f55b58c18952c33da06862db2344",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "project-bootstrap/templates/gitignore/mern",
+      "size_bytes": 252,
+      "sha256": "da43e3fa0f596eb32b906b359446a73f62b42e36394a498b7ea50b373a30fede",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "project-bootstrap/templates/gitignore/node-express",
+      "size_bytes": 237,
+      "sha256": "4da440f848e42bdcb69794606e8f8a8346e38426d63cf52be3ae4b27d173ba2b",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "project-bootstrap/templates/gitignore/react-vite",
+      "size_bytes": 252,
+      "sha256": "da43e3fa0f596eb32b906b359446a73f62b42e36394a498b7ea50b373a30fede",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "project-bootstrap/templates/gitignore/typescript",
+      "size_bytes": 269,
+      "sha256": "c8efce2327f74318cea5a82ac20bf0a4a93ed283dfb1df6a661ffda5b62ad934",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "project-bootstrap/test/apply-bootstrap.test.mjs",
+      "size_bytes": 12191,
+      "sha256": "8e9ff57863dab47dabb1fec7a6c4a52881cb80d88010777e90c4ec2f0ef0b71c",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "project-bootstrap/test/cli.test.mjs",
+      "size_bytes": 13347,
+      "sha256": "50289795de08dd40f91a03d804644dd946eeb6d456546c438f9c784e65dfa003",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "project-bootstrap/test/detect-project.test.mjs",
+      "size_bytes": 25123,
+      "sha256": "55af452a4dd8cd5f2e88decb9c94c13c63cc70cf22e14a80b79c68477c24ac9a",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "project-bootstrap/test/end-to-end.test.mjs",
+      "size_bytes": 16416,
+      "sha256": "5df69b9329cd1c0abe5d40ad7e33d1af2de2404621e748355dcbb5687f1ecb03",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "project-bootstrap/test/git-test-env.mjs",
+      "size_bytes": 13164,
+      "sha256": "3ec1b18b1aef83f673554180c9bfaf91c84ec6f74a9bb402b9b4b76a3422b2b5",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "project-bootstrap/test/git-test-env.test.mjs",
+      "size_bytes": 17406,
+      "sha256": "afb487f56f6c193ca423586d298af656d972fbb0f29c71b43af98112990dbd3c",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "project-bootstrap/test/plan-bootstrap.test.mjs",
+      "size_bytes": 9820,
+      "sha256": "e3cc2e8ffa6b5850d33a8e924b681d24011e2cfdc345c8970a99fe304a83bf38",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "project-bootstrap/test/resolve-templates.test.mjs",
+      "size_bytes": 6748,
+      "sha256": "4a790ae845b817a11d489c1700eba266f157b5628f4f31bab77e2ab72bfbbd5f",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "project-bootstrap/test/validate-project.test.mjs",
+      "size_bytes": 4867,
+      "sha256": "d0523089ec4b49beb801fe4f78e2b29d9fc76086b704e18dbc6379d61c9de9ea",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "scripts/generate-release-integrity.mjs",
+      "size_bytes": 27121,
+      "sha256": "36929b384f64f2b8b411dbafd348aedbd550b2cdcfd7428142bbeaf6a91eb714",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "scripts/validate-agent-skill-discovery.mjs",
+      "size_bytes": 6929,
+      "sha256": "4e0bf5a94689ec539256d519069b88f4ba17a1109e4c72ed883b5e97bae9262c",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "scripts/validate-knowledge.mjs",
+      "size_bytes": 9757,
+      "sha256": "2b5f067d17b02cc44b7e8a75b2e3d8546f2996df2b8c376153a5a21f9bf247e8",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/GOVERNANCE.md",
+      "size_bytes": 11974,
+      "sha256": "ece4fb473b6274d6f82a12459a94f04ffb5b8b22cce193394239cf2facc8a916",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/OWNER-TRUST-SECURITY-TEST-PLAN.md",
+      "size_bytes": 9385,
+      "sha256": "516d15d31f4b963869c4c0067942d9dd095f1f9eb541434f79670e319b407b60",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/README.md",
+      "size_bytes": 14088,
+      "sha256": "345e5c11ca402aa015966838572140e20e8eca7d06f2b2d21f780cac83c46b8b",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/package.json",
+      "size_bytes": 909,
+      "sha256": "f718df36e266758f1b792967a7e1cac7505c361d76c0644bf91a82b2dc2fcfe7",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/schema/approval-record.v1.schema.json",
+      "size_bytes": 1911,
+      "sha256": "11099c07bd7c7a1eba7a1c08c9599826acca48f46ef18c19279eeed18c0d38b0",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/schema/approval-record.v2.schema.json",
+      "size_bytes": 2192,
+      "sha256": "3f2e91d8d02dd1b1030d9f26096e2744aca3639fad40220270e233863735c546",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/schema/approval-request.v1.schema.json",
+      "size_bytes": 1631,
+      "sha256": "009b6eec5baae4bbbbbf4e0b61688acd8ab5e780cfc568e29b30f4ffd1101d2b",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/schema/governance-event.v1.schema.json",
+      "size_bytes": 1049,
+      "sha256": "db842b103af779a23db848eaf5be4497d36bf0fd698bdfdfb5890c5dfe78d2fc",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/schema/owner-authorization-payload.v1.schema.json",
+      "size_bytes": 2128,
+      "sha256": "7e9fbe9874f028ac989ca5a1a588b2100494d48e40d1a32f83e45475d8f3b875",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/schema/owner-trust-registry.v1.schema.json",
+      "size_bytes": 3503,
+      "sha256": "79f1dec7af8f654dd30cc6000c7c26089c102d9db4080111676c59779bd34435",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/schema/release-manifest.v1.schema.json",
+      "size_bytes": 1685,
+      "sha256": "ab14def48fe09069e5399e37ea8acbc6cdd27a464ad37d23464b03a2309f3768",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/schema/skill-metadata.v1.schema.json",
+      "size_bytes": 4001,
+      "sha256": "e3e3ef1f016564b27703bd18c287da3bf4c11a543a94acb4c28dcea38414e036",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/src/cli.mjs",
+      "size_bytes": 3180,
+      "sha256": "73ce19c2de537d7f24155aff5c64584cba25de1e6bcdfecf52de0e8bac550865",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/src/copilot-adapter.mjs",
+      "size_bytes": 9253,
+      "sha256": "6e73059753b5307c2ca5cac47411288f73cd78576e4af5c2f074396ed3b199f3",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/src/governance-cli.mjs",
+      "size_bytes": 12560,
+      "sha256": "1616694448498d2390f40cf77202af1e803387bfb18b5ab193cf53cc04b86248",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/src/governance-store.mjs",
+      "size_bytes": 9981,
+      "sha256": "a46c595269ee33734522cea26391e297373d9264f198692ca9f65b312034c403",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/src/governance.mjs",
+      "size_bytes": 14385,
+      "sha256": "ca79c223af223bf5dbda4262d90db8c7f8b60ecbe33049ff135e39d898bc5534",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/src/inventory.mjs",
+      "size_bytes": 23389,
+      "sha256": "0a0d5e14564d5e2956e9dccfcdd40e443f3068e29f9babfc8a00b5a0219d6537",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/src/key-custody.mjs",
+      "size_bytes": 1262,
+      "sha256": "5a577126b33ecedef635f1753934defa6914477666d95f3e7748b0030f0b98cb",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/src/lifecycle.mjs",
+      "size_bytes": 13909,
+      "sha256": "c6681c1689195ae82c60dc6d2bd2ccf7c2f68e89e13829e8a60b8a43c287ea16",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/src/preview.mjs",
+      "size_bytes": 5183,
+      "sha256": "4ada39b8160ec4118a9390ae0ba0eb8e8a1088b128d3a460ebdae896f08b4429",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/src/skill-package.mjs",
+      "size_bytes": 17334,
+      "sha256": "db0ada7d1ce5c48f7bf54789fb2fa15d1cc526ac7009e7a9395881315fd64df4",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/src/trust-bootstrap.mjs",
+      "size_bytes": 9648,
+      "sha256": "12f3cfc0ee9fb8a916d30e8fb85861888e55b6395f8d84ef9fd35861eec46cd4",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/src/trust-registry.mjs",
+      "size_bytes": 15893,
+      "sha256": "86901f06c077c1be58cc31d2f51cb83f1b304545341b87267d654136423d9967",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/src/trust-store.mjs",
+      "size_bytes": 913,
+      "sha256": "20bad0fa05913ebd28561c2b3e5f3bd082cfca0b67b7ad0382a9fc746ae3e578",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/src/trust-verification.mjs",
+      "size_bytes": 10937,
+      "sha256": "10e25daeef6985b02b55be53b25e68381bdda869c499e38bddf9d5814b2a40f2",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/src/windows-provider-prototype.mjs",
+      "size_bytes": 9442,
+      "sha256": "abf5d4e332e176174cefde693c9698441d4e79b92244c69e2469b9e2177b86a6",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/test/fixtures/sample-skill/SKILL.md",
+      "size_bytes": 462,
+      "sha256": "7559812310f3876db6eb939075dc0fc5d509c48ce8fada78ed66bd03885bf7c0",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/test/fixtures/sample-skill/references/checklist.md",
+      "size_bytes": 143,
+      "sha256": "f6f88277122f76223cbd6b5e94ad038f8847c7a92dfff2416cf96e208854d269",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/test/fixtures/sample-skill/skill.json",
+      "size_bytes": 1041,
+      "sha256": "b6756ffc599babfa362fd328fd4941f834538dbb497a564ebd649f9bd7358bae",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/test/m12-security-validation.test.mjs",
+      "size_bytes": 26961,
+      "sha256": "56239c07374908cb259788d4a4f42108d4d5fa05c01708f5b653c841111166b6",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/test/m14-lifecycle.test.mjs",
+      "size_bytes": 6150,
+      "sha256": "eeaeb4ccb8c091ec7a485bb81798c4c3477c4fb01868f952292758c1adb76e8a",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/test/m15-lifecycle.test.mjs",
+      "size_bytes": 4534,
+      "sha256": "8042b5b82cfb078548b1555727d0e539b3bae59327e9c3bf7f6bd757921d4eeb",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/test/m16-distribution.test.mjs",
+      "size_bytes": 1132,
+      "sha256": "5143597d22e6b227dd7ef775d3ca813386fafb1e7db3faaabed4c35ee232d383",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/test/skill-engine.test.mjs",
+      "size_bytes": 47294,
+      "sha256": "5a29c7f3b9cde69e658c1dcda86a1f6baec8325575fb96515c6ce4dcac188bf6",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/test/trust-registry.test.mjs",
+      "size_bytes": 28178,
+      "sha256": "8a366f411cc63a892fd0a2b9f4f79d37d94b51802f515840d4a0f64bd4fe0875",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/test/windows-provider-prototype.test.mjs",
+      "size_bytes": 8261,
+      "sha256": "9a9f16fc218eabccb686dabd877e147dc3d2a944dccfe4dc4c6f32f0f165fcb7",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "universal-installer/README.md",
+      "size_bytes": 4994,
+      "sha256": "5f48602c49a1c83624e88a8def2265f6f08a3dd6c85f18cf396055544fe69d0a",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "universal-installer/package.json",
+      "size_bytes": 611,
+      "sha256": "f17eaab8c096c25677d1500350906f57c2b02486a73528e2468c4239ccb72938",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "universal-installer/src/cli.mjs",
+      "size_bytes": 14081,
+      "sha256": "018819c0a8d5fca4cb355b479fbe9666d260bbc6844d546dbfab325f07f833c3",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "universal-installer/src/discover-agents.mjs",
+      "size_bytes": 1358,
+      "sha256": "55fc5696ccabac8ec3ba7fce32e66d68dd840ebdd5296cb348861c4cc0a731cc",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "universal-installer/src/knowledge-brain.mjs",
+      "size_bytes": 37157,
+      "sha256": "34ec34b077adb5fa308f15da201a85f3618fac221a822add638fbaf327b49f65",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "universal-installer/src/ollama-adapter.mjs",
+      "size_bytes": 8003,
+      "sha256": "e86c99f9080384bccb28917235e3ca61a77f41ce711fc792c8f5fb05f9df3527",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "universal-installer/src/setup.mjs",
+      "size_bytes": 10761,
+      "sha256": "7a83c27d8abe275cf336afcb6f9d41b321efeaa0cb4734d1565a0caa19647c6b",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "universal-installer/src/sync.mjs",
+      "size_bytes": 6304,
+      "sha256": "7e2f496c09abb03801f9c98ebd42c3d7223331cd4e35c849ec0948c3b046b462",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "universal-installer/src/verify-agents.mjs",
+      "size_bytes": 1459,
+      "sha256": "c88ac6c3d0100032efd8e28b5a83d08ee4ec5958f013edfa3832eecdb00b4943",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "universal-installer/test/knowledge-brain.test.mjs",
+      "size_bytes": 17316,
+      "sha256": "bd9376a281b41a5c1685682565b0c880d5442d6bb508c54c91442921f4a70e3f",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "universal-installer/test/ollama-adapter.test.mjs",
+      "size_bytes": 7364,
+      "sha256": "e3dc73a4dcaf3e4a8a21ed327a61c656dbacadbfce80dfe5775d6a89389417bd",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "universal-installer/test/setup.test.mjs",
+      "size_bytes": 19932,
+      "sha256": "ab7f9154e1b1ea875bfbc88f9073e71367669f264bb16fc0875797bb116738d0",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
     }
   ],
   "required_public_distribution_files": [

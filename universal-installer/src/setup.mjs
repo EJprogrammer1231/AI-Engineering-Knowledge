@@ -5,12 +5,25 @@ import path from "node:path";
 const EXCLUDED = new Set([".git", ".knowledge-updater", ".ai-skills-brain", "node_modules", "12-archive", "dist", "build"]);
 const PROJECT_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
 const DISTRIBUTED_CLASSES = new Set(["REQUIRED_PUBLIC_DISTRIBUTION", "OPTIONAL_PUBLIC_DOCUMENTATION"]);
+const INTEGRITY_MODES = new Set(["text-lf", "binary"]);
 
 function isSafeRelativePath(value) {
   if (typeof value !== "string" || !value || path.isAbsolute(value) || /^[A-Za-z]:/.test(value)) return false;
   if (value.includes("\\")) return false;
   const parts = value.split(/[\\/]/);
   return parts.every((part) => part && part !== "." && part !== "..");
+}
+
+function integrityBytes(content, mode, relativePath) {
+  if (mode === "binary") return content;
+  if (mode !== "text-lf") throw new Error(`Distributed source has no valid integrity mode: ${relativePath}`);
+  let text;
+  try {
+    text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(content);
+  } catch {
+    throw new Error(`Distributed text source is not valid UTF-8: ${relativePath}`);
+  }
+  return Buffer.from(text.replace(/\r\n/g, "\n"), "utf8");
 }
 
 async function distributionAllowlist(sourceRoot) {
@@ -34,10 +47,13 @@ async function distributionAllowlist(sourceRoot) {
     if (!DISTRIBUTED_CLASSES.has(entry.classification)) continue;
     if (!isSafeRelativePath(entry.path)) throw new Error(`Unsafe path in AI-SKILLS distribution manifest: ${entry.path}`);
     if (allowed.has(entry.path)) throw new Error(`Duplicate path in AI-SKILLS distribution manifest: ${entry.path}`);
+    if (!INTEGRITY_MODES.has(entry.integrity_mode)) {
+      throw new Error(`Distributed source has no valid integrity mode: ${entry.path}`);
+    }
     const filePath = path.resolve(sourceRoot, ...entry.path.split(/[\\/]/));
     const fileInfo = await lstat(filePath);
     if (!fileInfo.isFile()) throw new Error(`Distributed source is not a regular file: ${entry.path}`);
-    const content = await readFile(filePath);
+    const content = integrityBytes(await readFile(filePath), entry.integrity_mode, entry.path);
     if (entry.size_bytes != null && entry.size_bytes !== content.byteLength) {
       throw new Error(`Distributed source size does not match manifest: ${entry.path}`);
     }

@@ -11,3 +11,9 @@ For each check, record exact command or method, whether it actually ran, pass/fa
 
 ## Change review
 Check acceptance criteria, edge cases, regressions, migrations, error handling, authorization, observability, and rollback.
+
+## File integrity across platforms
+
+Declare an integrity representation for every manifest entry and calculate both size and hash from the same representation in the generator and verifier. For known UTF-8 text, canonicalize only the version-control line-ending conversion (such as CRLF to LF); retain exact raw-byte checks for binary or unclassified files, and fail closed on missing entries, invalid text encoding, and any content mismatch.
+
+- Applies to: Git-managed distribution or installation workflows that validate text and binary files with manifest sizes and hashes across operating systems.
