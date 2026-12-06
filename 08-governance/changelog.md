@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.2 - Installer and Integrity Remediation
+
+- Hardened destination handling for exclusive creation, atomic replacement, final identity/content verification, and temporary-file cleanup.
+- Strengthened commit-enabled synchronization with exact staged-path and staged-blob verification.
+- Added explicit NUL-delimited Git index handling and regression coverage for filenames containing spaces.
+- Preserved lifecycle owner approval, Codex-only AGENTS composition, and read-only brain status behavior.
+- Restored and verified clean workspace dependency installation with `npm ci`.
+- Fixed candidate distribution integrity classification and regenerated the candidate release inventory.
+- Preserved the published `v1.2.1` release, protected skill hashes, approval record, and distribution exclusions.
+
 ## 1.2.1 - Release Candidate Remediation
 
 - Reconcile the release-integrity generator with the complete M16-M24 internal-review exclusion boundary.

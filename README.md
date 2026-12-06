@@ -60,9 +60,12 @@ From the repository root:
 ```text
 npm test
 npm run validate
+npm run brain -- status
 npm run search -- "JavaScript async error handling"
 npm run brain -- search "API input validation and authorization"
 ```
+
+`npm run brain -- status` is the read-only first-run check; it reports whether a local index exists without creating one. Run `search` or `index` explicitly when needed.
 
 Project setup is an explicit, confirmed operation. For example, in PowerShell:
 
@@ -95,6 +98,7 @@ The Intelligence Engine is a library, not an autonomous knowledge publisher. `sk
 | `npm run check` | Run syntax checks in each product workspace |
 | `npm run validate` | Validate repository links/skill metadata and run workspace checks |
 | `npm run search -- "<query>"` | Search canonical knowledge |
+| `npm run brain -- status` | Read-only first-run check; does not create an index |
 | `npm run brain -- search "<task>"` | Run local lexical/graph retrieval; see installer docs for other brain commands |
 | `npm run ollama -- status` | Check an already installed local Ollama service |
 | `npm run bootstrap -- plan --target "<absolute-path>"` | Plan project guidance changes |

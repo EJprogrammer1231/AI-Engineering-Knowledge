@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { lstat, mkdtemp, mkdir, readdir, readFile, rm, symlink, unlink, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -9,6 +9,7 @@ import { discoverAgents } from "../src/discover-agents.mjs";
 import { setupWorkspace, connectProject } from "../src/setup.mjs";
 import { planSync, applySync, rollbackSync, validateSyncCandidate, verifySync } from "../src/sync.mjs";
 import { verifyAgents } from "../src/verify-agents.mjs";
+import { runCli } from "../src/cli.mjs";
 
 function canonicalTextBytes(content) {
   const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(content);
@@ -51,6 +52,7 @@ async function createIntegritySource(source, { guideContent = "# Verified guide\
     size_bytes: null,
     sha256: null
   });
+
   await writeFile(
     path.join(source, manifestPath),
     `${JSON.stringify({ files: entries }, null, 2)}\n`,
@@ -72,6 +74,582 @@ function runGit(directory, args) {
       : reject(new Error(`git ${args.join(" ")} failed: ${stderr}`)));
   });
 }
+
+async function createSyncFixture(root, {
+  candidate = "01-universal-skills/sync.md",
+  content = "# Sync\n\nReusable synchronization guidance.\n"
+} = {}) {
+  const source = path.join(root, "source");
+  const target = path.join(root, "target");
+  const sourcePath = path.join(source, ...candidate.split("/"));
+  await mkdir(path.dirname(sourcePath), { recursive: true });
+  await mkdir(target, { recursive: true });
+  await writeFile(sourcePath, content, "utf8");
+  return { candidate, source, sourcePath, target, targetPath: path.join(target, ...candidate.split("/")) };
+}
+
+async function setupAgentFixture(root, agents = {}) {
+  const workspace = path.join(root, "workspace");
+  const source = path.join(root, "source");
+  await mkdir(source, { recursive: true });
+  return setupWorkspace({
+    workspace,
+    projectName: "agent-project",
+    knowledgeSource: source
+  }, { confirm: true, agents });
+}
+
+async function captureCli(argv) {
+  let stdout = "";
+  let stderr = "";
+  const code = await runCli(argv, {
+    stdout: (text) => { stdout += text; },
+    stderr: (text) => { stderr += text; }
+  });
+  return { code, stdout, stderr };
+}
+
+async function initializeGitRepository(target) {
+  const git = (args) => runGit(target, args);
+  await mkdir(target, { recursive: true });
+  await git(["init"]);
+  await git(["config", "user.email", "test@example.invalid"]);
+  await git(["config", "user.name", "Synthetic Test"]);
+  await writeFile(path.join(target, "README.md"), "# Baseline\n", "utf8");
+  await git(["add", "README.md"]);
+  await git(["commit", "-m", "baseline"]);
+  return git;
+}
+
+test("sync destination planning distinguishes missing, unchanged, and update files", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-sync-destination-states-"));
+  try {
+    const fixture = await createSyncFixture(root);
+    const missing = await planSync(fixture.source, fixture.target, [fixture.candidate]);
+    assert.equal(missing.actions[0].destinationState, "CREATE");
+
+    await mkdir(path.dirname(fixture.targetPath), { recursive: true });
+    await writeFile(fixture.targetPath, "# Sync\n\nReusable synchronization guidance.\n", "utf8");
+    const unchanged = await planSync(fixture.source, fixture.target, [fixture.candidate]);
+    assert.equal(unchanged.actions[0].destinationState, "UNCHANGED");
+
+    await writeFile(fixture.targetPath, "An older version.\n", "utf8");
+    const update = await planSync(fixture.source, fixture.target, [fixture.candidate]);
+    assert.equal(update.actions[0].destinationState, "UPDATE");
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("sync destination inspection rejects a non-directory parent", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-sync-destination-error-"));
+  try {
+    const fixture = await createSyncFixture(root, { candidate: "01-universal-skills/nested/sync.md" });
+    await writeFile(path.join(fixture.target, "01-universal-skills"), "not a directory", "utf8");
+    await assert.rejects(
+      planSync(fixture.source, fixture.target, [fixture.candidate]),
+      /parent must be a directory/i
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("sync refuses directory destinations", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-sync-directory-destination-"));
+  try {
+    const fixture = await createSyncFixture(root);
+    await mkdir(fixture.targetPath, { recursive: true });
+    await assert.rejects(planSync(fixture.source, fixture.target, [fixture.candidate]), /regular file|directory/i);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("sync refuses symlink destinations", async (t) => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-sync-symlink-destination-"));
+  try {
+    const fixture = await createSyncFixture(root);
+    const referent = path.join(root, "referent.md");
+    await writeFile(referent, "preserve this target\n", "utf8");
+    await mkdir(path.dirname(fixture.targetPath), { recursive: true });
+    try {
+      await symlink(referent, fixture.targetPath, "file");
+    } catch (error) {
+      if (["EPERM", "EACCES", "ENOTSUP"].includes(error.code)) {
+        t.skip(`Symlink creation is unavailable: ${error.code}`);
+        return;
+      }
+      throw error;
+    }
+    await assert.rejects(planSync(fixture.source, fixture.target, [fixture.candidate]), /symbolic link/i);
+    assert.equal(await readFile(referent, "utf8"), "preserve this target\n");
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("sync apply rejects a destination that appears after the reviewed plan", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-sync-destination-appears-"));
+  try {
+    const fixture = await createSyncFixture(root);
+    const reviewedPlan = await planSync(fixture.source, fixture.target, [fixture.candidate]);
+    await mkdir(path.dirname(fixture.targetPath), { recursive: true });
+    await writeFile(fixture.targetPath, "user-created after planning\n", "utf8");
+    await assert.rejects(
+      applySync(fixture.source, fixture.target, [fixture.candidate], {
+        authorize: true,
+        expectedPlan: reviewedPlan
+      }),
+      /changed since planning/i
+    );
+    assert.equal(await readFile(fixture.targetPath, "utf8"), "user-created after planning\n");
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("sync apply rejects a destination changed after the reviewed plan", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-sync-destination-changes-"));
+  try {
+    const fixture = await createSyncFixture(root);
+    await mkdir(path.dirname(fixture.targetPath), { recursive: true });
+    await writeFile(fixture.targetPath, "planned old destination\n", "utf8");
+    const reviewedPlan = await planSync(fixture.source, fixture.target, [fixture.candidate]);
+    assert.equal(reviewedPlan.actions[0].destinationState, "UPDATE");
+    await writeFile(fixture.targetPath, "user changed after planning\n", "utf8");
+    await assert.rejects(
+      applySync(fixture.source, fixture.target, [fixture.candidate], {
+        authorize: true,
+        expectedPlan: reviewedPlan
+      }),
+      /changed since planning/i
+    );
+    assert.equal(await readFile(fixture.targetPath, "utf8"), "user changed after planning\n");
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("sync normal UPDATE succeeds with atomic replacement", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-sync-atomic-update-"));
+  try {
+    const fixture = await createSyncFixture(root);
+    await mkdir(path.dirname(fixture.targetPath), { recursive: true });
+    await writeFile(fixture.targetPath, "planned old destination\n", "utf8");
+    const reviewedPlan = await planSync(fixture.source, fixture.target, [fixture.candidate]);
+    await applySync(fixture.source, fixture.target, [fixture.candidate], {
+      authorize: true,
+      expectedPlan: reviewedPlan
+    });
+    assert.equal(await readFile(fixture.targetPath, "utf8"), "# Sync\n\nReusable synchronization guidance.\n");
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("sync replacement after validation is rejected before rename", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-sync-replacement-race-"));
+  try {
+    const fixture = await createSyncFixture(root);
+    await mkdir(path.dirname(fixture.targetPath), { recursive: true });
+    await writeFile(fixture.targetPath, "planned old destination\n", "utf8");
+    const reviewedPlan = await planSync(fixture.source, fixture.target, [fixture.candidate]);
+    await assert.rejects(
+      applySync(fixture.source, fixture.target, [fixture.candidate], {
+        authorize: true,
+        expectedPlan: reviewedPlan,
+        beforeRename: async ({ destinationPath }) => {
+          await writeFile(destinationPath, "unexpected concurrent modification\n", "utf8");
+        }
+      }),
+      /changed since planning/i
+    );
+    assert.equal(await readFile(fixture.targetPath, "utf8"), "unexpected concurrent modification\n");
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("sync symlink replacement is rejected before rename", async (t) => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-sync-symlink-race-"));
+  try {
+    const fixture = await createSyncFixture(root);
+    await mkdir(path.dirname(fixture.targetPath), { recursive: true });
+    await writeFile(fixture.targetPath, "planned old destination\n", "utf8");
+    const reviewedPlan = await planSync(fixture.source, fixture.target, [fixture.candidate]);
+    const referent = path.join(root, "race-referent.md");
+    await writeFile(referent, "preserve race referent\n", "utf8");
+    const symlinkProbe = path.join(root, "symlink-probe");
+    try {
+      await symlink(referent, symlinkProbe, "file");
+      await unlink(symlinkProbe);
+    } catch (error) {
+      if (["EPERM", "EACCES", "ENOTSUP"].includes(error.code)) {
+        t.skip(`Symlink creation is unavailable: ${error.code}`);
+        return;
+      }
+      throw error;
+    }
+    await assert.rejects(
+      applySync(fixture.source, fixture.target, [fixture.candidate], {
+        authorize: true,
+        expectedPlan: reviewedPlan,
+        beforeRename: async ({ destinationPath }) => {
+          await unlink(destinationPath);
+          await symlink(referent, destinationPath, "file");
+        }
+      }),
+      /symbolic link/i
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("sync parent replacement is rejected before rename", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-sync-parent-race-"));
+  try {
+    const fixture = await createSyncFixture(root, { candidate: "01-universal-skills/nested/sync.md" });
+    await mkdir(path.dirname(fixture.targetPath), { recursive: true });
+    await writeFile(fixture.targetPath, "planned old destination\n", "utf8");
+    const reviewedPlan = await planSync(fixture.source, fixture.target, [fixture.candidate]);
+    await assert.rejects(
+      applySync(fixture.source, fixture.target, [fixture.candidate], {
+        authorize: true,
+        expectedPlan: reviewedPlan,
+        beforeRename: async () => {
+          await rm(path.join(fixture.target, "01-universal-skills"), { recursive: true, force: true });
+          await mkdir(path.join(fixture.target, "01-universal-skills", "nested"), { recursive: true });
+        }
+      }),
+      /changed since planning/i
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("sync permission error injection aborts without overwriting", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-sync-permission-error-"));
+  try {
+    const fixture = await createSyncFixture(root);
+    await mkdir(path.dirname(fixture.targetPath), { recursive: true });
+    await writeFile(fixture.targetPath, "preserve existing content\n", "utf8");
+    const reviewedPlan = await planSync(fixture.source, fixture.target, [fixture.candidate]);
+    await assert.rejects(
+      applySync(fixture.source, fixture.target, [fixture.candidate], {
+        authorize: true,
+        expectedPlan: reviewedPlan,
+        beforeRename: async () => {
+          const error = new Error("synthetic destination permission denied");
+          error.code = "EACCES";
+          throw error;
+        }
+      }),
+      /permission denied|EACCES/i
+    );
+    assert.equal(await readFile(fixture.targetPath, "utf8"), "preserve existing content\n");
+    const remaining = await readdir(path.dirname(fixture.targetPath));
+    assert.equal(remaining.some((name) => name.endsWith(".tmp")), false);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("setup composes generic and Codex instructions in a new AGENTS.md", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-setup-codex-"));
+  try {
+    await setupAgentFixture(root, { codex: { detected: true } });
+    const agentsFile = await readFile(path.join(root, "workspace", "agent-project", "AGENTS.md"), "utf8");
+    assert.match(agentsFile, /Start with `\.\/AI-SKILLS\/AGENTS\.md`/);
+    assert.match(agentsFile, /Codex integration is detected but not independently verified/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("setup creates separate Copilot guidance without Codex-only AGENTS.md content", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-setup-copilot-"));
+  try {
+    await setupAgentFixture(root, { copilot: { detected: true } });
+    const project = path.join(root, "workspace", "agent-project");
+    const agentsFile = await readFile(path.join(project, "AGENTS.md"), "utf8");
+    const copilotFile = await readFile(path.join(project, ".github", "copilot-instructions.md"), "utf8");
+    assert.match(agentsFile, /Start with `\.\/AI-SKILLS\/AGENTS\.md`/);
+    assert.doesNotMatch(agentsFile, /Codex integration is detected/);
+    assert.match(copilotFile, /project-local `\.\/AI-SKILLS\/` knowledge source/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("setup composes Codex guidance and keeps Copilot instructions separate", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-setup-both-agents-"));
+  try {
+    await setupAgentFixture(root, {
+      copilot: { detected: true },
+      codex: { detected: true }
+    });
+    const project = path.join(root, "workspace", "agent-project");
+    const agentsFile = await readFile(path.join(project, "AGENTS.md"), "utf8");
+    const copilotFile = await readFile(path.join(project, ".github", "copilot-instructions.md"), "utf8");
+    assert.match(agentsFile, /Start with `\.\/AI-SKILLS\/AGENTS\.md`/);
+    assert.match(agentsFile, /Codex integration is detected but not independently verified/);
+    assert.doesNotMatch(copilotFile, /Codex integration is detected/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("setup preserves user-owned AGENTS.md and Copilot instructions byte-for-byte", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-setup-preserves-agent-files-"));
+  const project = path.join(root, "workspace", "agent-project");
+  const existingAgents = Buffer.from("# User AGENTS\r\nKeep these instructions.\r\n", "utf8");
+  const existingCopilot = Buffer.from("# User Copilot\r\nKeep this file too.\r\n", "utf8");
+  try {
+    await mkdir(path.join(project, ".github"), { recursive: true });
+    await writeFile(path.join(project, "AGENTS.md"), existingAgents);
+    await writeFile(path.join(project, ".github", "copilot-instructions.md"), existingCopilot);
+    await setupAgentFixture(root, {
+      copilot: { detected: true },
+      codex: { detected: true }
+    });
+    assert.deepEqual(await readFile(path.join(project, "AGENTS.md")), existingAgents);
+    assert.deepEqual(await readFile(path.join(project, ".github", "copilot-instructions.md")), existingCopilot);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("repeated setup preserves generated agent instructions without duplication", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-setup-repeated-agents-"));
+  try {
+    const agents = {
+      copilot: { detected: true },
+      codex: { detected: true }
+    };
+    await setupAgentFixture(root, agents);
+    const project = path.join(root, "workspace", "agent-project");
+    const initialAgents = await readFile(path.join(project, "AGENTS.md"));
+    const initialCopilot = await readFile(path.join(project, ".github", "copilot-instructions.md"));
+    await setupAgentFixture(root, agents);
+    assert.deepEqual(await readFile(path.join(project, "AGENTS.md")), initialAgents);
+    assert.deepEqual(await readFile(path.join(project, ".github", "copilot-instructions.md")), initialCopilot);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("bare brain command returns explicit status, search, and index usage", async () => {
+  const result = await captureCli(["brain"]);
+  assert.equal(result.code, 2);
+  assert.match(result.stderr, /brain subcommand is required/i);
+  assert.match(result.stderr, /npm run brain -- status/);
+  assert.match(result.stderr, /npm run brain -- search/);
+  assert.match(result.stderr, /npm run brain -- index/);
+});
+
+test("brain status is read-only when no brain index exists", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-brain-status-"));
+  try {
+    const result = await captureCli(["brain", "status", "--knowledge-root", root]);
+    assert.equal(result.code, 0);
+    assert.equal(JSON.parse(result.stdout).installed, false);
+    await assert.rejects(readFile(path.join(root, ".ai-skills-brain", "index.json")), { code: "ENOENT" });
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("brain search remains an explicit working command", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-brain-search-"));
+  try {
+    await mkdir(path.join(root, "00-core"), { recursive: true });
+    await writeFile(path.join(root, "00-core", "rollback.md"), "# Rollback\n\nPreserve a verified rollback snapshot.\n", "utf8");
+    const result = await captureCli(["brain", "search", "rollback snapshot", "--knowledge-root", root]);
+    assert.equal(result.code, 0, result.stderr);
+    assert.equal(typeof JSON.parse(result.stdout).retrieval, "object");
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("brain index remains an explicit state-creating command", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-brain-index-"));
+  try {
+    await mkdir(path.join(root, "00-core"), { recursive: true });
+    await writeFile(path.join(root, "00-core", "guide.md"), "# Guide\n\nCreate an index only on explicit request.\n", "utf8");
+    const result = await captureCli(["brain", "index", "--knowledge-root", root]);
+    assert.equal(result.code, 0, result.stderr);
+    assert.equal(JSON.parse(await readFile(path.join(root, ".ai-skills-brain", "index.json"), "utf8")).version, 2);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("commit-enabled sync refuses an unrelated pre-staged path before copying", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-sync-pre-staged-"));
+  try {
+    const fixture = await createSyncFixture(root);
+    const git = await initializeGitRepository(fixture.target);
+    await writeFile(path.join(fixture.target, "unrelated.md"), "pre-staged user content\n", "utf8");
+    await git(["add", "unrelated.md"]);
+    const head = await git(["rev-parse", "HEAD"]);
+    await assert.rejects(
+      applySync(fixture.source, fixture.target, [fixture.candidate], { authorize: true, createCommit: true }),
+      /clean Git index.*unrelated\.md/i
+    );
+    assert.equal(await git(["rev-parse", "HEAD"]), head);
+    await assert.rejects(readFile(fixture.targetPath), { code: "ENOENT" });
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("clean-index commit succeeds with exactly the planned candidate", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-sync-clean-commit-"));
+  try {
+    const fixture = await createSyncFixture(root);
+    const git = await initializeGitRepository(fixture.target);
+    const before = await git(["rev-parse", "HEAD"]);
+    const result = await applySync(fixture.source, fixture.target, [fixture.candidate], {
+      authorize: true,
+      createCommit: true
+    });
+    const after = await git(["rev-parse", "HEAD"]);
+    assert.notEqual(after, before);
+    assert.match(result.commit || "", /^[0-9a-f]{40}$/);
+    assert.equal(await git(["diff", "--cached", "--name-only"]), "");
+    assert.equal(await readFile(fixture.targetPath, "utf8"), "# Sync\n\nReusable synchronization guidance.\n");
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("clean-index commit handles filenames containing spaces", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-sync-space-commit-"));
+  try {
+    const candidate = "01-universal-skills/naming guide.md";
+    const fixture = await createSyncFixture(root, { candidate });
+    const git = await initializeGitRepository(fixture.target);
+    const before = await git(["rev-parse", "HEAD"]);
+    await applySync(fixture.source, fixture.target, [candidate], {
+      authorize: true,
+      createCommit: true
+    });
+    assert.notEqual(await git(["rev-parse", "HEAD"]), before);
+    assert.equal(await git(["diff", "--cached", "--name-only"]), "");
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("commit-enabled sync aborts when staged blob content differs", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-sync-staged-mismatch-"));
+  try {
+    const fixture = await createSyncFixture(root);
+    const git = await initializeGitRepository(fixture.target);
+    const head = await git(["rev-parse", "HEAD"]);
+    const gitRunner = async (repository, args, options) => {
+      if (args[0] === "hash-object") return "f".repeat(40);
+      const result = await runGit(repository, args, options);
+      if (args[0] === "ls-files" && args[1] === "--stage") {
+        return result.replace(/[0-9a-f]{40}/i, "0".repeat(40));
+      }
+      return result;
+    };
+    await assert.rejects(
+      applySync(fixture.source, fixture.target, [fixture.candidate], {
+        authorize: true,
+        createCommit: true,
+        gitRunner
+      }),
+      /Staged blob differs from the planned content/
+    );
+    assert.equal(await git(["rev-parse", "HEAD"]), head);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("commit-enabled sync rejects staged paths outside the exact approved set", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-sync-unexpected-staged-"));
+  try {
+    const fixture = await createSyncFixture(root);
+    const git = await initializeGitRepository(fixture.target);
+    const head = await git(["rev-parse", "HEAD"]);
+    const gitRunner = async (repository, args) => {
+      const result = await runGit(repository, args);
+      if (args[0] === "add") {
+        await writeFile(path.join(repository, "unexpected.md"), "unexpected staged content\n", "utf8");
+        await runGit(repository, ["add", "--", "unexpected.md"]);
+      }
+      return result;
+    };
+    await assert.rejects(
+      applySync(fixture.source, fixture.target, [fixture.candidate], {
+        authorize: true,
+        createCommit: true,
+        gitRunner
+      }),
+      /Staged paths differ from the approved sync set/
+    );
+    assert.equal(await git(["rev-parse", "HEAD"]), head);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("commit-enabled sync aborts when staged-path inspection fails", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-sync-index-inspection-failure-"));
+  try {
+    const fixture = await createSyncFixture(root);
+    const git = await initializeGitRepository(fixture.target);
+    const head = await git(["rev-parse", "HEAD"]);
+    const gitRunner = async (repository, args) => {
+      if (args[0] === "ls-files" && args[1] === "--stage") {
+        throw new Error("synthetic staged index inspection failure");
+      }
+      return runGit(repository, args);
+    };
+    await assert.rejects(
+      applySync(fixture.source, fixture.target, [fixture.candidate], {
+        authorize: true,
+        createCommit: true,
+        gitRunner
+      }),
+      /synthetic staged index inspection failure/
+    );
+    assert.equal(await git(["rev-parse", "HEAD"]), head);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("commit-enabled sync rejects an empty staged-entry inspection", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-sync-empty-stage-inspection-"));
+  try {
+    const fixture = await createSyncFixture(root);
+    const git = await initializeGitRepository(fixture.target);
+    const head = await git(["rev-parse", "HEAD"]);
+    const gitRunner = async (repository, args, options) => {
+      if (args[0] === "ls-files" && args[1] === "--stage") return "";
+      return runGit(repository, args, options);
+    };
+    await assert.rejects(
+      applySync(fixture.source, fixture.target, [fixture.candidate], {
+        authorize: true,
+        createCommit: true,
+        gitRunner
+      }),
+      /Staged index entries differ/
+    );
+    assert.equal(await git(["rev-parse", "HEAD"]), head);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
 
 test("first-time setup creates a project and project-local knowledge copy without overwriting", async () => {
   const root = await mkdtemp(path.join(os.tmpdir(), "ai-skills-installer-"));
@@ -402,6 +980,10 @@ test("agent discovery reports detected evidence and never verifies integration",
       const applied = await applySync(source, target, ["01-universal-skills/sync.md"], { authorize: true, createCommit: true });
       assert.equal(applied.status, "APPLIED");
       assert.ok(applied.commit);
+      assert.deepEqual(
+        (await runGit(target, ["diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD"])).trim().split(/\r?\n/),
+        ["01-universal-skills/sync.md"]
+      );
       const verified = await verifySync(target, applied.commit);
       assert.equal(verified.status, "VERIFIED");
       assert.equal(verified.workingTreeClean, true);

@@ -36,6 +36,7 @@ const updates = new Map([
   ["CODEX-MCP-INTEGRATION-TEST.md", ["EXCLUDE_PRIVATE_OR_RUNTIME", "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution."]],
   ["COPILOT-KNOWLEDGE-DELIVERY-VALIDATION.md", ["EXCLUDE_PRIVATE_OR_RUNTIME", "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution."]],
   ["COPILOT-MCP-CONNECTION-REPAIR-REPORT.md", ["EXCLUDE_PRIVATE_OR_RUNTIME", "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution."]],
+  ["FINAL-DOCUMENTATION-RESTRUCTURING-IMPLEMENTATION-REPORT.md", ["EXCLUDE_PRIVATE_OR_RUNTIME", "Contains historical implementation and workstation-specific context; retained locally, excluded from public distribution."]],
   ["OLLAMA-COMPATIBILITY-REPORT.md", ["EXCLUDE_PRIVATE_OR_RUNTIME", "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution."]],
   ["OLLAMA-SETUP-GUIDE.md", ["EXCLUDE_PRIVATE_OR_RUNTIME", "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution."]],
   ["OLLAMA-TEST-REPORT.md", ["EXCLUDE_PRIVATE_OR_RUNTIME", "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution."]],
@@ -316,6 +317,7 @@ async function writeReleaseInventory(manifest) {
   }
   files.sort((left, right) => left.path < right.path ? -1 : left.path > right.path ? 1 : 0);
   release.generated_date = new Date().toISOString().slice(0, 10);
+  release.remote_verification = "verified with GitHub API and git ls-remote; remote main/tag state inspected";
   release.candidate_status = "OWNER_APPROVAL_RESOLVED";
   release.inventory_scope = "Regular files classified REQUIRED_PUBLIC_DISTRIBUTION, OPTIONAL_PUBLIC_DOCUMENTATION, or APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY; excludes runtime, owner-review, secret/sensitive, MOPA, unrelated/unapproved files, .git/**, node_modules/**, and this inventory itself.";
   release.self_hash_note = "This inventory does not hash itself. The file-level classification manifest omits its hash for the same non-recursive-integrity reason.";

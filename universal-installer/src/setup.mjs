@@ -146,9 +146,12 @@ export async function setupWorkspace(input, { confirm = false, agents = {}, prov
     path.join(resolved.projectDirectory, "README.md"),
     `# ${resolved.projectName}\n\nThis project includes a project-local \`AI-SKILLS/\` knowledge copy.\n`
   ));
+  const codexInstruction = agents.codex?.detected
+    ? "Codex integration is detected but not independently verified.\n"
+    : "";
   projectReport.push(await writeMissing(
     path.join(resolved.projectDirectory, "AGENTS.md"),
-    `# AGENTS.md\n\nStart with \`./AI-SKILLS/AGENTS.md\` for repository-wide engineering guidance.\nKeep project-specific rules in this project and reusable AI-SKILLS guidance in the project-local knowledge copy only after verification and scope review.\n`
+    `# AGENTS.md\n\nStart with \`./AI-SKILLS/AGENTS.md\` for repository-wide engineering guidance.\nKeep project-specific rules in this project and reusable AI-SKILLS guidance in the project-local knowledge copy only after verification and scope review.\n${codexInstruction}`
   ));
 
   const adapterReport = [];
@@ -160,10 +163,6 @@ export async function setupWorkspace(input, { confirm = false, agents = {}, prov
       "# Copilot Instructions\n\nUse the project-local `./AI-SKILLS/` knowledge source and treat project-specific rules as project-local context.\n"
     ));
   }
-  if (agents.codex?.detected) adapterReport.push(await writeMissing(
-    path.join(resolved.projectDirectory, "AGENTS.md"),
-    `# AGENTS.md\n\nUse the project-local \`./AI-SKILLS/AGENTS.md\` guidance. Codex integration is detected but not independently verified.\n`
-  ));
   if (agents.claude?.detected) {
     const claudeDirectory = path.join(resolved.projectDirectory, ".claude");
     await ensureDirectory(claudeDirectory);

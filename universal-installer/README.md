@@ -42,6 +42,12 @@ Discovery is evidence of command/configuration presence. Verification only repor
 
 ## Persistent local engineering brain
 
+Use the status command as a read-only first-run check; it reports index availability without creating brain state:
+
+```powershell
+npm run brain -- status
+```
+
 ```powershell
 node src/cli.mjs brain status --knowledge-root C:\AI-SKILLS-PUBLIC-CANDIDATE
 node src/cli.mjs brain rebuild --knowledge-root C:\AI-SKILLS-PUBLIC-CANDIDATE

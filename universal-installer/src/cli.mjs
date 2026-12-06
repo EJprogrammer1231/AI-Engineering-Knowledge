@@ -57,7 +57,14 @@ function parse(argv) {
   }
   if (command === "brain") {
     const subcommand = argv[1];
-    if (!subcommand) throw new Error("A brain subcommand is required.");
+    if (!subcommand) {
+      throw new Error([
+        "A brain subcommand is required.",
+        "Read-only first run: npm run brain -- status",
+        "Search: npm run brain -- search \"<task>\"",
+        "Index: npm run brain -- index"
+      ].join("\n"));
+    }
     const options = {};
     for (let index = 2; index < argv.length; index += 1) {
       const token = argv[index];

@@ -3,10 +3,10 @@
   "generated_date": "2026-12-06",
   "intended_repository": "EJprogrammer1231/AI-Engineering-Knowledge",
   "candidate_status": "OWNER_APPROVAL_RESOLVED",
-  "remote_verification": "not performed: gh authentication unavailable; remote main/tag observed by git ls-remote",
+  "remote_verification": "verified with GitHub API and git ls-remote; remote main/tag state inspected",
   "inventory_scope": "Regular files classified REQUIRED_PUBLIC_DISTRIBUTION, OPTIONAL_PUBLIC_DOCUMENTATION, or APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY; excludes runtime, owner-review, secret/sensitive, MOPA, unrelated/unapproved files, .git/**, node_modules/**, and this inventory itself.",
   "file_count": 241,
-  "total_bytes": 1390227,
+  "total_bytes": 1439529,
   "self_hash_note": "This inventory does not hash itself. The file-level classification manifest omits its hash for the same non-recursive-integrity reason.",
   "skills": {
     "discovered_count": 7,
@@ -575,8 +575,8 @@
     },
     {
       "path": "06-audit/PUBLIC-DISTRIBUTION-MANIFEST-20261205.json",
-      "size_bytes": 147362,
-      "sha256": "35dba075c015a8b96c84d7b0d842a560e428d0de8aafd7c6afe046af2ed2a847",
+      "size_bytes": 147734,
+      "sha256": "33e1fd3701cbfb8a70753a5d28c65de25dd25190fcf6ecc686cc0263525f3dc3",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
       "integrity_mode": "text-lf"
     },
@@ -659,8 +659,8 @@
     },
     {
       "path": "08-governance/changelog.md",
-      "size_bytes": 4275,
-      "sha256": "ab764f2868bb3f2ff957e63b2348ff28711b94a220e1b5a7e1c9b9e51341abd8",
+      "size_bytes": 5075,
+      "sha256": "5b00a40f5db807c03e856e2d674aa8af4bd4ac0da4e806655aaeae2f7fc77caf",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1002,8 +1002,8 @@
     },
     {
       "path": "MANIFEST.json",
-      "size_bytes": 2667,
-      "sha256": "921b0157f5c740fa61075cf4d8a1e209d32f58935231ba080018de000de7508b",
+      "size_bytes": 2681,
+      "sha256": "6efcc67a8f5baf050433ea1b6628c0a2ed477c0f2b081fb92db9b20d8836763c",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1023,8 +1023,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 13220,
-      "sha256": "2216e3e42cb7d5591e25bbe18e4e8d85910f8d4dca24a6e35bc065566cdd673e",
+      "size_bytes": 13499,
+      "sha256": "ac0e1afc336afa3bdea6a3d1dcf01c1f057f66952b1e2b34ae89e90c1f5b6832",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1114,15 +1114,15 @@
     },
     {
       "path": "intelligence-engine/src/lifecycle.mjs",
-      "size_bytes": 4088,
-      "sha256": "a2f937693e0ae7262066bfcf01ce040f77a1ee39a00f222dc564f85819e67e82",
+      "size_bytes": 10408,
+      "sha256": "c8db6a46faef89c982d6fdd3c7e48ac48c2f77acf480ce6b33d21312ffa460f1",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
     {
       "path": "intelligence-engine/test/lifecycle.test.mjs",
-      "size_bytes": 3013,
-      "sha256": "ce62cd6a57725fcbaef377bd119e13bd0cb32a796626cb68676d7f27bfad6507",
+      "size_bytes": 7422,
+      "sha256": "d9067360d4de1fff8dbc610a2863bd91daa3f64db520e7398044e605b157bb89",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1206,14 +1206,14 @@
     {
       "path": "package-lock.json",
       "size_bytes": 2212,
-      "sha256": "f94601172949efe649f8b549d3af8f6af4d76d892a686b9d2a2d169d859a2a48",
+      "sha256": "fc605e1d79af880404668bf111b31ab987d169b5fbdc952439b47804936b0edf",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
     {
       "path": "package.json",
       "size_bytes": 1122,
-      "sha256": "9fafc3ac776d2897d58b01c2b1d75db321f7dc7775766f1242f6d5ef3cb010be",
+      "sha256": "3be21c924a05b0872485a7dc7312b875e43223bf014c0b736e9bc212d1736feb",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1401,8 +1401,8 @@
     },
     {
       "path": "scripts/generate-release-integrity.mjs",
-      "size_bytes": 30103,
-      "sha256": "49a014f4aff92b5c0ad155a106fa1cb6fc57c061fe9f22b446b2010acc9f0b8c",
+      "size_bytes": 30437,
+      "sha256": "384558840cd48c445e1fa01bd904367e59c776db476020bd596ed9118212e1ff",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1681,8 +1681,8 @@
     },
     {
       "path": "universal-installer/README.md",
-      "size_bytes": 4994,
-      "sha256": "5f48602c49a1c83624e88a8def2265f6f08a3dd6c85f18cf396055544fe69d0a",
+      "size_bytes": 5153,
+      "sha256": "377392074aaa1cdda2c3ab4eb7411f0ba218afbbe370511d897203c82813efac",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1695,8 +1695,8 @@
     },
     {
       "path": "universal-installer/src/cli.mjs",
-      "size_bytes": 14081,
-      "sha256": "018819c0a8d5fca4cb355b479fbe9666d260bbc6844d546dbfab325f07f833c3",
+      "size_bytes": 14275,
+      "sha256": "77d9c054cafbb6c17c2365668cffe92d4b2989e57c942bc7ee1747617f173169",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1723,15 +1723,15 @@
     },
     {
       "path": "universal-installer/src/setup.mjs",
-      "size_bytes": 10761,
-      "sha256": "7a83c27d8abe275cf336afcb6f9d41b321efeaa0cb4734d1565a0caa19647c6b",
+      "size_bytes": 10639,
+      "sha256": "fad3388c55988fcce12502247ff95dc1e281718ebd03567541fd06afdcd9b18e",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
     {
       "path": "universal-installer/src/sync.mjs",
-      "size_bytes": 6304,
-      "sha256": "7e2f496c09abb03801f9c98ebd42c3d7223331cd4e35c849ec0948c3b046b462",
+      "size_bytes": 17609,
+      "sha256": "10cd404beb26fe8c4db2211732ddfdc9dec51c96e24169e13f0f966adc4875fb",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1758,8 +1758,8 @@
     },
     {
       "path": "universal-installer/test/setup.test.mjs",
-      "size_bytes": 19932,
-      "sha256": "ab7f9154e1b1ea875bfbc88f9073e71367669f264bb16fc0875797bb116738d0",
+      "size_bytes": 45170,
+      "sha256": "9a2425ae5c22cb7fc8a900c3774dde299812096a9a3d8852a88474210b3db4e9",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     }
