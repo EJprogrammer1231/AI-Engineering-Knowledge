@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "generated_date": "2026-12-06",
-  "repository": "EJprogrammer1231/AI-Engineering-Knowledge",
+  "repository": "EJprogrammer1231/agent-knowledge-engine",
   "purpose": "File-level classification of the complete current candidate worktree for public developer distribution and Codex-only approved Agent Skill discovery.",
   "scope": "Regular files under the candidate workspace, including ignored runtime/cache files; excludes .git internals and node_modules.",
   "snapshot_warning": "This inventory records the local candidate worktree, including uncommitted files. It is not proof that these files exist in a remote clone or are approved for publication.",
@@ -2098,8 +2098,8 @@
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Root developer documentation covers the complete workspace, packages, setup, MCP, security, and known release limitations.",
       "integrity_mode": "text-lf",
-      "size_bytes": 13499,
-      "sha256": "ac0e1afc336afa3bdea6a3d1dcf01c1f057f66952b1e2b34ae89e90c1f5b6832"
+      "size_bytes": 12791,
+      "sha256": "70ce50264c4fb9349f73e777bfc2949ca0e491b031df200cd90531a957be8b83"
     },
     {
       "path": "REAL-AGENT-KNOWLEDGE-DELIVERY-REPORT.md",

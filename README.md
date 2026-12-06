@@ -1,19 +1,14 @@
-# AI-SKILLS
+# Agent Knowledge Engine
 
-AI-SKILLS is a provider-agnostic engineering knowledge base and set of local developer tools for AI coding agents. It provides canonical engineering guidance, approved Agent Skills, project setup utilities, evidence-gated knowledge maintenance, and retrieval with source validation.
+**Engineering Knowledge. Intelligent Agents. Universal Integration.**
+
+A provider-agnostic engineering knowledge platform for AI coding agents, combining reusable skills, intelligent knowledge updates, project bootstrapping, governance, and universal integrations.
 
 ## Distribution status
 
-`v1.2.1` is published. The exact released tag commit is
-`30c37a94b1f76f5f0240442cd32c02032a526473` (`v1.2.1`, tag object
-`ead65afb8dec5b44000e4f4036b4bdab5a9dc76d`). The existing `v1.2.0`
-release remains unchanged and published.
-
-Current `main` is at `83bc5d30f0be21ad7356bc35881920695f7060c0` and
-contains post-release changes after `30c37a94b1f76f5f0240442cd32c02032a526473`.
-The seven-file post-release delta includes cross-platform integrity and
-Universal Installer changes. It is not part of the published `v1.2.1`
-release.
+`v1.2.2` is published. The release tag is `v1.2.2` and the tag target
+is `8bcd2d2351b51663b0d8ddaa53bc2966b3333731`. The existing `v1.2.1`
+and `v1.2.0` releases remain unchanged and published.
 
 The five additional Agent Skills retain `OWNER_APPROVAL_RESOLVED` status
 and are approved only for Codex-compatible Agent Skill discovery. They are
@@ -22,10 +17,8 @@ baseline skills. See the [Codex-only approval record](06-audit/APPROVED-CODEX-SK
 [distribution manifest](06-audit/PUBLIC-DISTRIBUTION-MANIFEST-20261205.json),
 and [fresh-copy validation report](06-audit/AI-SKILLS-DISTRIBUTION-VALIDATION-20261205.md).
 
-**Installation status:** the released tag commit and current `main` both
-contain the root `package.json` and `package-lock.json`. This worktree may
-contain additional post-release changes, so do not treat worktree tests or
-candidate-worktree results as clean-clone evidence for `v1.2.1`.
+**Installation status:** current `main`, the `v1.2.2` tag target, and
+the root workspace contain `package.json` and `package-lock.json`.
 
 Live GitHub Copilot or Codex discovery and invocation remain unverified.
 The repository configuration and integration guidance are not evidence of
@@ -43,15 +36,18 @@ Four of the five workspaces use Node.js built-ins only. The Universal Skills Eng
 
 ## Install
 
-After an owner-authorized release commit includes the root package files, clone the repository, enter its root, and install once:
+Clone the repository and install all workspaces from the repository root:
 
 ```powershell
-git clone https://github.com/EJprogrammer1231/AI-Engineering-Knowledge.git
-Set-Location AI-Engineering-Knowledge
-npm install
+git clone https://github.com/EJprogrammer1231/agent-knowledge-engine.git
+Set-Location agent-knowledge-engine
+npm ci
 ```
 
-For a reproducible install from the committed lockfile, use `npm ci` instead. Both commands link the five root workspaces; no package-local install is needed. The lockfile includes the single required `canonicalize` dependency for the Universal Skills Engine. No dependency lifecycle scripts are declared. Review future dependency and lifecycle changes before upgrading the lockfile.
+Use `npm ci` for a reproducible install from `package-lock.json`. It links
+all five root workspaces and installs the single external runtime dependency,
+`canonicalize`. No package-local install or manual workspace setup is
+required.
 
 ## Quick start
 
