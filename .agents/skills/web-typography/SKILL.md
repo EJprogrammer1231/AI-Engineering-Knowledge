@@ -4,7 +4,7 @@ description: Make typography decisions for text-heavy interfaces and digital con
 license: MIT
 metadata:
   approval_status: APPROVED
-  host_scope: CODEX_COMPATIBLE_AGENTS_ONLY
+  host_scope: CODEX_AND_GITHUB_COPILOT
   provenance: SOURCES.md
 ---
 

@@ -31,13 +31,27 @@ async function findSkillDirectories(relativeDirectory) {
   return found;
 }
 
+async function findRegularFiles(relativeDirectory) {
+  const absolute = path.join(root, relativeDirectory);
+  const entries = await readdir(absolute, { withFileTypes: true });
+  const files = [];
+  for (const entry of entries) {
+    const child = path.posix.join(relativeDirectory, entry.name);
+    if (entry.isDirectory()) files.push(...await findRegularFiles(child));
+    else if (entry.isFile()) files.push(child);
+    else errors.push(`${child}: skill mirrors must contain only regular files and directories.`);
+  }
+  return files.sort();
+}
+
 const manifest = JSON.parse(await readFile(path.join(root, "MANIFEST.json"), "utf8"));
 const publicManifest = JSON.parse(await readFile(path.join(root, manifest.public_distribution_manifest), "utf8"));
 const releaseIntegrity = JSON.parse(await readFile(path.join(root, "RELEASE-INTEGRITY-MANIFEST.json"), "utf8"));
 const approvalRecord = JSON.parse(await readFile(
-  path.join(root, "06-audit/APPROVED-CODEX-SKILLS-20261206.json"),
+  path.join(root, "06-audit/APPROVED-AGENT-SKILLS-20261206.json"),
   "utf8"
 ));
+
 
 const expected = [
   "project-evidence-documentation",
@@ -46,11 +60,23 @@ const expected = [
   "web-responsive-design",
   "web-typography"
 ];
-const approvedPaths = manifest.approved_codex_only_agent_skills || [];
-if (approvedPaths.length !== 5) errors.push("MANIFEST.json must list exactly five approved Codex-only Agent Skills.");
+const approvedPaths = manifest.approved_agent_skills || [];
+const mirrorPaths = manifest.copilot_skill_mirrors || [];
+if (approvedPaths.length !== 5) errors.push("MANIFEST.json must list exactly five approved Agent Skill sources.");
+if (mirrorPaths.length !== 5) errors.push("MANIFEST.json must list exactly five Copilot skill mirrors.");
+const expectedPaths = expected.map((name) => `.agents/skills/${name}/SKILL.md`);
+const expectedMirrorPaths = expectedPaths.map((skillPath) =>
+  skillPath.replace(".agents/skills/", ".github/skills/")
+);
+if (JSON.stringify([...approvedPaths].sort()) !== JSON.stringify([...expectedPaths].sort())) {
+  errors.push("MANIFEST.json approved Agent Skill sources do not match the five approved skills.");
+}
+if (JSON.stringify([...mirrorPaths].sort()) !== JSON.stringify([...expectedMirrorPaths].sort())) {
+  errors.push("MANIFEST.json Copilot mirrors do not match the five approved skills.");
+}
 if (approvalRecord.status !== "OWNER_APPROVAL_RESOLVED") errors.push("Approval record status must be OWNER_APPROVAL_RESOLVED.");
-if (approvalRecord.approved_host_scope !== "CODEX_COMPATIBLE_AGENTS_ONLY") {
-  errors.push("Approval record host scope must be CODEX_COMPATIBLE_AGENTS_ONLY.");
+if (approvalRecord.approved_host_scope !== "CODEX_AND_GITHUB_COPILOT") {
+  errors.push("Approval record host scope must be CODEX_AND_GITHUB_COPILOT.");
 }
 if (approvalRecord.skills.length !== 5) errors.push("Approval record must contain exactly five skills.");
 
@@ -60,7 +86,7 @@ for (const name of expected) {
     errors.push(`Missing approved skill: ${skillPath}`);
     continue;
   }
-  if (!approvedPaths.includes(skillPath)) errors.push(`${skillPath} is missing from MANIFEST.json approved Codex-only skills.`);
+  if (!approvedPaths.includes(skillPath)) errors.push(`${skillPath} is missing from MANIFEST.json approved Agent Skills.`);
 
   const markdown = await readFile(path.join(root, skillPath), "utf8");
   const frontmatter = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)?.[1] || "";
@@ -71,8 +97,8 @@ for (const name of expected) {
   if (!/^  approval_status:\s*APPROVED\s*$/m.test(frontmatter)) {
     errors.push(`${skillPath} must declare approval_status: APPROVED.`);
   }
-  if (!/^  host_scope:\s*CODEX_COMPATIBLE_AGENTS_ONLY\s*$/m.test(frontmatter)) {
-    errors.push(`${skillPath} must declare CODEX_COMPATIBLE_AGENTS_ONLY host scope.`);
+  if (!/^  host_scope:\s*CODEX_AND_GITHUB_COPILOT\s*$/m.test(frontmatter)) {
+    errors.push(`${skillPath} must declare CODEX_AND_GITHUB_COPILOT host scope.`);
   }
   if (!/^  provenance:\s*\S.+$/m.test(frontmatter)) errors.push(`${skillPath} must declare provenance metadata.`);
 
@@ -81,8 +107,18 @@ for (const name of expected) {
   );
   if (!publicEntries.length) errors.push(`${skillPath} is absent from the public distribution manifest.`);
   for (const entry of publicEntries) {
-    if (entry.classification !== "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY") {
-      errors.push(`${entry.path} must be classified APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY.`);
+    if (entry.classification !== "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS") {
+      errors.push(`${entry.path} must be classified APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS.`);
+    }
+  }
+  const copilotPath = `.github/skills/${name}/SKILL.md`;
+  const copilotEntries = publicManifest.files.filter((entry) =>
+    entry.path === copilotPath || entry.path.startsWith(`.github/skills/${name}/`)
+  );
+  if (!copilotEntries.length) errors.push(`${copilotPath} is absent from the public distribution manifest.`);
+  for (const entry of copilotEntries) {
+    if (entry.classification !== "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS") {
+      errors.push(`${entry.path} must be classified APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS.`);
     }
   }
 }
@@ -90,8 +126,8 @@ for (const name of expected) {
 for (const skill of approvalRecord.skills) {
   if (!expected.includes(skill.name)) errors.push(`Unexpected skill in approval record: ${skill.name}`);
   if (skill.approval_status !== "APPROVED") errors.push(`${skill.name} approval status is not APPROVED.`);
-  if (skill.host_scope !== "CODEX_COMPATIBLE_AGENTS_ONLY") {
-    errors.push(`${skill.name} host scope is not CODEX_COMPATIBLE_AGENTS_ONLY.`);
+  if (skill.host_scope !== "CODEX_AND_GITHUB_COPILOT") {
+    errors.push(`${skill.name} host scope is not CODEX_AND_GITHUB_COPILOT.`);
   }
   if (!skill.provenance || !skill.license) errors.push(`${skill.name} must record provenance and license evidence.`);
   if (!await exists(skill.provenance) &&
@@ -109,15 +145,40 @@ for (const name of expected) {
 }
 
 const copilotSkills = await findSkillDirectories(".github/skills");
-for (const directory of copilotSkills) {
-  if (expected.some((name) => directory === `.github/skills/${name}`)) {
-    errors.push(`Copilot discovery path exposes approved Codex-only skill: ${directory}`);
+if (copilotSkills.length !== expected.length) {
+  errors.push(`Copilot repository discovery must expose exactly five approved skill mirrors; found ${copilotSkills.length}.`);
+}
+for (const name of expected) {
+  const sourceDirectory = `.agents/skills/${name}`;
+  const copilotDirectory = `.github/skills/${name}`;
+  const copilotSkillPath = `${copilotDirectory}/SKILL.md`;
+  if (!copilotSkills.includes(copilotDirectory)) {
+    errors.push(`Copilot repository discovery path is missing ${copilotDirectory}.`);
+    continue;
+  }
+  if (!mirrorPaths.includes(copilotSkillPath)) {
+    errors.push(`${copilotSkillPath} is missing from MANIFEST.json Copilot skill mirrors.`);
+  }
+  const sourceFiles = await findRegularFiles(sourceDirectory);
+  const copilotFiles = await findRegularFiles(copilotDirectory);
+  const sourceRelativeFiles = sourceFiles.map((file) => file.slice(sourceDirectory.length + 1));
+  const copilotRelativeFiles = copilotFiles.map((file) => file.slice(copilotDirectory.length + 1));
+  if (JSON.stringify(sourceRelativeFiles) !== JSON.stringify(copilotRelativeFiles)) {
+    errors.push(`${copilotDirectory} does not have the same file set as ${sourceDirectory}.`);
+    continue;
+  }
+  for (let index = 0; index < sourceFiles.length; index += 1) {
+    const sourceContent = await readFile(path.join(root, sourceFiles[index]));
+    const copilotContent = await readFile(path.join(root, copilotFiles[index]));
+    if (!sourceContent.equals(copilotContent)) {
+      errors.push(`${copilotFiles[index]} differs from its canonical source ${sourceFiles[index]}.`);
+    }
   }
 }
 
 const manifestSkillPaths = new Set([
   ...(manifest.agent_skills || []),
-  ...(manifest.approved_codex_only_agent_skills || [])
+  ...(manifest.approved_agent_skills || [])
 ]);
 for (const skillDirectory of codexSkills) {
   const skillPath = `${skillDirectory}/SKILL.md`;
@@ -159,5 +220,5 @@ if (errors.length) {
   for (const error of errors) console.error(`- ${error}`);
   process.exitCode = 1;
 } else {
-  console.log("Agent Skill discovery validation passed: 5 approved Codex-only skills; 0 Copilot skill paths; all manifests agree.");
+  console.log("Agent Skill discovery validation passed: 5 approved Codex/Copilot skills; canonical sources and Copilot mirrors match.");
 }

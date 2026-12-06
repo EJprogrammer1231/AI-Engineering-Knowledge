@@ -3,7 +3,7 @@
   "version": "1.2.2",
   "private": true,
   "type": "module",
-  "description": "Root workspace for the AI-SKILLS developer distribution",
+  "description": "A provider-agnostic engineering knowledge platform for AI coding agents.",
   "engines": {
     "node": ">=20",
     "npm": ">=9"

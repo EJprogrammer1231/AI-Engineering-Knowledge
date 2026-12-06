@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased - GitHub Copilot skills and clearer onboarding
+
+- Approved five additional Agent Skills for GitHub Copilot as well as Codex-compatible agents, and added complete `.github/skills/` mirrors.
+- Added validation that Copilot mirrors have the same files and bytes as their canonical `.agents/skills/` sources.
+- Updated the Universal Skills Engine inventory to recognize approved mirrors without flagging them as duplicate or unapproved skills.
+- Rewrote the root README for simpler setup, clearer package descriptions, and accurate host-support limitations.
+- Updated current repository metadata and provenance documentation without creating a new release.
+
 ## 1.2.2 - Installer and Integrity Remediation
 
 - Hardened destination handling for exclusive creation, atomic replacement, final identity/content verification, and temporary-file cleanup.

@@ -4,39 +4,54 @@
   "intended_repository": "EJprogrammer1231/agent-knowledge-engine",
   "candidate_status": "OWNER_APPROVAL_RESOLVED",
   "remote_verification": "verified with GitHub API and git ls-remote; remote main/tag state inspected",
-  "inventory_scope": "Regular files classified REQUIRED_PUBLIC_DISTRIBUTION, OPTIONAL_PUBLIC_DOCUMENTATION, or APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY; excludes runtime, owner-review, secret/sensitive, MOPA, unrelated/unapproved files, .git/**, node_modules/**, and this inventory itself.",
-  "file_count": 241,
-  "total_bytes": 1438819,
+  "inventory_scope": "Regular files classified REQUIRED_PUBLIC_DISTRIBUTION, OPTIONAL_PUBLIC_DOCUMENTATION, or APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS; excludes runtime, owner-review, secret/sensitive, MOPA, unrelated/unapproved files, .git/**, node_modules/**, and this inventory itself.",
+  "file_count": 269,
+  "total_bytes": 1548188,
   "self_hash_note": "This inventory does not hash itself. The file-level classification manifest omits its hash for the same non-recursive-integrity reason.",
   "skills": {
-    "discovered_count": 7,
+    "discovered_directory_count": 12,
     "approved_baseline": [
       ".agents/skills/agent-skill-builder/SKILL.md",
       ".agents/skills/knowledge-updater/SKILL.md"
     ],
-    "approved_codex_only": [
+    "approved_agent_skills": [
       ".agents/skills/project-evidence-documentation/SKILL.md",
       ".agents/skills/web-color-system/SKILL.md",
       ".agents/skills/web-content-clarity/SKILL.md",
       ".agents/skills/web-responsive-design/SKILL.md",
       ".agents/skills/web-typography/SKILL.md"
+    ],
+    "copilot_skill_mirrors": [
+      ".github/skills/project-evidence-documentation/SKILL.md",
+      ".github/skills/web-color-system/SKILL.md",
+      ".github/skills/web-content-clarity/SKILL.md",
+      ".github/skills/web-responsive-design/SKILL.md",
+      ".github/skills/web-typography/SKILL.md"
     ]
   },
   "validation_results": [
     {
       "command": "node scripts/validate-knowledge.mjs",
       "status": "PASS",
-      "details": "34 indexed Markdown references; 136 Markdown files checked; 7 Agent Skills classified; manifest 1.2.0."
+      "details": "34 indexed Markdown references; 221 Markdown files checked; 7 canonical Agent Skills classified; manifest 1.2.2."
     },
     {
       "command": "node scripts/validate-agent-skill-discovery.mjs",
       "status": "PASS",
-      "details": "5 approved Codex-only skills; 0 Copilot skill paths; manifest classifications agree."
+      "details": "5 skills approved for Codex and GitHub Copilot; all five Copilot mirrors match their canonical sources."
     },
     {
       "command": "npm run validate",
       "status": "PASS",
       "details": "Knowledge validation, skill discovery, workspace syntax checks, and release integrity check passed."
+    },
+    {
+      "command": "npm test",
+      "status": "PASS_WITH_SKIPS",
+      "passed": 333,
+      "failed": 0,
+      "skipped": 13,
+      "details": "346 tests total; platform-dependent filesystem and symlink tests were skipped on Windows."
     },
     {
       "command": "knowledge-updater: npm test",
@@ -62,13 +77,13 @@
       "status": "PASS"
     },
     {
-      "command": "node --check *.mjs",
+      "command": "npm run check",
       "status": "PASS"
     },
     {
       "command": "internal Markdown links",
       "status": "PASS",
-      "details": "Checked by root knowledge validator across 136 Markdown files."
+      "details": "Checked by root knowledge validator across 221 Markdown files."
     },
     {
       "command": "secret and private-data scan",
@@ -92,198 +107,198 @@
     },
     {
       "path": ".agents/skills/project-evidence-documentation/SKILL.md",
-      "size_bytes": 4556,
-      "sha256": "2c03d4ff5fe720419ecd96d14efc3f73f1e902e961730f811f06c98b8bd37182",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "size_bytes": 4552,
+      "sha256": "dfadd127c0df3c8d72bd159c3ef7aae8da8bbd6fec4e1b30e7bb2e2e5d86fab5",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-color-system/EVALUATION.md",
       "size_bytes": 4816,
       "sha256": "9608b16f9046a053e7602308c74b0c39642d2c645118fff418af6cab6fca055d",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-color-system/SKILL.md",
-      "size_bytes": 5317,
-      "sha256": "47798adc088bd9254b6fbabcd2a3ab1d3c7e8eb8a400dade13adffada23ba78c",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "size_bytes": 5313,
+      "sha256": "3aa1d9f6ad4b67f5f9b55a878c331bb6c8997ea7e4a24edf985f7f7c2f4015d5",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-color-system/SOURCES.md",
       "size_bytes": 6129,
       "sha256": "e2d38d69a4674b3314e1b70229458e7d072e48626d9152991f6c4b15c62a63dc",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-color-system/eval/check-contrast.mjs",
       "size_bytes": 1457,
       "sha256": "cadfd9afc2c70b57ef589d1bd654b4939c9c5cdf880744ee476578126cc9bcb4",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-color-system/references/accessibility-and-charts.md",
       "size_bytes": 3946,
       "sha256": "c31f5f2fda9295ce38d3b7c2757de64c0a37552a69c84f5b57031671425023e8",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-color-system/references/palette-and-theme-method.md",
       "size_bytes": 6346,
       "sha256": "8f61fda0977f1850af5725ba123d0f94372192d9c4208478d00fbdffb9e66268",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-content-clarity/SKILL.md",
-      "size_bytes": 6902,
-      "sha256": "8be92a31a5800e7a617e5b72f6ec65b2f2c4fd9f33f0f5460d4fd5715abb93b2",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "size_bytes": 6898,
+      "sha256": "38a77fd54e62dfa6e5d31185a5197458ad7b2e5383fe8092bfc75cae2e9809f8",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-content-clarity/SOURCES-AND-ATTRIBUTION.md",
       "size_bytes": 5884,
       "sha256": "a1a0c654cc218637101da36ce8fded4b5f7d01f8ae3e49b80940bb15f1702339",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-content-clarity/references/EVALUATION.md",
       "size_bytes": 4972,
       "sha256": "bd5929366a1ef02faee1fead9e830e80f7f81115bc9fada121a8fdf8c1a5c75e",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-content-clarity/references/accessibility.md",
       "size_bytes": 1439,
       "sha256": "20672ef60ebe93bcc65d675ff561aef77500a170c974767e8527e9cfa1919d98",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-content-clarity/references/icon-discipline.md",
       "size_bytes": 1126,
       "sha256": "c7634e827f9acc613e5312ea97014a2214b74c1bee75f046729428e9625c3f07",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-content-clarity/references/information-density.md",
       "size_bytes": 1363,
       "sha256": "c4a098e4b2c2d7af585985a0f814aa4f0698eb8be582d1f109201f19f78b68e7",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-content-clarity/references/professional-ui-style.md",
       "size_bytes": 1604,
       "sha256": "6ab333c287c39452763dda951df197ffe86159941ad947eaf4d17b8b6b2372b2",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-content-clarity/references/text-discipline.md",
       "size_bytes": 2339,
       "sha256": "6d140dec7d155e1a7d83fe7f92b0f47f3fa421f22d423dcbf0e386407505d2ed",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-content-clarity/references/visual-hierarchy.md",
       "size_bytes": 1267,
       "sha256": "d65851354f7603115db016f6fa3f4e57a3297dcffb44abb2b64a35acab9b148a",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-responsive-design/SKILL.md",
-      "size_bytes": 5947,
-      "sha256": "795023e9924777dad0d0916cc13fc7d08a8cea501338e210111e04a27511ac29",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "size_bytes": 5943,
+      "sha256": "736c9f24bf899af983653d756bd45bd90b9aa1469fec7bf2fd0a56afe5545f7c",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-responsive-design/references/EVALUATION.md",
       "size_bytes": 3654,
       "sha256": "9aab6a8a70791a5a6f8777978136f69997cc6384d7dc61160aa04898c2f9d384",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-responsive-design/references/SOURCES-AND-ATTRIBUTION.md",
       "size_bytes": 3196,
       "sha256": "d7bb1f380d8e9ebfde9fa5406427982417d45c356537e1f92c3aa31adb7f4ec9",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-responsive-design/references/framework-guidance.md",
       "size_bytes": 1283,
       "sha256": "1542b2004fccb9ba95c59d76b65112e1181f68a00542e64724d479fb54fcb2df",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-responsive-design/references/intrinsic-layouts.md",
       "size_bytes": 1384,
       "sha256": "be6c9eb1702a581185ffb627f7f6a33538f91ae662140d0748ef7e9b74c96857",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-responsive-design/references/mobile-first-design.md",
       "size_bytes": 1374,
       "sha256": "f8c0e0f31c73971c00b0bfda8448e2cd9a03cc7cc8b780122281c59a52de2ada",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-responsive-design/references/responsive-components.md",
       "size_bytes": 2056,
       "sha256": "0bf050833169303819647403d2ea8fbbcbcafed4f8141c2c309ae687ad85bf88",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-responsive-design/references/testing-and-verification.md",
       "size_bytes": 1690,
       "sha256": "f66e711000b94fe0ff7f3006706bc92d4b55480a686f445bcb41b6e609737ced",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-typography/SKILL.md",
-      "size_bytes": 5364,
-      "sha256": "52f3943a72f0c5fcfad734cf0b3dc317c0cc9abc0a0d4c4af3cfd4d45278c520",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "size_bytes": 5360,
+      "sha256": "f25d6d4a7064c6dfc8df4b2f98c6f7f0f617b2b41751b7264f13f1333953a4b4",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-typography/SOURCES.md",
       "size_bytes": 2571,
       "sha256": "9698f516b8d7cdc1cf13ab504baaa7f73c07cd91dcaf8c8fe02b904e164880ec",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-typography/references/implementation-patterns.md",
       "size_bytes": 5719,
       "sha256": "3a6443d25239f2540e4023641e6134276b7d6f16c3a0056e1bfa3be251b6140c",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
       "path": ".agents/skills/web-typography/references/quality-checklist.md",
       "size_bytes": 2973,
       "sha256": "cd0715c16b48d0b31d952168677641f0a211dfe18ef84c7b9259dbe26799aac4",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
@@ -305,6 +320,202 @@
       "size_bytes": 1276,
       "sha256": "fe587f57a67e6431383f6c9ac589d14d634cc9adcadf0bb468a3dff2e6fb279d",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/project-evidence-documentation/SKILL.md",
+      "size_bytes": 4552,
+      "sha256": "dfadd127c0df3c8d72bd159c3ef7aae8da8bbd6fec4e1b30e7bb2e2e5d86fab5",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/web-color-system/EVALUATION.md",
+      "size_bytes": 4816,
+      "sha256": "9608b16f9046a053e7602308c74b0c39642d2c645118fff418af6cab6fca055d",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/web-color-system/SKILL.md",
+      "size_bytes": 5313,
+      "sha256": "3aa1d9f6ad4b67f5f9b55a878c331bb6c8997ea7e4a24edf985f7f7c2f4015d5",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/web-color-system/SOURCES.md",
+      "size_bytes": 6129,
+      "sha256": "e2d38d69a4674b3314e1b70229458e7d072e48626d9152991f6c4b15c62a63dc",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/web-color-system/eval/check-contrast.mjs",
+      "size_bytes": 1457,
+      "sha256": "cadfd9afc2c70b57ef589d1bd654b4939c9c5cdf880744ee476578126cc9bcb4",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/web-color-system/references/accessibility-and-charts.md",
+      "size_bytes": 3946,
+      "sha256": "c31f5f2fda9295ce38d3b7c2757de64c0a37552a69c84f5b57031671425023e8",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/web-color-system/references/palette-and-theme-method.md",
+      "size_bytes": 6346,
+      "sha256": "8f61fda0977f1850af5725ba123d0f94372192d9c4208478d00fbdffb9e66268",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/web-content-clarity/SKILL.md",
+      "size_bytes": 6898,
+      "sha256": "38a77fd54e62dfa6e5d31185a5197458ad7b2e5383fe8092bfc75cae2e9809f8",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/web-content-clarity/SOURCES-AND-ATTRIBUTION.md",
+      "size_bytes": 5884,
+      "sha256": "a1a0c654cc218637101da36ce8fded4b5f7d01f8ae3e49b80940bb15f1702339",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/web-content-clarity/references/EVALUATION.md",
+      "size_bytes": 4972,
+      "sha256": "bd5929366a1ef02faee1fead9e830e80f7f81115bc9fada121a8fdf8c1a5c75e",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/web-content-clarity/references/accessibility.md",
+      "size_bytes": 1439,
+      "sha256": "20672ef60ebe93bcc65d675ff561aef77500a170c974767e8527e9cfa1919d98",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/web-content-clarity/references/icon-discipline.md",
+      "size_bytes": 1126,
+      "sha256": "c7634e827f9acc613e5312ea97014a2214b74c1bee75f046729428e9625c3f07",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/web-content-clarity/references/information-density.md",
+      "size_bytes": 1363,
+      "sha256": "c4a098e4b2c2d7af585985a0f814aa4f0698eb8be582d1f109201f19f78b68e7",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/web-content-clarity/references/professional-ui-style.md",
+      "size_bytes": 1604,
+      "sha256": "6ab333c287c39452763dda951df197ffe86159941ad947eaf4d17b8b6b2372b2",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/web-content-clarity/references/text-discipline.md",
+      "size_bytes": 2339,
+      "sha256": "6d140dec7d155e1a7d83fe7f92b0f47f3fa421f22d423dcbf0e386407505d2ed",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/web-content-clarity/references/visual-hierarchy.md",
+      "size_bytes": 1267,
+      "sha256": "d65851354f7603115db016f6fa3f4e57a3297dcffb44abb2b64a35acab9b148a",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/web-responsive-design/SKILL.md",
+      "size_bytes": 5943,
+      "sha256": "736c9f24bf899af983653d756bd45bd90b9aa1469fec7bf2fd0a56afe5545f7c",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/web-responsive-design/references/EVALUATION.md",
+      "size_bytes": 3654,
+      "sha256": "9aab6a8a70791a5a6f8777978136f69997cc6384d7dc61160aa04898c2f9d384",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/web-responsive-design/references/SOURCES-AND-ATTRIBUTION.md",
+      "size_bytes": 3196,
+      "sha256": "d7bb1f380d8e9ebfde9fa5406427982417d45c356537e1f92c3aa31adb7f4ec9",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/web-responsive-design/references/framework-guidance.md",
+      "size_bytes": 1283,
+      "sha256": "1542b2004fccb9ba95c59d76b65112e1181f68a00542e64724d479fb54fcb2df",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/web-responsive-design/references/intrinsic-layouts.md",
+      "size_bytes": 1384,
+      "sha256": "be6c9eb1702a581185ffb627f7f6a33538f91ae662140d0748ef7e9b74c96857",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/web-responsive-design/references/mobile-first-design.md",
+      "size_bytes": 1374,
+      "sha256": "f8c0e0f31c73971c00b0bfda8448e2cd9a03cc7cc8b780122281c59a52de2ada",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/web-responsive-design/references/responsive-components.md",
+      "size_bytes": 2056,
+      "sha256": "0bf050833169303819647403d2ea8fbbcbcafed4f8141c2c309ae687ad85bf88",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/web-responsive-design/references/testing-and-verification.md",
+      "size_bytes": 1690,
+      "sha256": "f66e711000b94fe0ff7f3006706bc92d4b55480a686f445bcb41b6e609737ced",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/web-typography/SKILL.md",
+      "size_bytes": 5360,
+      "sha256": "f25d6d4a7064c6dfc8df4b2f98c6f7f0f617b2b41751b7264f13f1333953a4b4",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/web-typography/SOURCES.md",
+      "size_bytes": 2571,
+      "sha256": "9698f516b8d7cdc1cf13ab504baaa7f73c07cd91dcaf8c8fe02b904e164880ec",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/web-typography/references/implementation-patterns.md",
+      "size_bytes": 5719,
+      "sha256": "3a6443d25239f2540e4023641e6134276b7d6f16c3a0056e1bfa3be251b6140c",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/web-typography/references/quality-checklist.md",
+      "size_bytes": 2973,
+      "sha256": "cd0715c16b48d0b31d952168677641f0a211dfe18ef84c7b9259dbe26799aac4",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
@@ -498,8 +709,8 @@
     },
     {
       "path": "04-agent-adapters/codex/README.md",
-      "size_bytes": 2324,
-      "sha256": "dcaff422502217271751ece7729fef15d6fe80fb101e4019d2c5b024b9c2b756",
+      "size_bytes": 2472,
+      "sha256": "c4f20fabff95195dc5b0efac5cf7e8d4b282b6340aa63809049644d54eb9b5b5",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -519,8 +730,8 @@
     },
     {
       "path": "04-agent-adapters/vscode-agents/README.md",
-      "size_bytes": 1775,
-      "sha256": "7f18d0da2c06e87d2e012b33d11294f49454af7a22cb937bcbe1a5cb882c79f4",
+      "size_bytes": 1843,
+      "sha256": "ef2406be0dcdd19f547af2eeca0aab56b88c155ace78080ccbbf3db08cbe7c99",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -560,23 +771,23 @@
       "integrity_mode": "text-lf"
     },
     {
-      "path": "06-audit/APPROVED-CODEX-SKILLS-20261206.json",
-      "size_bytes": 6218,
-      "sha256": "e4d688e37e760fbc451aaa3074330c761d80fb95a5d122d1989c52b128006f69",
+      "path": "06-audit/APPROVED-AGENT-SKILLS-20261206.json",
+      "size_bytes": 6539,
+      "sha256": "3f7b50d843ac51f14bbc44edc8d20655a774593202ac72a81762bbd33a6fb76a",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
       "integrity_mode": "text-lf"
     },
     {
       "path": "06-audit/FRESH-CLONE-VALIDATION-PLAN-20261205.md",
-      "size_bytes": 5972,
-      "sha256": "9ecb141705d9a299661635f8b5b8f9d10b6cebc9a1cfc142c2a0c4dd8fd0db38",
+      "size_bytes": 6107,
+      "sha256": "b9902b9fd416f399b42dc019abdf37a095690c0a7872f60eaaca38c1886ee5e7",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
       "integrity_mode": "text-lf"
     },
     {
       "path": "06-audit/PUBLIC-DISTRIBUTION-MANIFEST-20261205.json",
-      "size_bytes": 147732,
-      "sha256": "8cbdd1c36d904e938c529874adb5a9c763c60246b1abe54994d8209d35f6e789",
+      "size_bytes": 158389,
+      "sha256": "feda98cea4a75bd86c4be94a6cfaadb84a201078f3945d05df68488085ace1eb",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
       "integrity_mode": "text-lf"
     },
@@ -659,8 +870,8 @@
     },
     {
       "path": "08-governance/changelog.md",
-      "size_bytes": 5075,
-      "sha256": "5b00a40f5db807c03e856e2d674aa8af4bd4ac0da4e806655aaeae2f7fc77caf",
+      "size_bytes": 5743,
+      "sha256": "73e72c82ffeee65df725627f2a494eea2a6b104e6cf3d5cec953fb87e5e08192",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -680,8 +891,8 @@
     },
     {
       "path": "09-shared-knowledge/skill-index.md",
-      "size_bytes": 4232,
-      "sha256": "f10417116d33c7b1ce48da59e4ad80d46d91bd96213844492cae036757f64691",
+      "size_bytes": 4276,
+      "sha256": "85538b89bc928f663f5ee840ff4c91537742807d353a50322e60141fe200ed36",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1002,8 +1213,8 @@
     },
     {
       "path": "MANIFEST.json",
-      "size_bytes": 2681,
-      "sha256": "6efcc67a8f5baf050433ea1b6628c0a2ed477c0f2b081fb92db9b20d8836763c",
+      "size_bytes": 3024,
+      "sha256": "883e8a91f1706308d3dd566832a386af5f966c8987b62b0ff6f59d78aaf862a3",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1023,8 +1234,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 12791,
-      "sha256": "70ce50264c4fb9349f73e777bfc2949ca0e491b031df200cd90531a957be8b83",
+      "size_bytes": 5800,
+      "sha256": "69da58b0ad4c624481082284ae9f20c59cf9e74df98a3470c3fe98f5963afcf3",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1093,8 +1304,8 @@
     },
     {
       "path": "docs/PROVENANCE.md",
-      "size_bytes": 1870,
-      "sha256": "86ecaac29d92eec453f10c6f9fac6426e895041d93b5fa34106d306c879d03b1",
+      "size_bytes": 1923,
+      "sha256": "964d0df3487c1eeca3e8d211199bc2f030e157cb3c63765f06a0663b098ffb35",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1212,8 +1423,8 @@
     },
     {
       "path": "package.json",
-      "size_bytes": 1122,
-      "sha256": "3be21c924a05b0872485a7dc7312b875e43223bf014c0b736e9bc212d1736feb",
+      "size_bytes": 1139,
+      "sha256": "b06aadf7c93f6c1f92d9052e547612cb335ac615544bcd22b1c63f649cd8bf2d",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1401,22 +1612,22 @@
     },
     {
       "path": "scripts/generate-release-integrity.mjs",
-      "size_bytes": 30437,
-      "sha256": "384558840cd48c445e1fa01bd904367e59c776db476020bd596ed9118212e1ff",
+      "size_bytes": 33027,
+      "sha256": "3f05810e5c6028e342efc8e0079bbb3c600208357a591b86a9ccd8ec597cca8f",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
     {
       "path": "scripts/validate-agent-skill-discovery.mjs",
-      "size_bytes": 6929,
-      "sha256": "4e0bf5a94689ec539256d519069b88f4ba17a1109e4c72ed883b5e97bae9262c",
+      "size_bytes": 10097,
+      "sha256": "e47352167cb0852fd04c34f4c512f1e0104834a657641514b1cc6b9af9841a73",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
     {
       "path": "scripts/validate-knowledge.mjs",
-      "size_bytes": 13259,
-      "sha256": "ce4273f2662f6f06a953a0d303323b6787cfbf6a90bbca8c1fa77964befbd6e2",
+      "size_bytes": 13041,
+      "sha256": "15b0c07caca782e8595bcfd09e0be79591746dba8ed48f9d0e5f52f2d5113d29",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1541,8 +1752,8 @@
     },
     {
       "path": "skill-engine/src/inventory.mjs",
-      "size_bytes": 23389,
-      "sha256": "0a0d5e14564d5e2956e9dccfcdd40e443f3068e29f9babfc8a00b5a0219d6537",
+      "size_bytes": 24928,
+      "sha256": "e0ce9ecf2012b3548bbd3970d6b6b9885593990d5ffe5483c6f3acd2bcf026cb",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1660,8 +1871,8 @@
     },
     {
       "path": "skill-engine/test/skill-engine.test.mjs",
-      "size_bytes": 47294,
-      "sha256": "5a29c7f3b9cde69e658c1dcda86a1f6baec8325575fb96515c6ce4dcac188bf6",
+      "size_bytes": 47487,
+      "sha256": "f5b6b0cb42aab7b23c86a8196b48c32149da9d868312501d170fa86600ecb5f6",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1946,7 +2157,7 @@
     "06-audit/AI-SKILLS-DISTRIBUTION-VALIDATION-20261205.md",
     "06-audit/AI-SKILLS-PUBLIC-DISTRIBUTION-AUDIT-20261205.md",
     "06-audit/AI-SKILLS-RETRIEVAL-IMPROVEMENT-AND-FINAL-VALIDATION-20261205-2248.md",
-    "06-audit/APPROVED-CODEX-SKILLS-20261206.json",
+    "06-audit/APPROVED-AGENT-SKILLS-20261206.json",
     "06-audit/FRESH-CLONE-VALIDATION-PLAN-20261205.md",
     "06-audit/PUBLIC-DISTRIBUTION-MANIFEST-20261205.json",
     "ACCEPTANCE-CRITERIA.md",
@@ -1982,7 +2193,7 @@
     "UNIVERSAL-INSTALLER-AUDIT-REPORT.md",
     "UNIVERSAL-INSTALLER-ROADMAP.md"
   ],
-  "approved_codex_only_agent_skill_files": [
+  "approved_agent_skill_files": [
     ".agents/skills/project-evidence-documentation/SKILL.md",
     ".agents/skills/web-color-system/EVALUATION.md",
     ".agents/skills/web-color-system/SKILL.md",
@@ -2010,6 +2221,34 @@
     ".agents/skills/web-typography/SKILL.md",
     ".agents/skills/web-typography/SOURCES.md",
     ".agents/skills/web-typography/references/implementation-patterns.md",
-    ".agents/skills/web-typography/references/quality-checklist.md"
+    ".agents/skills/web-typography/references/quality-checklist.md",
+    ".github/skills/project-evidence-documentation/SKILL.md",
+    ".github/skills/web-color-system/EVALUATION.md",
+    ".github/skills/web-color-system/SKILL.md",
+    ".github/skills/web-color-system/SOURCES.md",
+    ".github/skills/web-color-system/eval/check-contrast.mjs",
+    ".github/skills/web-color-system/references/accessibility-and-charts.md",
+    ".github/skills/web-color-system/references/palette-and-theme-method.md",
+    ".github/skills/web-content-clarity/SKILL.md",
+    ".github/skills/web-content-clarity/SOURCES-AND-ATTRIBUTION.md",
+    ".github/skills/web-content-clarity/references/EVALUATION.md",
+    ".github/skills/web-content-clarity/references/accessibility.md",
+    ".github/skills/web-content-clarity/references/icon-discipline.md",
+    ".github/skills/web-content-clarity/references/information-density.md",
+    ".github/skills/web-content-clarity/references/professional-ui-style.md",
+    ".github/skills/web-content-clarity/references/text-discipline.md",
+    ".github/skills/web-content-clarity/references/visual-hierarchy.md",
+    ".github/skills/web-responsive-design/SKILL.md",
+    ".github/skills/web-responsive-design/references/EVALUATION.md",
+    ".github/skills/web-responsive-design/references/SOURCES-AND-ATTRIBUTION.md",
+    ".github/skills/web-responsive-design/references/framework-guidance.md",
+    ".github/skills/web-responsive-design/references/intrinsic-layouts.md",
+    ".github/skills/web-responsive-design/references/mobile-first-design.md",
+    ".github/skills/web-responsive-design/references/responsive-components.md",
+    ".github/skills/web-responsive-design/references/testing-and-verification.md",
+    ".github/skills/web-typography/SKILL.md",
+    ".github/skills/web-typography/SOURCES.md",
+    ".github/skills/web-typography/references/implementation-patterns.md",
+    ".github/skills/web-typography/references/quality-checklist.md"
   ]
 }

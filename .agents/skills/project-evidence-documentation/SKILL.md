@@ -4,8 +4,8 @@ description: Keep project documentation accurate, evidence-based, and synchroniz
 license: MIT
 metadata:
   approval_status: APPROVED
-  host_scope: CODEX_COMPATIBLE_AGENTS_ONLY
-  provenance: ../../../06-audit/APPROVED-CODEX-SKILLS-20261206.json
+  host_scope: CODEX_AND_GITHUB_COPILOT
+  provenance: ../../../06-audit/APPROVED-AGENT-SKILLS-20261206.json
 ---
 
 # Project Evidence Documentation

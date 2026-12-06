@@ -316,7 +316,7 @@ test("different definitions at overlapping host roots are reported as conflicts"
   const result = await inventorySkills(root);
   assert.equal(result.duplicateIds.length, 1);
   assert.equal(result.conflictingDefinitions.length, 1);
-  assert.ok(result.potentialHostDiscoveryConflicts.length >= 2);
+  assert.ok(result.potentialHostDiscoveryConflicts.length >= 1);
   assert.notEqual(await computeSkillContentHash(first), await computeSkillContentHash(second));
 });
 
@@ -549,21 +549,24 @@ test("packaging preview describes Copilot and Codex outputs without transformati
   assert.equal(preview.approvalStatus, "proposed");
 });
 
-test("repository inventory retains Codex-only approvals without publishing the proposed sample", async () => {
+test("repository inventory recognizes approved Copilot mirrors without treating them as duplicate skills", async () => {
   const result = await inventorySkills(repositoryRoot);
   const retainedProposal = result.skills.find((skill) => skill.id === "read-only-change-review");
-  assert.equal(result.skillCount, 7 + Number(Boolean(retainedProposal)));
+  assert.equal(result.skillCount, 12 + Number(Boolean(retainedProposal)));
   if (retainedProposal) {
     assert.equal(retainedProposal.approval.status, "proposed");
     assert.equal(retainedProposal.approval.scope, "none");
   }
-  const codexOnly = result.skills.filter((skill) => skill.approval.scope === "CODEX_COMPATIBLE_AGENTS_ONLY");
-  assert.equal(codexOnly.length, 5);
-  for (const skill of codexOnly) {
-    assert.deepEqual(skill.approval.approvedHosts, ["codex"]);
-    assert.equal(skill.compatibility.declared.copilot.approval, "not-approved-or-unknown");
-    assert.ok(skill.issues.some((entry) => entry.code === "APPROVAL_DISCOVERY_SCOPE_OVERLAP"));
+  const approvedSkills = result.skills.filter((skill) => skill.approval.scope === "CODEX_AND_GITHUB_COPILOT");
+  assert.equal(approvedSkills.length, 10);
+  for (const skill of approvedSkills) {
+    assert.deepEqual(skill.approval.approvedHosts, ["codex", "copilot"]);
+    assert.equal(skill.compatibility.declared.copilot.approval, "approved");
+    assert.equal(skill.issues.some((entry) => entry.code === "APPROVAL_DISCOVERY_SCOPE_OVERLAP"), false);
   }
+  assert.deepEqual(result.duplicateIds, []);
+  assert.deepEqual(result.conflictingDefinitions, []);
+  assert.deepEqual(result.potentialHostDiscoveryConflicts, []);
 });
 
 test("pending approval requests persist, round-trip, and cannot overwrite historical IDs", async (t) => {

@@ -7,8 +7,8 @@ The candidate worktree is dirty and no release commit exists. To test developer 
 
 ## Release-tree prerequisites
 
-1. Review [APPROVED-CODEX-SKILLS-20261206.json](./APPROVED-CODEX-SKILLS-20261206.json) and confirm the five skill subtrees are classified `APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY`, not `NEEDS_OWNER_REVIEW`, in [PUBLIC-DISTRIBUTION-MANIFEST-20261205.json](./PUBLIC-DISTRIBUTION-MANIFEST-20261205.json). The owner decision status is `OWNER_APPROVAL_RESOLVED`, not automatic public release approval.
-2. Confirm no approved Codex-only skill or symlink is present under `.github/skills/` or another documented Copilot project skill location.
+1. Historical baseline: this plan originally referred to the [Codex-only approval record](https://github.com/EJprogrammer1231/agent-knowledge-engine/blob/41c5137c24fa3613c2dfad396e378cb0e97f2ddb/06-audit/APPROVED-CODEX-SKILLS-20261206.json). The current approval scope is recorded in [APPROVED-AGENT-SKILLS-20261206.json](./APPROVED-AGENT-SKILLS-20261206.json) and the [current distribution manifest](./PUBLIC-DISTRIBUTION-MANIFEST-20261205.json).
+2. The original plan's exclusion of Copilot skill paths records the prior state only. The five skills now have approved, byte-identical copies under `.github/skills/`; live host discovery and invocation remain unverified.
 3. Exclude all `EXCLUDE_PRIVATE_OR_RUNTIME`, `EXCLUDE_SECRET_OR_SENSITIVE`, `EXCLUDE_MOPA`, and `EXCLUDE_UNRELATED_OR_UNAPPROVED` files.
 4. Update `MANIFEST.json` to describe the actual release and required components. Regenerate `RELEASE-INTEGRITY-MANIFEST.json` from the exact selected files, excluding runtime caches and the integrity manifest itself.
 5. Before release, repeat this plan against a disposable clone of the exact reviewed release commit/ref. The manifest-built snapshot tested here does not prove that uncommitted content exists in a remote clone.

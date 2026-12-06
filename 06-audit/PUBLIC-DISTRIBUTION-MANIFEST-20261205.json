@@ -2,16 +2,16 @@
   "schema_version": "1.0.0",
   "generated_date": "2026-12-06",
   "repository": "EJprogrammer1231/agent-knowledge-engine",
-  "purpose": "File-level classification of the complete current candidate worktree for public developer distribution and Codex-only approved Agent Skill discovery.",
+  "purpose": "File-level classification of the current candidate worktree for public developer distribution and approved Codex and GitHub Copilot Agent Skills.",
   "scope": "Regular files under the candidate workspace, including ignored runtime/cache files; excludes .git internals and node_modules.",
   "snapshot_warning": "This inventory records the local candidate worktree, including uncommitted files. It is not proof that these files exist in a remote clone or are approved for publication.",
   "self_hash_note": "The file-level manifest and RELEASE-INTEGRITY-MANIFEST.json are not self-hashed here; the release inventory separately hashes this manifest.",
-  "hash_policy": "Known UTF-8 text files use CRLF-to-LF canonical bytes; binary and unrecognized file types use exact raw bytes. SHA-256 and size are recorded for required, optional, and approved Codex-only public files, except the two inventory files to avoid self-reference. Owner-review and excluded files have null SHA-256.",
-  "file_count": 371,
+  "hash_policy": "Known UTF-8 text files use CRLF-to-LF canonical bytes; binary and unrecognized file types use exact raw bytes. SHA-256 and size are recorded for required, optional, and approved Codex/Copilot public files, except the two inventory files to avoid self-reference. Owner-review and excluded files have null SHA-256.",
+  "file_count": 399,
   "classification_counts": {
     "REQUIRED_PUBLIC_DISTRIBUTION": 174,
     "OPTIONAL_PUBLIC_DOCUMENTATION": 40,
-    "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY": 28,
+    "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS": 56,
     "EXCLUDE_PRIVATE_OR_RUNTIME": 54,
     "EXCLUDE_SECRET_OR_SENSITIVE": 0,
     "EXCLUDE_MOPA": 0,
@@ -21,7 +21,7 @@
   "classes": [
     "REQUIRED_PUBLIC_DISTRIBUTION",
     "OPTIONAL_PUBLIC_DOCUMENTATION",
-    "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
+    "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
     "EXCLUDE_PRIVATE_OR_RUNTIME",
     "EXCLUDE_SECRET_OR_SENSITIVE",
     "EXCLUDE_MOPA",
@@ -47,227 +47,227 @@
     },
     {
       "path": ".agents/skills/project-evidence-documentation/SKILL.md",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
-      "size_bytes": 4556,
-      "sha256": "2c03d4ff5fe720419ecd96d14efc3f73f1e902e961730f811f06c98b8bd37182",
-      "integrity_mode": "text-lf"
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 4552,
+      "sha256": "dfadd127c0df3c8d72bd159c3ef7aae8da8bbd6fec4e1b30e7bb2e2e5d86fab5"
     },
     {
       "path": ".agents/skills/web-color-system/EVALUATION.md",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
       "size_bytes": 4816,
-      "sha256": "9608b16f9046a053e7602308c74b0c39642d2c645118fff418af6cab6fca055d",
-      "integrity_mode": "text-lf"
+      "sha256": "9608b16f9046a053e7602308c74b0c39642d2c645118fff418af6cab6fca055d"
     },
     {
       "path": ".agents/skills/web-color-system/SKILL.md",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
-      "size_bytes": 5317,
-      "sha256": "47798adc088bd9254b6fbabcd2a3ab1d3c7e8eb8a400dade13adffada23ba78c",
-      "integrity_mode": "text-lf"
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 5313,
+      "sha256": "3aa1d9f6ad4b67f5f9b55a878c331bb6c8997ea7e4a24edf985f7f7c2f4015d5"
     },
     {
       "path": ".agents/skills/web-color-system/SOURCES.md",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
       "size_bytes": 6129,
-      "sha256": "e2d38d69a4674b3314e1b70229458e7d072e48626d9152991f6c4b15c62a63dc",
-      "integrity_mode": "text-lf"
+      "sha256": "e2d38d69a4674b3314e1b70229458e7d072e48626d9152991f6c4b15c62a63dc"
     },
     {
       "path": ".agents/skills/web-color-system/eval/check-contrast.mjs",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
       "size_bytes": 1457,
-      "sha256": "cadfd9afc2c70b57ef589d1bd654b4939c9c5cdf880744ee476578126cc9bcb4",
-      "integrity_mode": "text-lf"
+      "sha256": "cadfd9afc2c70b57ef589d1bd654b4939c9c5cdf880744ee476578126cc9bcb4"
     },
     {
       "path": ".agents/skills/web-color-system/references/accessibility-and-charts.md",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
       "size_bytes": 3946,
-      "sha256": "c31f5f2fda9295ce38d3b7c2757de64c0a37552a69c84f5b57031671425023e8",
-      "integrity_mode": "text-lf"
+      "sha256": "c31f5f2fda9295ce38d3b7c2757de64c0a37552a69c84f5b57031671425023e8"
     },
     {
       "path": ".agents/skills/web-color-system/references/palette-and-theme-method.md",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
       "size_bytes": 6346,
-      "sha256": "8f61fda0977f1850af5725ba123d0f94372192d9c4208478d00fbdffb9e66268",
-      "integrity_mode": "text-lf"
+      "sha256": "8f61fda0977f1850af5725ba123d0f94372192d9c4208478d00fbdffb9e66268"
     },
     {
       "path": ".agents/skills/web-content-clarity/SKILL.md",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
-      "size_bytes": 6902,
-      "sha256": "8be92a31a5800e7a617e5b72f6ec65b2f2c4fd9f33f0f5460d4fd5715abb93b2",
-      "integrity_mode": "text-lf"
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 6898,
+      "sha256": "38a77fd54e62dfa6e5d31185a5197458ad7b2e5383fe8092bfc75cae2e9809f8"
     },
     {
       "path": ".agents/skills/web-content-clarity/SOURCES-AND-ATTRIBUTION.md",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
       "size_bytes": 5884,
-      "sha256": "a1a0c654cc218637101da36ce8fded4b5f7d01f8ae3e49b80940bb15f1702339",
-      "integrity_mode": "text-lf"
+      "sha256": "a1a0c654cc218637101da36ce8fded4b5f7d01f8ae3e49b80940bb15f1702339"
     },
     {
       "path": ".agents/skills/web-content-clarity/references/EVALUATION.md",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
       "size_bytes": 4972,
-      "sha256": "bd5929366a1ef02faee1fead9e830e80f7f81115bc9fada121a8fdf8c1a5c75e",
-      "integrity_mode": "text-lf"
+      "sha256": "bd5929366a1ef02faee1fead9e830e80f7f81115bc9fada121a8fdf8c1a5c75e"
     },
     {
       "path": ".agents/skills/web-content-clarity/references/accessibility.md",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
       "size_bytes": 1439,
-      "sha256": "20672ef60ebe93bcc65d675ff561aef77500a170c974767e8527e9cfa1919d98",
-      "integrity_mode": "text-lf"
+      "sha256": "20672ef60ebe93bcc65d675ff561aef77500a170c974767e8527e9cfa1919d98"
     },
     {
       "path": ".agents/skills/web-content-clarity/references/icon-discipline.md",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
       "size_bytes": 1126,
-      "sha256": "c7634e827f9acc613e5312ea97014a2214b74c1bee75f046729428e9625c3f07",
-      "integrity_mode": "text-lf"
+      "sha256": "c7634e827f9acc613e5312ea97014a2214b74c1bee75f046729428e9625c3f07"
     },
     {
       "path": ".agents/skills/web-content-clarity/references/information-density.md",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
       "size_bytes": 1363,
-      "sha256": "c4a098e4b2c2d7af585985a0f814aa4f0698eb8be582d1f109201f19f78b68e7",
-      "integrity_mode": "text-lf"
+      "sha256": "c4a098e4b2c2d7af585985a0f814aa4f0698eb8be582d1f109201f19f78b68e7"
     },
     {
       "path": ".agents/skills/web-content-clarity/references/professional-ui-style.md",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
       "size_bytes": 1604,
-      "sha256": "6ab333c287c39452763dda951df197ffe86159941ad947eaf4d17b8b6b2372b2",
-      "integrity_mode": "text-lf"
+      "sha256": "6ab333c287c39452763dda951df197ffe86159941ad947eaf4d17b8b6b2372b2"
     },
     {
       "path": ".agents/skills/web-content-clarity/references/text-discipline.md",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
       "size_bytes": 2339,
-      "sha256": "6d140dec7d155e1a7d83fe7f92b0f47f3fa421f22d423dcbf0e386407505d2ed",
-      "integrity_mode": "text-lf"
+      "sha256": "6d140dec7d155e1a7d83fe7f92b0f47f3fa421f22d423dcbf0e386407505d2ed"
     },
     {
       "path": ".agents/skills/web-content-clarity/references/visual-hierarchy.md",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
       "size_bytes": 1267,
-      "sha256": "d65851354f7603115db016f6fa3f4e57a3297dcffb44abb2b64a35acab9b148a",
-      "integrity_mode": "text-lf"
+      "sha256": "d65851354f7603115db016f6fa3f4e57a3297dcffb44abb2b64a35acab9b148a"
     },
     {
       "path": ".agents/skills/web-responsive-design/SKILL.md",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
-      "size_bytes": 5947,
-      "sha256": "795023e9924777dad0d0916cc13fc7d08a8cea501338e210111e04a27511ac29",
-      "integrity_mode": "text-lf"
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 5943,
+      "sha256": "736c9f24bf899af983653d756bd45bd90b9aa1469fec7bf2fd0a56afe5545f7c"
     },
     {
       "path": ".agents/skills/web-responsive-design/references/EVALUATION.md",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
       "size_bytes": 3654,
-      "sha256": "9aab6a8a70791a5a6f8777978136f69997cc6384d7dc61160aa04898c2f9d384",
-      "integrity_mode": "text-lf"
+      "sha256": "9aab6a8a70791a5a6f8777978136f69997cc6384d7dc61160aa04898c2f9d384"
     },
     {
       "path": ".agents/skills/web-responsive-design/references/SOURCES-AND-ATTRIBUTION.md",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
       "size_bytes": 3196,
-      "sha256": "d7bb1f380d8e9ebfde9fa5406427982417d45c356537e1f92c3aa31adb7f4ec9",
-      "integrity_mode": "text-lf"
+      "sha256": "d7bb1f380d8e9ebfde9fa5406427982417d45c356537e1f92c3aa31adb7f4ec9"
     },
     {
       "path": ".agents/skills/web-responsive-design/references/framework-guidance.md",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
       "size_bytes": 1283,
-      "sha256": "1542b2004fccb9ba95c59d76b65112e1181f68a00542e64724d479fb54fcb2df",
-      "integrity_mode": "text-lf"
+      "sha256": "1542b2004fccb9ba95c59d76b65112e1181f68a00542e64724d479fb54fcb2df"
     },
     {
       "path": ".agents/skills/web-responsive-design/references/intrinsic-layouts.md",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
       "size_bytes": 1384,
-      "sha256": "be6c9eb1702a581185ffb627f7f6a33538f91ae662140d0748ef7e9b74c96857",
-      "integrity_mode": "text-lf"
+      "sha256": "be6c9eb1702a581185ffb627f7f6a33538f91ae662140d0748ef7e9b74c96857"
     },
     {
       "path": ".agents/skills/web-responsive-design/references/mobile-first-design.md",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
       "size_bytes": 1374,
-      "sha256": "f8c0e0f31c73971c00b0bfda8448e2cd9a03cc7cc8b780122281c59a52de2ada",
-      "integrity_mode": "text-lf"
+      "sha256": "f8c0e0f31c73971c00b0bfda8448e2cd9a03cc7cc8b780122281c59a52de2ada"
     },
     {
       "path": ".agents/skills/web-responsive-design/references/responsive-components.md",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
       "size_bytes": 2056,
-      "sha256": "0bf050833169303819647403d2ea8fbbcbcafed4f8141c2c309ae687ad85bf88",
-      "integrity_mode": "text-lf"
+      "sha256": "0bf050833169303819647403d2ea8fbbcbcafed4f8141c2c309ae687ad85bf88"
     },
     {
       "path": ".agents/skills/web-responsive-design/references/testing-and-verification.md",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
       "size_bytes": 1690,
-      "sha256": "f66e711000b94fe0ff7f3006706bc92d4b55480a686f445bcb41b6e609737ced",
-      "integrity_mode": "text-lf"
+      "sha256": "f66e711000b94fe0ff7f3006706bc92d4b55480a686f445bcb41b6e609737ced"
     },
     {
       "path": ".agents/skills/web-typography/SKILL.md",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
-      "size_bytes": 5364,
-      "sha256": "52f3943a72f0c5fcfad734cf0b3dc317c0cc9abc0a0d4c4af3cfd4d45278c520",
-      "integrity_mode": "text-lf"
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 5360,
+      "sha256": "f25d6d4a7064c6dfc8df4b2f98c6f7f0f617b2b41751b7264f13f1333953a4b4"
     },
     {
       "path": ".agents/skills/web-typography/SOURCES.md",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
       "size_bytes": 2571,
-      "sha256": "9698f516b8d7cdc1cf13ab504baaa7f73c07cd91dcaf8c8fe02b904e164880ec",
-      "integrity_mode": "text-lf"
+      "sha256": "9698f516b8d7cdc1cf13ab504baaa7f73c07cd91dcaf8c8fe02b904e164880ec"
     },
     {
       "path": ".agents/skills/web-typography/references/implementation-patterns.md",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
       "size_bytes": 5719,
-      "sha256": "3a6443d25239f2540e4023641e6134276b7d6f16c3a0056e1bfa3be251b6140c",
-      "integrity_mode": "text-lf"
+      "sha256": "3a6443d25239f2540e4023641e6134276b7d6f16c3a0056e1bfa3be251b6140c"
     },
     {
       "path": ".agents/skills/web-typography/references/quality-checklist.md",
-      "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-      "rationale": "Owner-approved; discoverable by Codex-compatible agents only. GitHub Copilot project discovery paths do not contain this skill.",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
       "size_bytes": 2973,
-      "sha256": "cd0715c16b48d0b31d952168677641f0a211dfe18ef84c7b9259dbe26799aac4",
-      "integrity_mode": "text-lf"
+      "sha256": "cd0715c16b48d0b31d952168677641f0a211dfe18ef84c7b9259dbe26799aac4"
     },
     {
       "path": ".ai-skills-brain/embeddings.json",
@@ -326,6 +326,230 @@
       "integrity_mode": "text-lf"
     },
     {
+      "path": ".github/skills/project-evidence-documentation/SKILL.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 4552,
+      "sha256": "dfadd127c0df3c8d72bd159c3ef7aae8da8bbd6fec4e1b30e7bb2e2e5d86fab5"
+    },
+    {
+      "path": ".github/skills/web-color-system/EVALUATION.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 4816,
+      "sha256": "9608b16f9046a053e7602308c74b0c39642d2c645118fff418af6cab6fca055d"
+    },
+    {
+      "path": ".github/skills/web-color-system/SKILL.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 5313,
+      "sha256": "3aa1d9f6ad4b67f5f9b55a878c331bb6c8997ea7e4a24edf985f7f7c2f4015d5"
+    },
+    {
+      "path": ".github/skills/web-color-system/SOURCES.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 6129,
+      "sha256": "e2d38d69a4674b3314e1b70229458e7d072e48626d9152991f6c4b15c62a63dc"
+    },
+    {
+      "path": ".github/skills/web-color-system/eval/check-contrast.mjs",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1457,
+      "sha256": "cadfd9afc2c70b57ef589d1bd654b4939c9c5cdf880744ee476578126cc9bcb4"
+    },
+    {
+      "path": ".github/skills/web-color-system/references/accessibility-and-charts.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 3946,
+      "sha256": "c31f5f2fda9295ce38d3b7c2757de64c0a37552a69c84f5b57031671425023e8"
+    },
+    {
+      "path": ".github/skills/web-color-system/references/palette-and-theme-method.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 6346,
+      "sha256": "8f61fda0977f1850af5725ba123d0f94372192d9c4208478d00fbdffb9e66268"
+    },
+    {
+      "path": ".github/skills/web-content-clarity/SKILL.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 6898,
+      "sha256": "38a77fd54e62dfa6e5d31185a5197458ad7b2e5383fe8092bfc75cae2e9809f8"
+    },
+    {
+      "path": ".github/skills/web-content-clarity/SOURCES-AND-ATTRIBUTION.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 5884,
+      "sha256": "a1a0c654cc218637101da36ce8fded4b5f7d01f8ae3e49b80940bb15f1702339"
+    },
+    {
+      "path": ".github/skills/web-content-clarity/references/EVALUATION.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 4972,
+      "sha256": "bd5929366a1ef02faee1fead9e830e80f7f81115bc9fada121a8fdf8c1a5c75e"
+    },
+    {
+      "path": ".github/skills/web-content-clarity/references/accessibility.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1439,
+      "sha256": "20672ef60ebe93bcc65d675ff561aef77500a170c974767e8527e9cfa1919d98"
+    },
+    {
+      "path": ".github/skills/web-content-clarity/references/icon-discipline.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1126,
+      "sha256": "c7634e827f9acc613e5312ea97014a2214b74c1bee75f046729428e9625c3f07"
+    },
+    {
+      "path": ".github/skills/web-content-clarity/references/information-density.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1363,
+      "sha256": "c4a098e4b2c2d7af585985a0f814aa4f0698eb8be582d1f109201f19f78b68e7"
+    },
+    {
+      "path": ".github/skills/web-content-clarity/references/professional-ui-style.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1604,
+      "sha256": "6ab333c287c39452763dda951df197ffe86159941ad947eaf4d17b8b6b2372b2"
+    },
+    {
+      "path": ".github/skills/web-content-clarity/references/text-discipline.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 2339,
+      "sha256": "6d140dec7d155e1a7d83fe7f92b0f47f3fa421f22d423dcbf0e386407505d2ed"
+    },
+    {
+      "path": ".github/skills/web-content-clarity/references/visual-hierarchy.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1267,
+      "sha256": "d65851354f7603115db016f6fa3f4e57a3297dcffb44abb2b64a35acab9b148a"
+    },
+    {
+      "path": ".github/skills/web-responsive-design/SKILL.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 5943,
+      "sha256": "736c9f24bf899af983653d756bd45bd90b9aa1469fec7bf2fd0a56afe5545f7c"
+    },
+    {
+      "path": ".github/skills/web-responsive-design/references/EVALUATION.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 3654,
+      "sha256": "9aab6a8a70791a5a6f8777978136f69997cc6384d7dc61160aa04898c2f9d384"
+    },
+    {
+      "path": ".github/skills/web-responsive-design/references/SOURCES-AND-ATTRIBUTION.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 3196,
+      "sha256": "d7bb1f380d8e9ebfde9fa5406427982417d45c356537e1f92c3aa31adb7f4ec9"
+    },
+    {
+      "path": ".github/skills/web-responsive-design/references/framework-guidance.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1283,
+      "sha256": "1542b2004fccb9ba95c59d76b65112e1181f68a00542e64724d479fb54fcb2df"
+    },
+    {
+      "path": ".github/skills/web-responsive-design/references/intrinsic-layouts.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1384,
+      "sha256": "be6c9eb1702a581185ffb627f7f6a33538f91ae662140d0748ef7e9b74c96857"
+    },
+    {
+      "path": ".github/skills/web-responsive-design/references/mobile-first-design.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1374,
+      "sha256": "f8c0e0f31c73971c00b0bfda8448e2cd9a03cc7cc8b780122281c59a52de2ada"
+    },
+    {
+      "path": ".github/skills/web-responsive-design/references/responsive-components.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 2056,
+      "sha256": "0bf050833169303819647403d2ea8fbbcbcafed4f8141c2c309ae687ad85bf88"
+    },
+    {
+      "path": ".github/skills/web-responsive-design/references/testing-and-verification.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1690,
+      "sha256": "f66e711000b94fe0ff7f3006706bc92d4b55480a686f445bcb41b6e609737ced"
+    },
+    {
+      "path": ".github/skills/web-typography/SKILL.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 5360,
+      "sha256": "f25d6d4a7064c6dfc8df4b2f98c6f7f0f617b2b41751b7264f13f1333953a4b4"
+    },
+    {
+      "path": ".github/skills/web-typography/SOURCES.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 2571,
+      "sha256": "9698f516b8d7cdc1cf13ab504baaa7f73c07cd91dcaf8c8fe02b904e164880ec"
+    },
+    {
+      "path": ".github/skills/web-typography/references/implementation-patterns.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 5719,
+      "sha256": "3a6443d25239f2540e4023641e6134276b7d6f16c3a0056e1bfa3be251b6140c"
+    },
+    {
+      "path": ".github/skills/web-typography/references/quality-checklist.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 2973,
+      "sha256": "cd0715c16b48d0b31d952168677641f0a211dfe18ef84c7b9259dbe26799aac4"
+    },
+    {
       "path": ".gitignore",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Core repository instructions, legal/privacy/safety notice, or configuration required for developer use.",
@@ -338,7 +562,7 @@
       "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
       "rationale": "Ignored local index, cache, or retrieval runtime state; never part of the public distribution.",
       "integrity_mode": "text-lf",
-      "size_bytes": 195098,
+      "size_bytes": 195336,
       "sha256": null
     },
     {
@@ -553,8 +777,8 @@
       "path": "04-agent-adapters/codex/README.md",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
-      "size_bytes": 2324,
-      "sha256": "dcaff422502217271751ece7729fef15d6fe80fb101e4019d2c5b024b9c2b756",
+      "size_bytes": 2472,
+      "sha256": "c4f20fabff95195dc5b0efac5cf7e8d4b282b6340aa63809049644d54eb9b5b5",
       "integrity_mode": "text-lf"
     },
     {
@@ -577,8 +801,8 @@
       "path": "04-agent-adapters/vscode-agents/README.md",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
-      "size_bytes": 1775,
-      "sha256": "7f18d0da2c06e87d2e012b33d11294f49454af7a22cb937bcbe1a5cb882c79f4",
+      "size_bytes": 1843,
+      "sha256": "ef2406be0dcdd19f547af2eeca0aab56b88c155ace78080ccbbf3db08cbe7c99",
       "integrity_mode": "text-lf"
     },
     {
@@ -686,19 +910,19 @@
       "integrity_mode": "text-lf"
     },
     {
-      "path": "06-audit/APPROVED-CODEX-SKILLS-20261206.json",
+      "path": "06-audit/APPROVED-AGENT-SKILLS-20261206.json",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
-      "rationale": "Owner-approval, provenance, license, dependency, and host-scope record for the five approved Codex-only Agent Skills.",
-      "size_bytes": 6218,
-      "sha256": "e4d688e37e760fbc451aaa3074330c761d80fb95a5d122d1989c52b128006f69",
-      "integrity_mode": "text-lf"
+      "rationale": "Owner approval, provenance, license, dependency, and host-scope record for the five approved Agent Skills.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 6539,
+      "sha256": "3f7b50d843ac51f14bbc44edc8d20655a774593202ac72a81762bbd33a6fb76a"
     },
     {
       "path": "06-audit/FRESH-CLONE-VALIDATION-PLAN-20261205.md",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
       "rationale": "Audit deliverable documenting distribution scope, evidence, and validation planning.",
-      "size_bytes": 5972,
-      "sha256": "9ecb141705d9a299661635f8b5b8f9d10b6cebc9a1cfc142c2a0c4dd8fd0db38",
+      "size_bytes": 6107,
+      "sha256": "b9902b9fd416f399b42dc019abdf37a095690c0a7872f60eaaca38c1886ee5e7",
       "integrity_mode": "text-lf"
     },
     {
@@ -913,8 +1137,8 @@
       "path": "08-governance/changelog.md",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
-      "size_bytes": 5075,
-      "sha256": "5b00a40f5db807c03e856e2d674aa8af4bd4ac0da4e806655aaeae2f7fc77caf",
+      "size_bytes": 5743,
+      "sha256": "73e72c82ffeee65df725627f2a494eea2a6b104e6cf3d5cec953fb87e5e08192",
       "integrity_mode": "text-lf"
     },
     {
@@ -937,8 +1161,8 @@
       "path": "09-shared-knowledge/skill-index.md",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
-      "size_bytes": 4232,
-      "sha256": "f10417116d33c7b1ce48da59e4ad80d46d91bd96213844492cae036757f64691",
+      "size_bytes": 4276,
+      "sha256": "85538b89bc928f663f5ee840ff4c91537742807d353a50322e60141fe200ed36",
       "integrity_mode": "text-lf"
     },
     {
@@ -2042,8 +2266,8 @@
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Release metadata declares all workspaces, prerequisites, and the file-level distribution manifest.",
       "integrity_mode": "text-lf",
-      "size_bytes": 2681,
-      "sha256": "6efcc67a8f5baf050433ea1b6628c0a2ed477c0f2b081fb92db9b20d8836763c"
+      "size_bytes": 3024,
+      "sha256": "883e8a91f1706308d3dd566832a386af5f966c8987b62b0ff6f59d78aaf862a3"
     },
     {
       "path": "MASTER-PROMPT.md",
@@ -2096,10 +2320,10 @@
     {
       "path": "README.md",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
-      "rationale": "Root developer documentation covers the complete workspace, packages, setup, MCP, security, and known release limitations.",
+      "rationale": "Root developer documentation explains the product, setup, packages, Agent Skills, and support boundaries.",
       "integrity_mode": "text-lf",
-      "size_bytes": 12791,
-      "sha256": "70ce50264c4fb9349f73e777bfc2949ca0e491b031df200cd90531a957be8b83"
+      "size_bytes": 5800,
+      "sha256": "69da58b0ad4c624481082284ae9f20c59cf9e74df98a3470c3fe98f5963afcf3"
     },
     {
       "path": "REAL-AGENT-KNOWLEDGE-DELIVERY-REPORT.md",
@@ -2184,10 +2408,10 @@
     {
       "path": "docs/PROVENANCE.md",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
-      "rationale": "Core repository instructions, legal/privacy/safety notice, or configuration required for developer use.",
-      "size_bytes": 1870,
-      "sha256": "86ecaac29d92eec453f10c6f9fac6426e895041d93b5fa34106d306c879d03b1",
-      "integrity_mode": "text-lf"
+      "rationale": "Records repository ownership statements, source review limitations, and current approved host scope.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1923,
+      "sha256": "964d0df3487c1eeca3e8d211199bc2f030e157cb3c63765f06a0663b098ffb35"
     },
     {
       "path": "intelligence-engine/README.md",
@@ -2322,8 +2546,8 @@
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Root npm workspace manifest for centralized installation and aggregate developer commands.",
       "integrity_mode": "text-lf",
-      "size_bytes": 1122,
-      "sha256": "3be21c924a05b0872485a7dc7312b875e43223bf014c0b736e9bc212d1736feb"
+      "size_bytes": 1139,
+      "sha256": "b06aadf7c93f6c1f92d9052e547612cb335ac615544bcd22b1c63f649cd8bf2d"
     },
     {
       "path": "project-bootstrap/README.md",
@@ -2538,23 +2762,23 @@
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Reproducibly generates and checks file-level distribution hashes and the release integrity inventory.",
       "integrity_mode": "text-lf",
-      "size_bytes": 30437,
-      "sha256": "384558840cd48c445e1fa01bd904367e59c776db476020bd596ed9118212e1ff"
+      "size_bytes": 33027,
+      "sha256": "3f05810e5c6028e342efc8e0079bbb3c600208357a591b86a9ccd8ec597cca8f"
     },
     {
       "path": "scripts/validate-agent-skill-discovery.mjs",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
-      "rationale": "Automated validation for approved Codex-only skill metadata, public manifests, and Copilot discovery exclusion.",
+      "rationale": "Automated validation for approved Codex and GitHub Copilot skill metadata, discovery paths, and byte-identical mirrors.",
       "integrity_mode": "text-lf",
-      "size_bytes": 6929,
-      "sha256": "4e0bf5a94689ec539256d519069b88f4ba17a1109e4c72ed883b5e97bae9262c"
+      "size_bytes": 10097,
+      "sha256": "e47352167cb0852fd04c34f4c512f1e0104834a657641514b1cc6b9af9841a73"
     },
     {
       "path": "scripts/validate-knowledge.mjs",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Repository validator invoked by documented package scripts and release checks.",
-      "size_bytes": 13259,
-      "sha256": "ce4273f2662f6f06a953a0d303323b6787cfbf6a90bbca8c1fa77964befbd6e2",
+      "size_bytes": 13041,
+      "sha256": "15b0c07caca782e8595bcfd09e0be79591746dba8ed48f9d0e5f52f2d5113d29",
       "integrity_mode": "text-lf"
     },
     {
@@ -2698,8 +2922,8 @@
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
       "integrity_mode": "text-lf",
-      "size_bytes": 23389,
-      "sha256": "0a0d5e14564d5e2956e9dccfcdd40e443f3068e29f9babfc8a00b5a0219d6537"
+      "size_bytes": 24928,
+      "sha256": "e0ce9ecf2012b3548bbd3970d6b6b9885593990d5ffe5483c6f3acd2bcf026cb"
     },
     {
       "path": "skill-engine/src/key-custody.mjs",
@@ -2834,8 +3058,8 @@
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
       "integrity_mode": "text-lf",
-      "size_bytes": 47294,
-      "sha256": "5a29c7f3b9cde69e658c1dcda86a1f6baec8325575fb96515c6ce4dcac188bf6"
+      "size_bytes": 47487,
+      "sha256": "f5b6b0cb42aab7b23c86a8196b48c32149da9d868312501d170fa86600ecb5f6"
     },
     {
       "path": "skill-engine/test/trust-registry.test.mjs",
@@ -2998,5 +3222,5 @@
       "integrity_mode": "text-lf"
     }
   ],
-  "approved_codex_only_agent_skills_record": "APPROVED-CODEX-SKILLS-20261206.json"
+  "approved_agent_skills_record": "APPROVED-AGENT-SKILLS-20261206.json"
 }

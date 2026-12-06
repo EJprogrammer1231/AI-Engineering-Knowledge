@@ -1,8 +1,14 @@
 {
   "status": "OWNER_APPROVAL_RESOLVED",
   "release_status": "UNRELEASED",
-  "owner_decision": "All five skills are APPROVED for Codex-compatible Agent Skills discovery only.",
-  "approved_host_scope": "CODEX_COMPATIBLE_AGENTS_ONLY",
+  "owner_decision": "The repository owner approved all five skills for GitHub Copilot and Codex-compatible Agent Skills discovery.",
+  "approval_basis": "The repository owner explicitly approved GitHub Copilot support in addition to the prior Codex scope on 2026-12-06.",
+  "approved_host_scope": "CODEX_AND_GITHUB_COPILOT",
+  "host_verification_status": "LIVE_DISCOVERY_AND_INVOCATION_NOT_VERIFIED",
+  "host_locations": {
+    "codex": ".agents/skills/",
+    "github_copilot": ".github/skills/"
+  },
   "approved_date": "2026-12-06",
   "skills": [
     {
@@ -15,7 +21,7 @@
       "provenance": ".agents/skills/web-typography/SOURCES.md",
       "license": "MIT for repository-distributed skill content; upstream font, catalog, and third-party license claims remain outside the skill and require per-use verification.",
       "approval_status": "APPROVED",
-      "host_scope": "CODEX_COMPATIBLE_AGENTS_ONLY",
+      "host_scope": "CODEX_AND_GITHUB_COPILOT",
       "limitations": "Font licensing, embedding, redistribution, and commercial use must be checked separately for each project and font.",
       "dependencies": "No required package or network dependency; implementation guidance is framework-neutral."
     },
@@ -29,7 +35,7 @@
       "provenance": ".agents/skills/web-color-system/SOURCES.md",
       "license": "MIT for repository-distributed skill content; upstream repository licenses do not establish rights to copied third-party datasets or brand/palette assets.",
       "approval_status": "APPROVED",
-      "host_scope": "CODEX_COMPATIBLE_AGENTS_ONLY",
+      "host_scope": "CODEX_AND_GITHUB_COPILOT",
       "limitations": "Contrast and accessibility claims require real calculated pairs in the target project; OKLCH generation does not itself prove contrast.",
       "dependencies": "No required package or network dependency."
     },
@@ -43,7 +49,7 @@
       "provenance": ".agents/skills/web-responsive-design/references/SOURCES-AND-ATTRIBUTION.md",
       "license": "MIT for repository-distributed skill content; several upstream licenses or license bodies were not fully verified and no upstream files were copied.",
       "approval_status": "APPROVED",
-      "host_scope": "CODEX_COMPATIBLE_AGENTS_ONLY",
+      "host_scope": "CODEX_AND_GITHUB_COPILOT",
       "limitations": "Viewport and accessibility claims require actual browser rendering and interaction checks; no browser environment was used to validate a skill for this release decision.",
       "dependencies": "No required package or network dependency; browser tooling is optional for verification."
     },
@@ -57,7 +63,7 @@
       "provenance": ".agents/skills/web-content-clarity/SOURCES-AND-ATTRIBUTION.md",
       "license": "MIT for repository-distributed skill content; sources with unclear repository licenses were excluded from synthesis and retain unresolved external rights.",
       "approval_status": "APPROVED",
-      "host_scope": "CODEX_COMPATIBLE_AGENTS_ONLY",
+      "host_scope": "CODEX_AND_GITHUB_COPILOT",
       "limitations": "This skill does not replace typography, color, or responsive-layout review and should preserve project-specific copy and product requirements.",
       "dependencies": "No required package or network dependency; browser tooling is optional for verification."
     },
@@ -71,7 +77,7 @@
       "provenance": "LICENSE plus repository content and project-evidence guidance; no standalone upstream source file is claimed.",
       "license": "MIT for repository-distributed skill content under the repository root LICENSE.",
       "approval_status": "APPROVED",
-      "host_scope": "CODEX_COMPATIBLE_AGENTS_ONLY",
+      "host_scope": "CODEX_AND_GITHUB_COPILOT",
       "limitations": "It does not create or validate project-specific facts and must not claim approval, test, deployment, or implementation status without evidence.",
       "dependencies": "Uses repository-relative project context templates and does not require an external package or network service."
     }

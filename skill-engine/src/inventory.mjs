@@ -22,8 +22,8 @@ const FIXTURE_DIRECTORY = "skill-engine/test/fixtures";
 const DISCOVERY_ROOTS = [
   {
     path: ".agents/skills",
-    hosts: ["copilot", "codex"],
-    evidence: "documented project discovery path for Copilot and Codex"
+    hosts: ["codex"],
+    evidence: "documented project discovery path for Codex"
   },
   {
     path: ".github/skills",
@@ -184,13 +184,26 @@ function isCodexOnlyApproval(approval) {
 }
 
 function lookupLegacyApproval(skillFile, manifest, approvalRecord) {
+  const approved = manifest?.approved_agent_skills || [];
+  const copilotMirrors = manifest?.copilot_skill_mirrors || [];
   const codexOnly = manifest?.approved_codex_only_agent_skills || [];
   const baseline = manifest?.agent_skills || [];
   const candidates = manifest?.candidate_agent_skills || [];
   const record = approvalRecord?.skills?.find((entry) =>
     entry.skill_file === skillFile || `${entry.directory}/SKILL.md` === skillFile
   );
-  if (codexOnly.includes(skillFile) || record) {
+  if (approved.includes(skillFile) || copilotMirrors.includes(skillFile) ||
+      record?.host_scope === "CODEX_AND_GITHUB_COPILOT") {
+    return {
+      status: record?.approval_status || "APPROVED",
+      scope: "CODEX_AND_GITHUB_COPILOT",
+      approvedHosts: ["codex", "copilot"],
+      record: "06-audit/APPROVED-AGENT-SKILLS-20261206.json",
+      provenance: record?.provenance || null,
+      source: "existing owner approval record"
+    };
+  }
+  if (codexOnly.includes(skillFile) || record?.host_scope === "CODEX_COMPATIBLE_AGENTS_ONLY") {
     return {
       status: record?.approval_status || "APPROVED",
       scope: "CODEX_COMPATIBLE_AGENTS_ONLY",
@@ -409,7 +422,18 @@ async function inventoryOneSkill(root, candidate, manifest, approvalRecord) {
   };
 }
 
-function findDuplicateDefinitions(skills) {
+function findDuplicateDefinitions(skills, manifest) {
+  const declaredMirrors = new Map();
+  for (const sourceFile of manifest?.approved_agent_skills || []) {
+    const skillName = path.posix.basename(path.posix.dirname(sourceFile));
+    const mirrorFile = `.github/skills/${skillName}/SKILL.md`;
+    if (manifest?.copilot_skill_mirrors?.includes(mirrorFile)) {
+      declaredMirrors.set(skillName, [
+        path.posix.dirname(sourceFile),
+        path.posix.dirname(mirrorFile)
+      ].sort());
+    }
+  }
   const grouped = new Map();
   for (const skill of skills) {
     if (!grouped.has(skill.id)) grouped.set(skill.id, []);
@@ -425,6 +449,12 @@ function findDuplicateDefinitions(skills) {
         directory: entry.directory,
         contentHash: entry.contentHash
       }));
+      const expectedMirrorDirectories = declaredMirrors.get(id);
+      const isIdenticalApprovedMirrorPair = entries.length === 2 &&
+        expectedMirrorDirectories &&
+        JSON.stringify(entries.map((entry) => entry.directory).sort()) === JSON.stringify(expectedMirrorDirectories) &&
+        new Set(definitions.map((entry) => entry.contentHash)).size === 1;
+      if (isIdenticalApprovedMirrorPair) continue;
       duplicateIds.push({ id, definitions });
       if (new Set(definitions.map((entry) => entry.contentHash)).size > 1) {
         conflictingDefinitions.push({ id, definitions });
@@ -445,13 +475,15 @@ function findDuplicateDefinitions(skills) {
         if (Array.isArray(approval.approvedHosts)) return !approval.approvedHosts.includes(host);
         return approval.scope === "CODEX_COMPATIBLE_AGENTS_ONLY" && host !== "codex";
       });
-      potentialHostDiscoveryConflicts.push({
-        id: skill.id,
-        directory: skill.directory,
-        discoveryRoots: skill.compatibility.discoveryRoots,
-        potentiallyDiscoverableBy: potentialHosts,
-        unapprovedPotentialHosts: unapproved
-      });
+      if (unapproved.length) {
+        potentialHostDiscoveryConflicts.push({
+          id: skill.id,
+          directory: skill.directory,
+          discoveryRoots: skill.compatibility.discoveryRoots,
+          potentiallyDiscoverableBy: potentialHosts,
+          unapprovedPotentialHosts: unapproved
+        });
+      }
     }
   }
 
@@ -467,7 +499,7 @@ export async function inventorySkills(root) {
 
   const [manifestResult, approvalResult] = await Promise.all([
     readOptionalJson(resolvedRoot, "MANIFEST.json"),
-    readOptionalJson(resolvedRoot, "06-audit/APPROVED-CODEX-SKILLS-20261206.json")
+    readOptionalJson(resolvedRoot, "06-audit/APPROVED-AGENT-SKILLS-20261206.json")
   ]);
   const manifest = manifestResult.value;
   const approvalRecord = approvalResult.value;
@@ -562,7 +594,7 @@ export async function inventorySkills(root) {
     });
   }
 
-  const duplicateResults = findDuplicateDefinitions(skills);
+  const duplicateResults = findDuplicateDefinitions(skills, manifest);
   const skillsRequiringOwnerReview = skills
     .filter((skill) => skill.requiresOwnerReview)
     .map((skill) => ({

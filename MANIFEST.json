@@ -1,16 +1,17 @@
 {
-  "name": "AI-SKILLS",
+  "name": "Agent Knowledge Engine",
   "version": "1.2.2",
   "published_releases": [
     "v1.0.0",
     "v1.1.0",
     "v1.2.0",
-    "v1.2.1"
+    "v1.2.1",
+    "v1.2.2"
   ],
   "updated_date": "2026-12-06",
-  "status": "release-candidate-v1.2.2",
+  "status": "post-release-maintenance",
   "license": "MIT",
-  "purpose": "A provider-agnostic engineering knowledge base with reusable skills, workflows, project setup tools, and privacy-guarded knowledge updates for AI coding agents",
+  "purpose": "A provider-agnostic engineering knowledge platform for AI coding agents, combining reusable skills, intelligent knowledge updates, project bootstrapping, governance, and universal integrations.",
   "runtime_requirements": {
     "node": ">=20",
     "npm": ">=9",
@@ -30,12 +31,19 @@
     ".agents/skills/agent-skill-builder/SKILL.md",
     ".agents/skills/knowledge-updater/SKILL.md"
   ],
-  "approved_codex_only_agent_skills": [
+  "approved_agent_skills": [
     ".agents/skills/project-evidence-documentation/SKILL.md",
     ".agents/skills/web-color-system/SKILL.md",
     ".agents/skills/web-content-clarity/SKILL.md",
     ".agents/skills/web-responsive-design/SKILL.md",
     ".agents/skills/web-typography/SKILL.md"
+  ],
+  "copilot_skill_mirrors": [
+    ".github/skills/project-evidence-documentation/SKILL.md",
+    ".github/skills/web-color-system/SKILL.md",
+    ".github/skills/web-content-clarity/SKILL.md",
+    ".github/skills/web-responsive-design/SKILL.md",
+    ".github/skills/web-typography/SKILL.md"
   ],
   "candidate_agent_skills": [],
   "root_files": [
@@ -63,7 +71,7 @@
     "skill-engine/README.md",
     "06-audit/PUBLIC-DISTRIBUTION-MANIFEST-20261205.json",
     "RELEASE-INTEGRITY-MANIFEST.json",
-    "06-audit/APPROVED-CODEX-SKILLS-20261206.json",
+    "06-audit/APPROVED-AGENT-SKILLS-20261206.json",
     "scripts/validate-agent-skill-discovery.mjs"
   ],
   "integrity_manifest": "RELEASE-INTEGRITY-MANIFEST.json",

@@ -95,14 +95,20 @@ if (duplicateDistributionPaths.size) {
 }
 const distributionClassByPath = new Map(distributionFiles.map((entry) => [entry.path, entry.classification]));
 const candidateSkillPaths = new Set(manifest?.candidate_agent_skills || []);
-const approvedCodexOnlySkillPaths = new Set(manifest?.approved_codex_only_agent_skills || []);
+const approvedAgentSkillPaths = new Set(manifest?.approved_agent_skills || []);
 const indexText = await readFile(path.join(root, "09-shared-knowledge/skill-index.md"), "utf8");
 const changelog = await readFile(path.join(root, "08-governance/changelog.md"), "utf8");
-const latestVersion = changelog.match(/^##\s+(Unreleased|\d+\.\d+\.\d+)\s*[-—–]/im)?.[1];
+const changelogHeadings = [...changelog.matchAll(/^##\s+(Unreleased|\d+\.\d+\.\d+)\s*[-—–]/gim)]
+  .map((match) => match[1]);
+const latestHeading = changelogHeadings[0];
+const latestReleaseVersion = changelogHeadings.find((heading) => /^\d+\.\d+\.\d+$/.test(heading));
 
-if (!latestVersion) errors.push("08-governance/changelog.md: no semantic-version release heading found.");
-if (manifest && latestVersion && manifest.version !== latestVersion) {
-  errors.push(`MANIFEST.json: version ${manifest.version} does not match latest changelog version ${latestVersion}.`);
+if (!latestReleaseVersion) errors.push("08-governance/changelog.md: no semantic-version release heading found.");
+if (manifest && latestReleaseVersion && manifest.version !== latestReleaseVersion) {
+  errors.push(`MANIFEST.json: version ${manifest.version} does not match latest changelog release ${latestReleaseVersion}.`);
+}
+if (latestHeading && !["Unreleased", latestReleaseVersion].includes(latestHeading)) {
+  errors.push(`08-governance/changelog.md: unexpected leading heading ${latestHeading}.`);
 }
 
 for (const relativePath of manifest?.root_files || []) {
@@ -112,8 +118,8 @@ for (const relativePath of manifest?.root_files || []) {
 for (const relativePath of manifest?.agent_skills || []) {
   if (!await exists(relativePath)) errors.push(`MANIFEST.json: missing Agent Skill ${relativePath}.`);
 }
-for (const relativePath of manifest?.approved_codex_only_agent_skills || []) {
-  if (!await exists(relativePath)) errors.push(`MANIFEST.json: missing approved Codex-only Agent Skill ${relativePath}.`);
+for (const relativePath of manifest?.approved_agent_skills || []) {
+  if (!await exists(relativePath)) errors.push(`MANIFEST.json: missing approved Agent Skill ${relativePath}.`);
 }
 for (const relativePath of manifest?.candidate_agent_skills || []) {
   if (!await exists(relativePath) && distributionClassByPath.get(relativePath) !== "NEEDS_OWNER_REVIEW") {
@@ -205,7 +211,7 @@ for (const relativePath of manifest?.candidate_agent_skills || []) {
 const agentSkillFiles = await findAgentSkills();
 const declaredAgentSkills = new Set([
   ...(manifest?.agent_skills || []),
-  ...(manifest?.approved_codex_only_agent_skills || []),
+  ...(manifest?.approved_agent_skills || []),
   ...(manifest?.candidate_agent_skills || [])
 ]);
 for (const relativePath of agentSkillFiles) {
@@ -217,13 +223,13 @@ for (const relativePath of agentSkillFiles) {
     errors.push(`${relativePath}: missing or invalid Agent Skill name frontmatter.`);
   }
   if (!description) errors.push(`${relativePath}: missing Agent Skill description frontmatter.`);
-  if (approvedCodexOnlySkillPaths.has(relativePath)) {
+  if (approvedAgentSkillPaths.has(relativePath)) {
     const approvalStatus = frontmatter.match(/^  approval_status:\s*(.+?)\s*$/m)?.[1];
     const hostScope = frontmatter.match(/^  host_scope:\s*(.+?)\s*$/m)?.[1];
     const licenseName = frontmatter.match(/^license:\s*(.+?)\s*$/m)?.[1];
     const provenance = frontmatter.match(/^  provenance:\s*(.+?)\s*$/m)?.[1];
     if (approvalStatus !== "APPROVED") errors.push(`${relativePath}: approval_status metadata must be APPROVED.`);
-    if (hostScope !== "CODEX_COMPATIBLE_AGENTS_ONLY") errors.push(`${relativePath}: host_scope metadata must be CODEX_COMPATIBLE_AGENTS_ONLY.`);
+    if (hostScope !== "CODEX_AND_GITHUB_COPILOT") errors.push(`${relativePath}: host_scope metadata must be CODEX_AND_GITHUB_COPILOT.`);
     if (!licenseName) errors.push(`${relativePath}: missing license metadata.`);
     if (!provenance) errors.push(`${relativePath}: missing provenance metadata.`);
   }
@@ -240,34 +246,21 @@ for (const relativePath of declaredAgentSkills) {
   }
 }
 
-for (const relativePath of approvedCodexOnlySkillPaths) {
+for (const relativePath of approvedAgentSkillPaths) {
   const directory = path.posix.dirname(relativePath);
   const publicEntry = distributionManifest?.files?.find((entry) => entry.path === relativePath);
   if (!publicEntry) {
-    errors.push(`PUBLIC-DISTRIBUTION-MANIFEST: missing approved Codex-only skill ${relativePath}.`);
-  } else if (publicEntry.classification !== "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY") {
-    errors.push(`${relativePath}: public manifest classification must be APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY.`);
+    errors.push(`PUBLIC-DISTRIBUTION-MANIFEST: missing approved Agent Skill ${relativePath}.`);
+  } else if (publicEntry.classification !== "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS") {
+    errors.push(`${relativePath}: public manifest classification must be APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS.`);
   }
   for (const entry of distributionManifest?.files || []) {
     if (entry.path.startsWith(`${directory}/`) &&
-        entry.classification !== "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY") {
-      errors.push(`${entry.path}: skill subtree must use APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY classification.`);
+        entry.classification !== "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS") {
+      errors.push(`${entry.path}: skill subtree must use APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS classification.`);
     }
   }
 }
-
-const copilotSkillDirectory = path.join(root, ".github", "skills");
-try {
-  await readdir(copilotSkillDirectory);
-  const entries = await readdir(copilotSkillDirectory, { withFileTypes: true });
-  for (const entry of entries) {
-    if (entry.isDirectory() && [...approvedCodexOnlySkillPaths].some((approvedPath) =>
-      entry.name === path.posix.basename(path.posix.dirname(approvedPath))
-    )) {
-      errors.push(`GitHub Copilot discovery directory exposes approved Codex-only skill: .github/skills/${entry.name}.`);
-    }
-  }
-} catch {}
 
 if (errors.length) {
   console.error(`Knowledge validation failed with ${errors.length} issue(s):`);

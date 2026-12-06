@@ -13,7 +13,7 @@ const textFileNames = new Set([".gitignore", "LICENSE"]);
 const distributable = new Set([
   "REQUIRED_PUBLIC_DISTRIBUTION",
   "OPTIONAL_PUBLIC_DOCUMENTATION",
-  "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
+  "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS"
 ]);
 const classes = new Set([
   ...distributable,
@@ -25,7 +25,8 @@ const classes = new Set([
 ]);
 const updates = new Map([
   [".mcp.json", ["REQUIRED_PUBLIC_DISTRIBUTION", "Workspace MCP configuration exposes read-only tools; write operations are disabled by default in the server."]],
-  ["README.md", ["REQUIRED_PUBLIC_DISTRIBUTION", "Root developer documentation covers the complete workspace, packages, setup, MCP, security, and known release limitations."]],
+  ["README.md", ["REQUIRED_PUBLIC_DISTRIBUTION", "Root developer documentation explains the product, setup, packages, Agent Skills, and support boundaries."]],
+  ["docs/PROVENANCE.md", ["REQUIRED_PUBLIC_DISTRIBUTION", "Records repository ownership statements, source review limitations, and current approved host scope."]],
   ["MANIFEST.json", ["REQUIRED_PUBLIC_DISTRIBUTION", "Release metadata declares all workspaces, prerequisites, and the file-level distribution manifest."]],
   ["RELEASE-INTEGRITY-MANIFEST.json", ["REQUIRED_PUBLIC_DISTRIBUTION", "Generated integrity inventory for the exact required and optional public distribution files."]],
   ["06-audit/AI-SKILLS-AUDIT-20261205-080004.md", ["EXCLUDE_PRIVATE_OR_RUNTIME", "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution."]],
@@ -83,7 +84,8 @@ const updates = new Map([
 ]);
 const additions = new Map([
   ["V1.2.1-RELEASE-NOTES-DRAFT.md", ["NEEDS_OWNER_REVIEW", "Internal v1.2.1 release-notes draft is excluded from the public payload."]],
-  ["scripts/validate-agent-skill-discovery.mjs", ["REQUIRED_PUBLIC_DISTRIBUTION", "Automated validation for approved Codex-only skill metadata, public manifests, and Copilot discovery exclusion."]],
+  ["scripts/validate-agent-skill-discovery.mjs", ["REQUIRED_PUBLIC_DISTRIBUTION", "Automated validation for approved Codex and GitHub Copilot skill metadata, discovery paths, and byte-identical mirrors."]],
+  ["06-audit/APPROVED-AGENT-SKILLS-20261206.json", ["OPTIONAL_PUBLIC_DOCUMENTATION", "Owner approval, provenance, license, dependency, and host-scope record for the five approved Agent Skills."]],
   ["package.json", ["REQUIRED_PUBLIC_DISTRIBUTION", "Root npm workspace manifest for centralized installation and aggregate developer commands."]],
   ["package-lock.json", ["REQUIRED_PUBLIC_DISTRIBUTION", "Root npm lockfile for reproducible workspace installation."]],
   ["skill-engine/package.json", ["REQUIRED_PUBLIC_DISTRIBUTION", "Workspace package manifest for Universal Skills Engine source, tests, and checks."]],
@@ -198,13 +200,22 @@ async function actualEntry(relativePath, classification) {
 
 async function updateInventory() {
   const manifest = await readJson(distributionPath);
+  const rootManifest = await readJson("MANIFEST.json");
   const paths = (await listRegularFiles(root)).sort();
   const expectedReleaseEvidencePaths = validateReleaseEvidenceInventory(manifest, await listReleaseEvidenceFiles());
   const previous = new Map(manifest.files.map((entry) => [entry.path, entry]));
   const current = new Set(paths);
+  const approvedRenames = new Map([
+    ["06-audit/APPROVED-CODEX-SKILLS-20261206.json", "06-audit/APPROVED-AGENT-SKILLS-20261206.json"]
+  ]);
+  for (const [source, destination] of approvedRenames) {
+    if (previous.has(source) && !current.has(destination)) {
+      throw new Error(`Approved manifest rename target is missing: ${destination}`);
+    }
+  }
   const migratableOwnerReviewRoot = (file) => expectedReleaseEvidencePaths.has(`${releaseEvidencePrefix}${file}`);
   const missing = [...previous.keys()].filter((file) =>
-    !current.has(file) && !migratableOwnerReviewRoot(file)
+    !current.has(file) && !migratableOwnerReviewRoot(file) && !approvedRenames.has(file)
   );
   if (missing.length) throw new Error(`Manifest paths are missing from the candidate worktree: ${missing.join(", ")}`);
 
@@ -223,8 +234,7 @@ async function updateInventory() {
     const publicMilestone = /^(?:M14|M15|M16|M17)-.+\.md$/.test(file);
     const requiredEngine = file.startsWith("skill-engine/") || file.startsWith("skill-library/");
     const architectureDocumentation = file === "UNIVERSAL-SKILLS-ENGINE-ARCHITECTURE.md";
-    const candidateSkill = file.startsWith(".agents/skills/") &&
-      /^(?:project-evidence-documentation|web-color-system|web-content-clarity|web-responsive-design|web-typography)\//.test(file.slice(".agents/skills/".length));
+    const candidateSkill = /^(?:\.agents|\.github)\/skills\/(?:project-evidence-documentation|web-color-system|web-content-clarity|web-responsive-design|web-typography)\//.test(file);
     if (archivedReleaseEvidence) {
       entry = {
         path: file,
@@ -269,11 +279,11 @@ async function updateInventory() {
       entry = { path: file, classification: "EXCLUDE_PRIVATE_OR_RUNTIME", rationale: "Ignored local index, cache, or retrieval runtime state; never part of the public distribution." };
     } else if (experiment) {
       entry = { path: file, classification: "EXCLUDE_UNRELATED_OR_UNAPPROVED", rationale: "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails." };
-    } else if (candidateSkill && !entry) {
+    } else if (candidateSkill) {
       entry = {
         path: file,
-        classification: "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY",
-        rationale: "Owner-approved; Codex-compatible Agent Skills discovery only."
+        classification: "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+        rationale: "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution."
       };
     } else if (!entry) {
       throw new Error(`Unclassified candidate file; review and add an explicit classification: ${file}`);
@@ -298,17 +308,21 @@ async function updateInventory() {
     manifest.files.filter((entry) => entry.classification === classification).length
   ]));
   manifest.generated_date = new Date().toISOString().slice(0, 10);
+  manifest.purpose = "File-level classification of the current candidate worktree for public developer distribution and approved Codex and GitHub Copilot Agent Skills.";
+  manifest.approved_agent_skills_record = "APPROVED-AGENT-SKILLS-20261206.json";
+  delete manifest.approved_codex_only_agent_skills_record;
   manifest.file_count = manifest.files.length;
+  manifest.classes = [...classes];
   manifest.classification_counts = counts;
   manifest.snapshot_warning = "This inventory records the local candidate worktree, including uncommitted files. It is not proof that these files exist in a remote clone or are approved for publication.";
   manifest.self_hash_note = "The file-level manifest and RELEASE-INTEGRITY-MANIFEST.json are not self-hashed here; the release inventory separately hashes this manifest.";
-  manifest.hash_policy = "Known UTF-8 text files use CRLF-to-LF canonical bytes; binary and unrecognized file types use exact raw bytes. SHA-256 and size are recorded for required, optional, and approved Codex-only public files, except the two inventory files to avoid self-reference. Owner-review and excluded files have null SHA-256.";
+  manifest.hash_policy = "Known UTF-8 text files use CRLF-to-LF canonical bytes; binary and unrecognized file types use exact raw bytes. SHA-256 and size are recorded for required, optional, and approved Codex/Copilot public files, except the two inventory files to avoid self-reference. Owner-review and excluded files have null SHA-256.";
   await writeJson(distributionPath, manifest);
-  await writeReleaseInventory(manifest);
+  await writeReleaseInventory(manifest, rootManifest);
   return manifest;
 }
 
-async function writeReleaseInventory(manifest) {
+async function writeReleaseInventory(manifest, rootManifest) {
   const release = await readJson(integrityPath);
   const files = [];
   for (const entry of manifest.files) {
@@ -319,29 +333,42 @@ async function writeReleaseInventory(manifest) {
   release.generated_date = new Date().toISOString().slice(0, 10);
   release.remote_verification = "verified with GitHub API and git ls-remote; remote main/tag state inspected";
   release.candidate_status = "OWNER_APPROVAL_RESOLVED";
-  release.inventory_scope = "Regular files classified REQUIRED_PUBLIC_DISTRIBUTION, OPTIONAL_PUBLIC_DOCUMENTATION, or APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY; excludes runtime, owner-review, secret/sensitive, MOPA, unrelated/unapproved files, .git/**, node_modules/**, and this inventory itself.";
+  release.inventory_scope = "Regular files classified REQUIRED_PUBLIC_DISTRIBUTION, OPTIONAL_PUBLIC_DOCUMENTATION, or APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS; excludes runtime, owner-review, secret/sensitive, MOPA, unrelated/unapproved files, .git/**, node_modules/**, and this inventory itself.";
   release.self_hash_note = "This inventory does not hash itself. The file-level classification manifest omits its hash for the same non-recursive-integrity reason.";
   release.file_count = files.length;
   release.total_bytes = files.reduce((total, entry) => total + entry.size_bytes, 0);
   delete release.required_runtime_and_documentation_files;
+  delete release.approved_codex_only_agent_skill_files;
   release.required_public_distribution_files = manifest.files
     .filter((entry) => entry.classification === "REQUIRED_PUBLIC_DISTRIBUTION")
     .map((entry) => entry.path);
   release.optional_public_documentation_files = manifest.files
     .filter((entry) => entry.classification === "OPTIONAL_PUBLIC_DOCUMENTATION")
     .map((entry) => entry.path);
-  release.approved_codex_only_agent_skill_files = manifest.files
-    .filter((entry) => entry.classification === "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY")
+  release.approved_agent_skill_files = manifest.files
+    .filter((entry) => entry.classification === "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS")
     .map((entry) => entry.path);
+  release.skills = {
+    discovered_directory_count: (rootManifest.agent_skills || []).length +
+      (rootManifest.approved_agent_skills || []).length +
+      (rootManifest.copilot_skill_mirrors || []).length,
+    approved_baseline: rootManifest.agent_skills || [],
+    approved_agent_skills: rootManifest.approved_agent_skills || [],
+    copilot_skill_mirrors: rootManifest.copilot_skill_mirrors || []
+  };
   release.files = files;
   await writeJson(integrityPath, release);
 }
 
 async function checkInventory() {
   const manifest = await readJson(distributionPath);
+  const rootManifest = await readJson("MANIFEST.json");
   const release = await readJson(integrityPath);
   validateReleaseEvidenceInventory(manifest, await listReleaseEvidenceFiles());
   if (manifest.file_count !== manifest.files.length) throw new Error("Distribution manifest file count is inconsistent.");
+  if (JSON.stringify(manifest.classes) !== JSON.stringify([...classes])) {
+    throw new Error("Distribution manifest classification list is inconsistent.");
+  }
   for (const classification of classes) {
     const count = manifest.files.filter((entry) => entry.classification === classification).length;
     if (manifest.classification_counts?.[classification] !== count) {
@@ -380,8 +407,21 @@ async function checkInventory() {
   }
   const required = manifest.files.filter((entry) => entry.classification === "REQUIRED_PUBLIC_DISTRIBUTION").map((entry) => entry.path);
   const optional = manifest.files.filter((entry) => entry.classification === "OPTIONAL_PUBLIC_DOCUMENTATION").map((entry) => entry.path);
+  const approvedSkills = manifest.files
+    .filter((entry) => entry.classification === "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS")
+    .map((entry) => entry.path);
+  const expectedSkillInventory = {
+    discovered_directory_count: (rootManifest.agent_skills || []).length +
+      (rootManifest.approved_agent_skills || []).length +
+      (rootManifest.copilot_skill_mirrors || []).length,
+    approved_baseline: rootManifest.agent_skills || [],
+    approved_agent_skills: rootManifest.approved_agent_skills || [],
+    copilot_skill_mirrors: rootManifest.copilot_skill_mirrors || []
+  };
   if (JSON.stringify(release.required_public_distribution_files) !== JSON.stringify(required) ||
-      JSON.stringify(release.optional_public_documentation_files) !== JSON.stringify(optional)) {
+      JSON.stringify(release.optional_public_documentation_files) !== JSON.stringify(optional) ||
+      JSON.stringify(release.approved_agent_skill_files) !== JSON.stringify(approvedSkills) ||
+      JSON.stringify(release.skills) !== JSON.stringify(expectedSkillInventory)) {
     throw new Error("Release inventory classifications do not match the reviewed distribution manifest.");
   }
   process.stdout.write(`Integrity check passed: ${release.files.length} required/optional files, SHA-256 and sizes verified.\n`);
