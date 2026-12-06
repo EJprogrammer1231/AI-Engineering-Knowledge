@@ -3,6 +3,7 @@ import { lstat, readFile } from "node:fs/promises";
 import path from "node:path";
 import {
   computeSkillContentHash,
+  canonicalTextBytes,
   listSkillContentFiles,
   repositoryRoot,
   resolveSkillDirectory,
@@ -19,7 +20,7 @@ async function hashFileSet(files) {
   );
   for (const file of sorted) {
     const name = Buffer.from(file.path, "utf8");
-    const content = await readFile(file.absolutePath);
+    const content = canonicalTextBytes(await readFile(file.absolutePath));
     hash.update(String(name.byteLength));
     hash.update(":");
     hash.update(name);

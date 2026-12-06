@@ -1,12 +1,12 @@
 {
   "format": "AI-SKILLS release integrity inventory v1",
-  "generated_date": "2026-12-05",
+  "generated_date": "2026-12-06",
   "intended_repository": "EJprogrammer1231/AI-Engineering-Knowledge",
   "candidate_status": "OWNER_APPROVAL_RESOLVED",
   "remote_verification": "not performed: gh authentication unavailable; remote main/tag observed by git ls-remote",
   "inventory_scope": "Regular files classified REQUIRED_PUBLIC_DISTRIBUTION, OPTIONAL_PUBLIC_DOCUMENTATION, or APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY; excludes runtime, owner-review, secret/sensitive, MOPA, unrelated/unapproved files, .git/**, node_modules/**, and this inventory itself.",
   "file_count": 241,
-  "total_bytes": 1370474,
+  "total_bytes": 1356968,
   "self_hash_note": "This inventory does not hash itself. The file-level classification manifest omits its hash for the same non-recursive-integrity reason.",
   "skills": {
     "discovered_count": 7,
@@ -90,8 +90,8 @@
     },
     {
       "path": ".agents/skills/project-evidence-documentation/SKILL.md",
-      "size_bytes": 4683,
-      "sha256": "39ce17fc81ab39a8cbe3f99083b791d62cdab25700a1883d50aa0cb5db97f9d0",
+      "size_bytes": 4556,
+      "sha256": "2c03d4ff5fe720419ecd96d14efc3f73f1e902e961730f811f06c98b8bd37182",
       "classification": "APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY"
     },
     {
@@ -474,38 +474,38 @@
     },
     {
       "path": "06-audit/AI-SKILLS-DISTRIBUTION-VALIDATION-20261205.md",
-      "size_bytes": 14093,
-      "sha256": "b22a3fd81ce5db6fd7cfac19ab232e88de996d5f2606dc85c7cd70a0ea92a57d",
+      "size_bytes": 13924,
+      "sha256": "6c0a1a2cd5b347fc5af15591aecea7273c6a6b6d437791772ce3d35eee05778c",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "06-audit/AI-SKILLS-PUBLIC-DISTRIBUTION-AUDIT-20261205.md",
-      "size_bytes": 8673,
-      "sha256": "80df3eb8b310891faed2517a1b10d2260aa0475f71cc48570f4958ce2a265277",
+      "size_bytes": 8598,
+      "sha256": "8f4f27bde8b1e4b669312a01c44f0400a9af88eaf119eb8d3c9498669a49b904",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "06-audit/AI-SKILLS-RETRIEVAL-IMPROVEMENT-AND-FINAL-VALIDATION-20261205-2248.md",
-      "size_bytes": 14128,
-      "sha256": "197e4dfdb862d8fe3b014b545d0b4cbb7d3b8b1488d67ef09c7e58e485a9cb6d",
+      "size_bytes": 13960,
+      "sha256": "d756251e554bb27c7f991e785c55587667ceda02f62dfbb9022e9b74ca198270",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "06-audit/APPROVED-CODEX-SKILLS-20261206.json",
-      "size_bytes": 6297,
-      "sha256": "480e10417fc75dffaa96428f898642de4149faa5a3bc72212b2ffbd091553071",
+      "size_bytes": 6218,
+      "sha256": "e4d688e37e760fbc451aaa3074330c761d80fb95a5d122d1989c52b128006f69",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "06-audit/FRESH-CLONE-VALIDATION-PLAN-20261205.md",
-      "size_bytes": 6034,
-      "sha256": "5919352341419174f9ed3c4ab9110285557aa5ab2e3b5986d3759be3025a48cc",
+      "size_bytes": 5972,
+      "sha256": "9ecb141705d9a299661635f8b5b8f9d10b6cebc9a1cfc142c2a0c4dd8fd0db38",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "06-audit/PUBLIC-DISTRIBUTION-MANIFEST-20261205.json",
-      "size_bytes": 132170,
-      "sha256": "98fb20a71fbcd22118bcf1e2b5237990577f4d1309da3745680d74d351eb9c1f",
+      "size_bytes": 132168,
+      "sha256": "73d05ffbe07f9e8c7f98dc83ea84c61c1c4a27ddb7e92d94f124193a8fc199b7",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
@@ -528,8 +528,8 @@
     },
     {
       "path": "06-experience/README.md",
-      "size_bytes": 1839,
-      "sha256": "18f8676b8d963ec384ea1e24d879604e19f71ef62be49d90ded2d47ed0818ec6",
+      "size_bytes": 1817,
+      "sha256": "8ad842160ee42c35a6cca760f296488623c734e1f23b7a711532fad31a3e3a5e",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
@@ -546,8 +546,8 @@
     },
     {
       "path": "07-evaluation/retrieval-benchmark-v1/dataset.json",
-      "size_bytes": 10702,
-      "sha256": "4615195a03444a33e7f2c29e2ccc5eefcfb3d552456188f89443dd828a8cf628",
+      "size_bytes": 10531,
+      "sha256": "9585a70d447280b3b82d6289012b91bd348ce2af9c231d5c9f531ac7c71cb1fe",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
@@ -564,8 +564,8 @@
     },
     {
       "path": "07-evaluation/retrieval-benchmark-v1/run.mjs",
-      "size_bytes": 10445,
-      "sha256": "62058b9ca5db3c2031cf10420bd0a825bf4ef9b7c73f396b41321d6797cbed9e",
+      "size_bytes": 10220,
+      "sha256": "f5a546ef0ea964e72f52c68db89be392a3f6f9918d390fac89dd98f88ff0bb3f",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
@@ -708,8 +708,8 @@
     },
     {
       "path": "ACCEPTANCE-CRITERIA.md",
-      "size_bytes": 1956,
-      "sha256": "55498d6ee02336559507531afde235482f538446409654c03f630826038ec594",
+      "size_bytes": 1904,
+      "sha256": "c725a24c72ff4c9ec35ef15dde0890da72f0260cb9c85dca0a9957867b821dba",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
@@ -738,38 +738,38 @@
     },
     {
       "path": "INSTALLATION-FLOW.md",
-      "size_bytes": 1709,
-      "sha256": "dc4f091088bccc3578f12dbcbcdb83acba17fe40c8e7573f4369da56c9666108",
+      "size_bytes": 1670,
+      "sha256": "31fae397e913692e224513b4a18c5b92e5b5fc64957816944d4d7ae8e9268272",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "INSTALLER-ARCHITECTURE.md",
-      "size_bytes": 2247,
-      "sha256": "9c5db7ac111a1e82e2fc9399a441eb4c87be2359db52005afe28993abb3fbd2a",
+      "size_bytes": 2184,
+      "sha256": "c49f706b75a1edeb746c1ad400d6b1d439ac8ac185fd32e2f5ebc2bb069e1b03",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "intelligence-engine/package.json",
-      "size_bytes": 389,
-      "sha256": "3e167216d5aad14cacebde5a63a6064aded95091d1e860c1139639f5f106fa36",
+      "size_bytes": 377,
+      "sha256": "259077975ddd3aeed102d418b35146c92b71e676111c39658cf55bbd96a67ba6",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "intelligence-engine/README.md",
-      "size_bytes": 1785,
-      "sha256": "1700ab9ce417613c5749fd7c21d1e18b64b75b561563e6bc23541e80362f34c3",
+      "size_bytes": 1742,
+      "sha256": "859c27063e93a824924982bd7eb9c112777eb6c9c4ddd43ce5379615de2c0c1c",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "intelligence-engine/src/lifecycle.mjs",
-      "size_bytes": 4180,
-      "sha256": "91e6583a19768056dcae24a601388c42d4e2b4afb304f1953257738cd7589ff3",
+      "size_bytes": 4088,
+      "sha256": "a2f937693e0ae7262066bfcf01ce040f77a1ee39a00f222dc564f85819e67e82",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "intelligence-engine/test/lifecycle.test.mjs",
-      "size_bytes": 3076,
-      "sha256": "9e457fb54684f9f13ab3ee2c8e63eb668a74576f373b0e8c2734a785be02b23f",
+      "size_bytes": 3013,
+      "sha256": "ce62cd6a57725fcbaef377bd119e13bd0cb32a796626cb68676d7f27bfad6507",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
@@ -780,8 +780,8 @@
     },
     {
       "path": "knowledge-updater/README.md",
-      "size_bytes": 2774,
-      "sha256": "0d15b6eed8ffae1e876a81bf46d15e63063e1152c76ec73b4c925ecb4f7d0704",
+      "size_bytes": 2724,
+      "sha256": "8bc0e8316e6451a517ab7f8306f92d5847257dd06d8d9491ef574ae0ec99395a",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
@@ -840,134 +840,134 @@
     },
     {
       "path": "LICENSE",
-      "size_bytes": 1073,
-      "sha256": "be908f6356b815dea09ce8cfd126f491d2c083b07c59d55279f07654afcac71d",
+      "size_bytes": 1072,
+      "sha256": "0183db265b2f857d6eb874949c890e6184f03aedea032f2e5eb834a6b8c8bf18",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "LOCAL-BRAIN-END-TO-END-ACCEPTANCE.md",
-      "size_bytes": 5373,
-      "sha256": "9cb7ae8dc978701fba7fb5b1f15b3aabde706620cfb2c4c4aa963e3a45d14407",
+      "size_bytes": 5319,
+      "sha256": "cc7f18471aec9fcbad039d862b95d7a3d58cfb047618ae4510c890cc130b0507",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "LOCAL-ENGINEERING-BRAIN-ARCHITECTURE.md",
-      "size_bytes": 3347,
-      "sha256": "158050f6e01f6a4759d60e5c1065defe9265850efe6141115a34465c4396ee8f",
+      "size_bytes": 3301,
+      "sha256": "2442c7c566310baabd95c8f76d70da10a0174b16f6cb8b2202d75007a63047f0",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "LOCAL-ENGINEERING-BRAIN-BENCHMARK.md",
-      "size_bytes": 1159,
-      "sha256": "f7183f5d31f90c7c1494333841caacf2e98cec5d0fed8b90d5eb14fe58883144",
+      "size_bytes": 1122,
+      "sha256": "c0259f6e25e3d08656b6e58130ed34efbe9bb932bc17c35f483bc86d1d483110",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "LOCAL-ENGINEERING-BRAIN-TEST-REPORT.md",
-      "size_bytes": 1517,
-      "sha256": "b8dc0e2da228bd62edb239451a935f900fe553ee06f7009940924f995ae5dc74",
+      "size_bytes": 1475,
+      "sha256": "64eb6a0f7b18bcb4f5fa5b4f2d86c7ea1bc9d6dd9a0e2bcccff10802273f20d2",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "M14-COPILOT-INTEGRATION-VALIDATION.md",
-      "size_bytes": 1207,
-      "sha256": "6d218d6e8adce35b938a84f44c014061599c60c9756cdd8f1b0d6e0729aeb1a3",
+      "size_bytes": 1176,
+      "sha256": "34e629b822c249fbb7c9c90e812e01b94aba37673b2b1aa7dd311ac647ce6a25",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "M14-END-TO-END-WORKFLOW-REPORT.md",
-      "size_bytes": 4305,
-      "sha256": "829aa8952be84909dee5a01cf694fcf9fcd68c623f10f8fa8ee4e89ff50bae08",
+      "size_bytes": 4229,
+      "sha256": "bb4099be70e6b41a860e3ac6cb335f01e00ef74c2345705613e6e0beaaf37753",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "M14-IMPLEMENTATION-GAPS.md",
-      "size_bytes": 1220,
-      "sha256": "2029b785283d62cf65a64fd10b4f23f14c3d6839fd63d1887d82ec6c47375ea4",
+      "size_bytes": 1202,
+      "sha256": "1dae290761662448c938efee1dad25e663a20bdb5a18a2f6b6a6e3c577a7635d",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "M14-PROPOSAL-AND-GOVERNANCE-SIMULATION.md",
-      "size_bytes": 966,
-      "sha256": "829a1cad975aa60235f32c2beef3cf4a8eb3b53ca83b5e91dacd562b2cbb1261",
+      "size_bytes": 936,
+      "sha256": "3084060cd5b513deb2bf8d5b441d319ad7bda553bfc49c262c24dbb6f186a92f",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "M14-ROLLBACK-VALIDATION.md",
-      "size_bytes": 445,
-      "sha256": "673bf4108a2f1ac52fbcb2f65d87c4969d7c8f3cb43e6387dd2d50eabbdee0a4",
+      "size_bytes": 431,
+      "sha256": "3daa1fb0d50eda7598e32aa052c36e3625c55cbed7b127abd5ddd8b1eb6da791",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "M14-SECURITY-AND-PROVENANCE-REPORT.md",
-      "size_bytes": 833,
-      "sha256": "508dbe0d053b16444eb96c96ca425cd2ab9d10f72a1594e72cc92cb04b1be5b7",
+      "size_bytes": 818,
+      "sha256": "ef3b1cb23ce2d1212a2adcbcb5e06f254030ac3695245ebe3070c67330d2c189",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "M14-SKILL-DISCOVERY-VALIDATION.md",
-      "size_bytes": 1193,
-      "sha256": "2ff72871f8ea60cf318e7e8e8d2a1c7123ca6c4aef298fbf5710471f42e4e02d",
+      "size_bytes": 1168,
+      "sha256": "5f4f658d9ab4be32393dd33750e68b6476990d0d8bfa4464f09722ace8648736",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "M14-VERSION-UPDATE-VALIDATION.md",
-      "size_bytes": 618,
-      "sha256": "48f33d02d5db4b4e32c81dda9523424c08bef566b9dafe47330da5bffaaa83f2",
+      "size_bytes": 599,
+      "sha256": "55b14de1af5380d6e1c547a83cb4338ce9d521a49892272b03a1457bedc43b24",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "M15-COPILOT-DISCOVERY-EVIDENCE.md",
-      "size_bytes": 1306,
-      "sha256": "4d1d6dbf2a9752307e321ccd00727d29c4ac4ad6f9e874c14a3f6c9bb34550c6",
+      "size_bytes": 1281,
+      "sha256": "d495e55355571d2b95d1212ace86221ee78fe3c352f42a858b3fe19fdd1d94a5",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "M15-COPILOT-INVOCATION-RESULTS.md",
-      "size_bytes": 976,
-      "sha256": "97497a4573765c0d144955951e91bb9c554e3ea68ee9ed19bdb46945dc19ed48",
+      "size_bytes": 955,
+      "sha256": "ab8d5bbfdf93e9a8429b0856a3ab18e80f917261011425d3afa14258ba6d3ee8",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "M15-END-TO-END-ACCEPTANCE-REPORT.md",
-      "size_bytes": 2784,
-      "sha256": "633163f0f5248ca7e111d0e5ca4f701a71e7fe7e12801555b5c03582c47553ad",
+      "size_bytes": 2720,
+      "sha256": "ca8b386a1651700e43adb7ddbe49086f689ac1cf33286577e6a8e185e4ba365d",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "M15-ENVIRONMENT-CAPABILITY-AUDIT.md",
-      "size_bytes": 1206,
-      "sha256": "31b228c3129fe56fc52751b8f05e991b206ce6c601fd74a6f045a63c5c3cd36d",
+      "size_bytes": 1175,
+      "sha256": "ec8a77cd78387daaa3a283c89fcf2c9dcc49bc96b6cfa4923844b6a640eebd57",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "M15-IMPLEMENTATION-GAPS.md",
-      "size_bytes": 749,
-      "sha256": "a17918000eeb039fa4c46e1595b0c1725eae44f6fdb664815bd9ffbff4e8efe6",
+      "size_bytes": 739,
+      "sha256": "408d4a55b9bacd2acb6d5915028c87f8da14fa06fc856c3a7f43a358e4411a13",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "M15-PROJECT-ISOLATION-VALIDATION.md",
-      "size_bytes": 823,
-      "sha256": "4e432ff70da54a98dfec7332bea97bbc2a753d024e3b0c172c746abe084159f7",
+      "size_bytes": 806,
+      "sha256": "0adf9e2f6add0867c90959893c754673f88401a93606feb43932f0a9884ceb57",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "M15-REAL-DEVELOPMENT-WORKFLOW.md",
-      "size_bytes": 2615,
-      "sha256": "33a9e577a0ad5f8b7c5d5196735531dc26d8ac4dd2b0c46a36996de40c1afcad",
+      "size_bytes": 2554,
+      "sha256": "cdf8120400561eb9124bb8df8d6e7046f61337d6a322c1171b08451cb8ba9ce5",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "M15-SKILL-PROPOSAL-VALIDATION.md",
-      "size_bytes": 1129,
-      "sha256": "eee266d63a012f3d58c501abe90e91ba9cd60483c547f5e8a44848e51d73391a",
+      "size_bytes": 1109,
+      "sha256": "609a29b09f37de449a7480c5de76f785256599446391f7f9478f2d915a3711c0",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "M15-UPDATE-WORKFLOW-VALIDATION.md",
-      "size_bytes": 819,
-      "sha256": "81fce6e034de5f777f245d79408489b13e6747f95595ed411a3c98a95f82b5ab",
+      "size_bytes": 795,
+      "sha256": "4114c044d97a8fe1509a8e9f341abd52938d2f2113415f5f7a66fe1f8bf7b34c",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
@@ -984,20 +984,20 @@
     },
     {
       "path": "OLLAMA-INTEGRATION-SPEC.md",
-      "size_bytes": 2829,
-      "sha256": "30e0b472a5efa77e0b1101fbdfb84cac1ea6b47451f4698456c1c99481397cf0",
+      "size_bytes": 2761,
+      "sha256": "0cf693825e526df7a3ffb7abfedd76cab8d53bc1e887948605d24b2cc17f4ae1",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "package-lock.json",
-      "size_bytes": 2302,
-      "sha256": "7dee8d5556f857ede71d80e07a8b3df008e48ff9ff2177e4f5ea1aebb63d02cb",
+      "size_bytes": 2212,
+      "sha256": "f94601172949efe649f8b549d3af8f6af4d76d892a686b9d2a2d169d859a2a48",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "package.json",
-      "size_bytes": 1153,
-      "sha256": "21d21c7544761eb21f328e86e0bb0db12e503b43c7b9534add873b3888ba039e",
+      "size_bytes": 1122,
+      "sha256": "9fafc3ac776d2897d58b01c2b1d75db321f7dc7775766f1242f6d5ef3cb010be",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
@@ -1164,26 +1164,26 @@
     },
     {
       "path": "REAL-AGENT-KNOWLEDGE-DELIVERY-REPORT.md",
-      "size_bytes": 6372,
-      "sha256": "7ea56aa1e7baa451046914f04a7bf712cae0624f947963ce7a8431b47ee75611",
+      "size_bytes": 6314,
+      "sha256": "8518a78fed061565d600fc399b9211e0fd20a423e5406701b634d56f800aaa54",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "ROADMAP.md",
-      "size_bytes": 10122,
-      "sha256": "a0c02e82f66ead5fffe0814c40b2509cd5f528ba7827d04bc04013b4a7e1ff2c",
+      "size_bytes": 10012,
+      "sha256": "98880fe4924352e914a8b83567fbcc50d9cc0e8abf8bc2c69291960c3c9b451e",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "scripts/generate-release-integrity.mjs",
-      "size_bytes": 26157,
-      "sha256": "37c736810d10dd142a8098b4e70d975e0e953feb4ec1ba65026a363eb7413820",
+      "size_bytes": 26137,
+      "sha256": "3fc5435f5a99b4dec912d52f1819e2720423f7620ac75d6e5edb03f895bd5f8c",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "scripts/validate-agent-skill-discovery.mjs",
-      "size_bytes": 7092,
-      "sha256": "8dc5e11ef5b9acab6ff012f53e0f82bd1b4ec248f85d0bb3c4ef029b6095f41d",
+      "size_bytes": 6929,
+      "sha256": "4e0bf5a94689ec539256d519069b88f4ba17a1109e4c72ed883b5e97bae9262c",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
@@ -1194,332 +1194,332 @@
     },
     {
       "path": "SECURITY-AND-SAFETY-SPEC.md",
-      "size_bytes": 1735,
-      "sha256": "fbc563e171e79294e1384e28934737e7db87125e32c9efcfb05ccccb3ab46160",
+      "size_bytes": 1699,
+      "sha256": "4891231b80c665999db396940de8c467fc04f1f1c84919a8c1f2fdf6c3f1ebe0",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "SEMANTIC-RETRIEVAL-VALIDATION.md",
-      "size_bytes": 2540,
-      "sha256": "a49712dd2e23ce52615ebc93596af8b0eeea392128e1b0afadbfe2028163434a",
+      "size_bytes": 2514,
+      "sha256": "8b8ab879d6e6302e2b191743c03a44621198d6c094dda0afa0e94543c52477fb",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "skill-engine/GOVERNANCE.md",
-      "size_bytes": 12070,
-      "sha256": "ef13c439847c7960785e7406dff1661d088eb7fb92410c3cf95b4c49d083572c",
+      "size_bytes": 11974,
+      "sha256": "ece4fb473b6274d6f82a12459a94f04ffb5b8b22cce193394239cf2facc8a916",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/OWNER-TRUST-SECURITY-TEST-PLAN.md",
-      "size_bytes": 9433,
-      "sha256": "31ab86b4be9938839354662ee615e48acf76bac8f9c9d25f4d4d4a183e892643",
+      "size_bytes": 9385,
+      "sha256": "516d15d31f4b963869c4c0067942d9dd095f1f9eb541434f79670e319b407b60",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/package.json",
-      "size_bytes": 926,
-      "sha256": "b5bff3d8fa4b8475e19301d80a4b7bd722657062ed6538895e7194f19404065f",
+      "size_bytes": 909,
+      "sha256": "f718df36e266758f1b792967a7e1cac7505c361d76c0644bf91a82b2dc2fcfe7",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/README.md",
-      "size_bytes": 14242,
-      "sha256": "6eccad4838d5e5e0e7d26b0817ce27add47f558b3b18a0856d5b0ecb9b43e725",
+      "size_bytes": 14088,
+      "sha256": "345e5c11ca402aa015966838572140e20e8eca7d06f2b2d21f780cac83c46b8b",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/schema/approval-record.v1.schema.json",
-      "size_bytes": 1960,
-      "sha256": "6df1b7e6226ef6dde384ddc31e4f6c4d53666e4414e7eb4e8fda1d88a4814e64",
+      "size_bytes": 1911,
+      "sha256": "11099c07bd7c7a1eba7a1c08c9599826acca48f46ef18c19279eeed18c0d38b0",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/schema/approval-record.v2.schema.json",
-      "size_bytes": 2247,
-      "sha256": "6c3790e83bdd355075950eea0318b293aa91f8dbc5b42185f445ca1438a7ad09",
+      "size_bytes": 2192,
+      "sha256": "3f2e91d8d02dd1b1030d9f26096e2744aca3639fad40220270e233863735c546",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/schema/approval-request.v1.schema.json",
-      "size_bytes": 1672,
-      "sha256": "53c19a3aa78c9f97e8b095d4594394ac0ee4fa3eda2e6d51d4c52558e3c7f51a",
+      "size_bytes": 1631,
+      "sha256": "009b6eec5baae4bbbbbf4e0b61688acd8ab5e780cfc568e29b30f4ffd1101d2b",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/schema/governance-event.v1.schema.json",
-      "size_bytes": 1078,
-      "sha256": "6a621b5d2b8dc6544c81abc118ab7048c65665c478db074e7ff9fc0a2d0d88d5",
+      "size_bytes": 1049,
+      "sha256": "db842b103af779a23db848eaf5be4497d36bf0fd698bdfdfb5890c5dfe78d2fc",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/schema/owner-authorization-payload.v1.schema.json",
-      "size_bytes": 2176,
-      "sha256": "55fee072c60a24c77542e1407db2d71a6f294b1249628b0c7dcf93db870544f2",
+      "size_bytes": 2128,
+      "sha256": "7e9fbe9874f028ac989ca5a1a588b2100494d48e40d1a32f83e45475d8f3b875",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/schema/owner-trust-registry.v1.schema.json",
-      "size_bytes": 3578,
-      "sha256": "c5773955ab003c3bf9355340d80e9a7c3073d06941f59f345bda3d5bd0ec96e2",
+      "size_bytes": 3503,
+      "sha256": "79f1dec7af8f654dd30cc6000c7c26089c102d9db4080111676c59779bd34435",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/schema/release-manifest.v1.schema.json",
-      "size_bytes": 1728,
-      "sha256": "f3a31e938018e289caf56687f46fd40619bb5b6317e8e68caeedb09d09fc5cf7",
+      "size_bytes": 1685,
+      "sha256": "ab14def48fe09069e5399e37ea8acbc6cdd27a464ad37d23464b03a2309f3768",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/schema/skill-metadata.v1.schema.json",
-      "size_bytes": 4158,
-      "sha256": "f87c576a28caac5b4266641f3ebb82ed1bba215e99d6cc96e6071c4232a6029d",
+      "size_bytes": 4001,
+      "sha256": "e3e3ef1f016564b27703bd18c287da3bf4c11a543a94acb4c28dcea38414e036",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/src/cli.mjs",
-      "size_bytes": 3272,
-      "sha256": "67aeabb9041cb344820cc621293132711f12ece3b51ad7ae73a3537e9eb4e9fd",
+      "size_bytes": 3180,
+      "sha256": "73ce19c2de537d7f24155aff5c64584cba25de1e6bcdfecf52de0e8bac550865",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/src/copilot-adapter.mjs",
-      "size_bytes": 9522,
-      "sha256": "39f248411f142c291cd0d454875813c3907affd7f16b14bc94228ba10f627db4",
+      "size_bytes": 9253,
+      "sha256": "6e73059753b5307c2ca5cac47411288f73cd78576e4af5c2f074396ed3b199f3",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/src/governance-cli.mjs",
-      "size_bytes": 12896,
-      "sha256": "e3114ff8d3ebec2eab7ad32adba0b310d5ddf507c70c76cd9432765fc1ad06d7",
+      "size_bytes": 12560,
+      "sha256": "1616694448498d2390f40cf77202af1e803387bfb18b5ab193cf53cc04b86248",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/src/governance-store.mjs",
-      "size_bytes": 10245,
-      "sha256": "535d88ad1247e77d30e28487cdc8404901c09b9d332b50b033971859a94444df",
+      "size_bytes": 9981,
+      "sha256": "a46c595269ee33734522cea26391e297373d9264f198692ca9f65b312034c403",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/src/governance.mjs",
-      "size_bytes": 14644,
-      "sha256": "41c0df87d59d87dddbb76e19d20af593b6c12c74d025eafcbaa3b509131a9625",
+      "size_bytes": 14385,
+      "sha256": "ca79c223af223bf5dbda4262d90db8c7f8b60ecbe33049ff135e39d898bc5534",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/src/inventory.mjs",
-      "size_bytes": 23981,
-      "sha256": "72014b1d8975e10804cbc5987516051bb28505d02d34412dec141efba8f5091b",
+      "size_bytes": 23389,
+      "sha256": "0a0d5e14564d5e2956e9dccfcdd40e443f3068e29f9babfc8a00b5a0219d6537",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/src/key-custody.mjs",
-      "size_bytes": 1288,
-      "sha256": "400360f388fb65f624ff2dd8ab0a1207115fbf1be9e64cddd06f2048100a6ec5",
+      "size_bytes": 1262,
+      "sha256": "5a577126b33ecedef635f1753934defa6914477666d95f3e7748b0030f0b98cb",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/src/lifecycle.mjs",
-      "size_bytes": 14251,
-      "sha256": "5924c7faaa6c8a8e830ef159b7b8fb1b25528a740ebba177b1ccbb34213935bf",
+      "size_bytes": 13909,
+      "sha256": "c6681c1689195ae82c60dc6d2bd2ccf7c2f68e89e13829e8a60b8a43c287ea16",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/src/preview.mjs",
-      "size_bytes": 5280,
-      "sha256": "bcd6aac53ac2da0fb11297b684c2080cdf17941a58241d6ad9973f1cba7a0728",
+      "size_bytes": 5183,
+      "sha256": "4ada39b8160ec4118a9390ae0ba0eb8e8a1088b128d3a460ebdae896f08b4429",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/src/skill-package.mjs",
-      "size_bytes": 17576,
-      "sha256": "0c609d321d47a267c9f70f3dfc568d542add95711d73e05b530e43cc8581d9f3",
+      "size_bytes": 17334,
+      "sha256": "db0ada7d1ce5c48f7bf54789fb2fa15d1cc526ac7009e7a9395881315fd64df4",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/src/trust-bootstrap.mjs",
-      "size_bytes": 9891,
-      "sha256": "c3bdd1fe5134b86fad20f6035fddcc077db800e21d3dd9e5cad85cc3b7c0040d",
+      "size_bytes": 9648,
+      "sha256": "12f3cfc0ee9fb8a916d30e8fb85861888e55b6395f8d84ef9fd35861eec46cd4",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/src/trust-registry.mjs",
-      "size_bytes": 16269,
-      "sha256": "51edc1cfc09e7ca923cb62bd1731efa3f35d7487f1dd0a491596c291fb708952",
+      "size_bytes": 15893,
+      "sha256": "86901f06c077c1be58cc31d2f51cb83f1b304545341b87267d654136423d9967",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/src/trust-store.mjs",
-      "size_bytes": 940,
-      "sha256": "8c73cf5ea964cf454ab9d32c9f6f6c22643872d47e49effe2b79d8f61da90429",
+      "size_bytes": 913,
+      "sha256": "20bad0fa05913ebd28561c2b3e5f3bd082cfca0b67b7ad0382a9fc746ae3e578",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/src/trust-verification.mjs",
-      "size_bytes": 11177,
-      "sha256": "2143f69c2fc25acc5e407123bf1769626c79d292d85b721f808829cd7c37716e",
+      "size_bytes": 10937,
+      "sha256": "10e25daeef6985b02b55be53b25e68381bdda869c499e38bddf9d5814b2a40f2",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/src/windows-provider-prototype.mjs",
-      "size_bytes": 9700,
-      "sha256": "3d068fee45ccafa660279ca1e19f000ad115e5d11f43ae1fbffd92e05f7d192e",
+      "size_bytes": 9442,
+      "sha256": "abf5d4e332e176174cefde693c9698441d4e79b92244c69e2469b9e2177b86a6",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/test/fixtures/sample-skill/references/checklist.md",
-      "size_bytes": 148,
-      "sha256": "303438c79c6b2f972cac4783f87f5573ce3d0f0795642857aeeaeff5620f55a7",
+      "size_bytes": 143,
+      "sha256": "f6f88277122f76223cbd6b5e94ad038f8847c7a92dfff2416cf96e208854d269",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/test/fixtures/sample-skill/skill.json",
-      "size_bytes": 1077,
-      "sha256": "5fd80db6a7c0bee7be1f0dad0fba3a3ce96cc08bbbe0989c6edfbff95c86ae90",
+      "size_bytes": 1041,
+      "sha256": "b6756ffc599babfa362fd328fd4941f834538dbb497a564ebd649f9bd7358bae",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/test/fixtures/sample-skill/SKILL.md",
-      "size_bytes": 475,
-      "sha256": "3e8f544742294fc3fdef4d3c6cc8fcfcf9c1b5b72fb0be00288420d46cd19477",
+      "size_bytes": 462,
+      "sha256": "7559812310f3876db6eb939075dc0fc5d509c48ce8fada78ed66bd03885bf7c0",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/test/m12-security-validation.test.mjs",
-      "size_bytes": 27642,
-      "sha256": "d53b7a7831407065a3a730c0009fe10f9e6f794944a00a60879eab47cae73956",
+      "size_bytes": 26961,
+      "sha256": "56239c07374908cb259788d4a4f42108d4d5fa05c01708f5b653c841111166b6",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/test/m14-lifecycle.test.mjs",
-      "size_bytes": 6294,
-      "sha256": "9e207b8009a4f00780e900f54c1524aef72f851ffa4961102995c90d2aeb6b3e",
+      "size_bytes": 6150,
+      "sha256": "eeaeb4ccb8c091ec7a485bb81798c4c3477c4fb01868f952292758c1adb76e8a",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/test/m15-lifecycle.test.mjs",
-      "size_bytes": 4647,
-      "sha256": "12e7709f2c6ad2839674fe4dd3b40390c02fb7c41e079dc01c37cdd9dd13ada3",
+      "size_bytes": 4534,
+      "sha256": "8042b5b82cfb078548b1555727d0e539b3bae59327e9c3bf7f6bd757921d4eeb",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/test/m16-distribution.test.mjs",
-      "size_bytes": 1153,
-      "sha256": "c80c762684d94828017fa60e31b9def1458dee8990dd24f55791e20d18ae2c0e",
+      "size_bytes": 1132,
+      "sha256": "5143597d22e6b227dd7ef775d3ca813386fafb1e7db3faaabed4c35ee232d383",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/test/skill-engine.test.mjs",
-      "size_bytes": 48409,
-      "sha256": "1e8ff1e639a613eb0c77b88c5a82de801a1c4f40e9ff20f7b0cf69bb14c94d98",
+      "size_bytes": 47294,
+      "sha256": "5a29c7f3b9cde69e658c1dcda86a1f6baec8325575fb96515c6ce4dcac188bf6",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/test/trust-registry.test.mjs",
-      "size_bytes": 28915,
-      "sha256": "637b49fec5d72938497380825ee469342793090949de3fd2205e727ae91e7ca9",
+      "size_bytes": 28178,
+      "sha256": "8a366f411cc63a892fd0a2b9f4f79d37d94b51802f515840d4a0f64bd4fe0875",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "skill-engine/test/windows-provider-prototype.test.mjs",
-      "size_bytes": 8467,
-      "sha256": "8d2a2c69bf242ea904e0973cb6f3fb049f355a4c703c02b392419b3611bf8da0",
+      "size_bytes": 8261,
+      "sha256": "9a9f16fc218eabccb686dabd877e147dc3d2a944dccfe4dc4c6f32f0f165fcb7",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "TOKEN-EFFICIENCY-COMPARISON.md",
-      "size_bytes": 3759,
-      "sha256": "c11f79869eb3b23831fa9ea3fb1bc5204574f9f906638610da4ee79797cc6d98",
+      "size_bytes": 3713,
+      "sha256": "9b2d1d7abb3933f4723a2bebf3ab5dfb2c8f9211ba179611873325749e3591a2",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "UNIVERSAL-INSTALLER-AUDIT-REPORT.md",
-      "size_bytes": 9712,
-      "sha256": "9dd51d922c12268333877b90da5a33726dffb0ea3ed52bc4aac11a39a3222114",
+      "size_bytes": 9531,
+      "sha256": "29b436fe3318ab7537cacd3a6f964725913e3587d546d7c779a406a93819876f",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "UNIVERSAL-INSTALLER-ROADMAP.md",
-      "size_bytes": 3454,
-      "sha256": "a76063e3f56d265ca5d4de0e95ce5be7b5f5eba3067c07045ac5fa64b0a3b5f7",
+      "size_bytes": 3389,
+      "sha256": "d8243620a5d2365cebd5c41030c566940a757803634cf29893761b7ec43c735f",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION"
     },
     {
       "path": "universal-installer/package.json",
-      "size_bytes": 625,
-      "sha256": "a2daeb1996dcf1b50605f9d16b49f8de8f17738448cf0ab5ec463f6f8f4a2880",
+      "size_bytes": 611,
+      "sha256": "f17eaab8c096c25677d1500350906f57c2b02486a73528e2468c4239ccb72938",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "universal-installer/README.md",
-      "size_bytes": 4394,
-      "sha256": "6d9c1650892db2c30161357ac99a25f44953d28120adb9b57233a9ec2b53823f",
+      "size_bytes": 4328,
+      "sha256": "14cd11057033126a33b1c28bf57c23bc78e8e50805cc1eb3efe5a0fe32adc6e2",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "universal-installer/src/cli.mjs",
-      "size_bytes": 14365,
-      "sha256": "9d8cc9078be912328155b7a43e3ab9fd2594d76daa27c3ba4e3450b3a4140621",
+      "size_bytes": 14081,
+      "sha256": "018819c0a8d5fca4cb355b479fbe9666d260bbc6844d546dbfab325f07f833c3",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "universal-installer/src/discover-agents.mjs",
-      "size_bytes": 1401,
-      "sha256": "3be2070c39da38a03c54bfef9badc3e50b847c889c265a25c795834a1c74ab30",
+      "size_bytes": 1358,
+      "sha256": "55fc5696ccabac8ec3ba7fce32e66d68dd840ebdd5296cb348861c4cc0a731cc",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "universal-installer/src/knowledge-brain.mjs",
-      "size_bytes": 37963,
-      "sha256": "f220462e966fb3a62eeea1dfe713c06ebd3d17056ca55cdc3c3140951ff04075",
+      "size_bytes": 37157,
+      "sha256": "34ec34b077adb5fa308f15da201a85f3618fac221a822add638fbaf327b49f65",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "universal-installer/src/ollama-adapter.mjs",
-      "size_bytes": 8209,
-      "sha256": "e91b181931dce3b0049627f7d98ce118e67936cc1b4a2ac47a44a117035ecad2",
+      "size_bytes": 8003,
+      "sha256": "e86c99f9080384bccb28917235e3ca61a77f41ce711fc792c8f5fb05f9df3527",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "universal-installer/src/setup.mjs",
-      "size_bytes": 10233,
-      "sha256": "cc26e5157dd5a2bb414d83940bb9a481caf21b1e14ffe238acf98b096cce9885",
+      "size_bytes": 10032,
+      "sha256": "445b7f8aa3b66eb9004d65f118669261b44343c7178bf697d1c1b14826237121",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "universal-installer/src/sync.mjs",
-      "size_bytes": 6425,
-      "sha256": "8452c84fc63e26a2572e1abc88b0df5cb2f6a9d532cf328aba5ed3c692e3f1fe",
+      "size_bytes": 6304,
+      "sha256": "7e2f496c09abb03801f9c98ebd42c3d7223331cd4e35c849ec0948c3b046b462",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "universal-installer/src/verify-agents.mjs",
-      "size_bytes": 1493,
-      "sha256": "22df6b8b69568e38ed0df3ac4cb49ea61d158c8af0be5d64575d5d88ea752fe4",
+      "size_bytes": 1459,
+      "sha256": "c88ac6c3d0100032efd8e28b5a83d08ee4ec5958f013edfa3832eecdb00b4943",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "universal-installer/test/knowledge-brain.test.mjs",
-      "size_bytes": 17675,
-      "sha256": "47a101a67b16c3c861a15eee3e278f2bc2878b20451fc500c477868ab4e50c73",
+      "size_bytes": 17316,
+      "sha256": "bd9376a281b41a5c1685682565b0c880d5442d6bb508c54c91442921f4a70e3f",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "universal-installer/test/ollama-adapter.test.mjs",
-      "size_bytes": 7554,
-      "sha256": "8b32e698dd8e8e4b736a5d4a56c85bc52391b91b0e770cec5596a195e2ec30b0",
+      "size_bytes": 7364,
+      "sha256": "e3dc73a4dcaf3e4a8a21ed327a61c656dbacadbfce80dfe5775d6a89389417bd",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "universal-installer/test/setup.test.mjs",
-      "size_bytes": 12668,
-      "sha256": "ea757723637f00b4dcb6619c18b413e4c76ae749094d4a953118165fe21dad0b",
+      "size_bytes": 12435,
+      "sha256": "5ad17ffb94e4366599c56ec10e313356a143f1fabb5f821ed23f50ad1b42e8ef",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     },
     {
       "path": "UNIVERSAL-SKILLS-ENGINE-ARCHITECTURE.md",
-      "size_bytes": 35260,
-      "sha256": "40d5619ccf0f3693c88e75058d9e5201311ed4ec78fe0eeb6e95484644317511",
+      "size_bytes": 34946,
+      "sha256": "df6529264be14429c0d00b4c254cc96d88ebf86bbca1d4817a5e7f8b58f1f59c",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION"
     }
   ],

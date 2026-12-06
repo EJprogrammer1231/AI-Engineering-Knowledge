@@ -93,6 +93,12 @@ function hash(content) {
   return createHash("sha256").update(content).digest("hex");
 }
 
+function canonicalTextBytes(content) {
+  const text = content.toString("utf8");
+  const canonical = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+  return Buffer.from(canonical, "utf8");
+}
+
 function safePath(value) {
   if (typeof value !== "string" || !value || path.isAbsolute(value) || /^[A-Za-z]:/.test(value)) return false;
   return value.split(/[\\/]/).every((part) => part && part !== "." && part !== "..");
@@ -124,7 +130,7 @@ async function actualEntry(relativePath, classification) {
   const absolute = path.join(root, ...relativePath.split("/"));
   const info = await lstat(absolute);
   if (!info.isFile()) throw new Error(`Distribution entry is not a regular file: ${relativePath}`);
-  const content = await readFile(absolute);
+  const content = canonicalTextBytes(await readFile(absolute));
   return { path: relativePath, size_bytes: content.byteLength, sha256: hash(content), classification };
 }
 
@@ -203,9 +209,11 @@ async function updateInventory() {
     if (!classes.has(entry.classification)) throw new Error(`Unknown classification for ${file}: ${entry.classification}`);
     const absolute = path.join(root, ...file.split("/"));
     const info = await lstat(absolute);
-    entry.size_bytes = file === distributionPath || file === integrityPath ? null : info.size;
+    entry.size_bytes = file === distributionPath || file === integrityPath
+      ? null
+      : canonicalTextBytes(await readFile(absolute)).byteLength;
     entry.sha256 = distributable.has(entry.classification) && file !== distributionPath && file !== integrityPath
-      ? hash(await readFile(absolute))
+      ? hash(canonicalTextBytes(await readFile(absolute)))
       : null;
     manifest.files.push(entry);
   }

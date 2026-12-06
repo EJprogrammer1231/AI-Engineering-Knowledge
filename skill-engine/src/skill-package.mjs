@@ -9,6 +9,11 @@ export const repositoryRoot = path.resolve(skillEngineRoot, "..");
 export const metadataSchemaPath = path.join(skillEngineRoot, "schema", "skill-metadata.v1.schema.json");
 const ENGINE_METADATA_FILES = new Set(["skill.json", ".skill-engine-managed.json"]);
 
+export function canonicalTextBytes(content) {
+  const text = content.toString("utf8").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+  return Buffer.from(text, "utf8");
+}
+
 const STANDARD_FRONTMATTER_FIELDS = new Set([
   "name",
   "description",
@@ -307,7 +312,7 @@ export async function computeSkillContentHash(skillDirectory) {
   const hash = createHash("sha256");
   for (const file of files) {
     const name = Buffer.from(file.relativePath, "utf8");
-    const content = await readFile(file.absolutePath);
+    const content = canonicalTextBytes(await readFile(file.absolutePath));
     hash.update(String(name.byteLength));
     hash.update(":");
     hash.update(name);
