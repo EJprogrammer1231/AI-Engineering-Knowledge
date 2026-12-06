@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distributionPath = "06-audit/PUBLIC-DISTRIBUTION-MANIFEST-20261205.json";
 const integrityPath = "RELEASE-INTEGRITY-MANIFEST.json";
+const releaseEvidencePrefix = "12-archive/release-evidence/";
+const expectedReleaseEvidenceCount = 59;
 const textExtensions = new Set([".md", ".json", ".mjs", ".yml"]);
 const textFileNames = new Set([".gitignore", "LICENSE"]);
 const distributable = new Set([
@@ -129,6 +131,52 @@ async function listRegularFiles(directory, relative = "") {
   return found;
 }
 
+async function listReleaseEvidenceFiles(relativeDirectory = releaseEvidencePrefix.slice(0, -1)) {
+  const directory = path.join(root, ...relativeDirectory.split("/"));
+  const entries = await readdir(directory, { withFileTypes: true });
+  const files = [];
+  for (const entry of entries) {
+    const relativePath = `${relativeDirectory}/${entry.name}`;
+    const absolutePath = path.join(root, ...relativePath.split("/"));
+    const info = await lstat(absolutePath);
+    if (info.isDirectory()) files.push(...await listReleaseEvidenceFiles(relativePath));
+    else if (info.isFile()) files.push(relativePath);
+    else throw new Error(`Release-evidence entry must be a regular file or directory: ${relativePath}`);
+  }
+  return files;
+}
+
+function validateReleaseEvidenceInventory(manifest, files) {
+  const seenPaths = new Set();
+  const duplicatePaths = new Set();
+  for (const entry of manifest.files) {
+    if (seenPaths.has(entry.path)) duplicatePaths.add(entry.path);
+    seenPaths.add(entry.path);
+  }
+  if (duplicatePaths.size) {
+    throw new Error(`Duplicate distribution manifest paths: ${[...duplicatePaths].join(", ")}`);
+  }
+
+  const archiveEntries = manifest.files.filter((entry) => entry.path.startsWith(releaseEvidencePrefix));
+  if (archiveEntries.length !== expectedReleaseEvidenceCount) {
+    throw new Error(`Approved release-evidence inventory must contain exactly ${expectedReleaseEvidenceCount} entries, found ${archiveEntries.length}.`);
+  }
+  for (const entry of archiveEntries) {
+    if (entry.classification !== "NEEDS_OWNER_REVIEW") {
+      throw new Error(`Release-evidence entry must be classified NEEDS_OWNER_REVIEW: ${entry.path}`);
+    }
+  }
+
+  const expectedPaths = new Set(archiveEntries.map((entry) => entry.path));
+  const actualPaths = new Set(files);
+  const missing = [...expectedPaths].filter((file) => !actualPaths.has(file));
+  const unexpected = [...actualPaths].filter((file) => !expectedPaths.has(file));
+  if (missing.length || unexpected.length) {
+    throw new Error(`Release-evidence inventory mismatch (missing: ${missing.join(", ") || "none"}; unexpected: ${unexpected.join(", ") || "none"}).`);
+  }
+  return expectedPaths;
+}
+
 async function readJson(relativePath) {
   return JSON.parse(await readFile(path.join(root, ...relativePath.split("/")), "utf8"));
 }
@@ -149,10 +197,14 @@ async function actualEntry(relativePath, classification) {
 
 async function updateInventory() {
   const manifest = await readJson(distributionPath);
-  const previous = new Map(manifest.files.map((entry) => [entry.path, entry]));
   const paths = (await listRegularFiles(root)).sort();
+  const expectedReleaseEvidencePaths = validateReleaseEvidenceInventory(manifest, await listReleaseEvidenceFiles());
+  const previous = new Map(manifest.files.map((entry) => [entry.path, entry]));
   const current = new Set(paths);
-  const missing = [...previous.keys()].filter((file) => !current.has(file));
+  const migratableOwnerReviewRoot = (file) => expectedReleaseEvidencePaths.has(`${releaseEvidencePrefix}${file}`);
+  const missing = [...previous.keys()].filter((file) =>
+    !current.has(file) && !migratableOwnerReviewRoot(file)
+  );
   if (missing.length) throw new Error(`Manifest paths are missing from the candidate worktree: ${missing.join(", ")}`);
 
   manifest.files = [];
@@ -165,13 +217,20 @@ async function updateInventory() {
     const projectContextPrototype = file.startsWith("05-project-context/projects/");
     const privateMilestone = /^(?:M9|M10|M11|M12|M13)-.+\.md$/.test(file);
     const internalReleaseMilestone = /^(?:M16|M17|M18|M19|M20|M21|M22|M23|M24)-.+\.md$/.test(file);
+    const archivedReleaseEvidence = expectedReleaseEvidencePaths.has(file);
     const ownerTrustArchitecture = file === "OWNER-TRUST-ARCHITECTURE.md";
     const publicMilestone = /^(?:M14|M15|M16|M17)-.+\.md$/.test(file);
     const requiredEngine = file.startsWith("skill-engine/") || file.startsWith("skill-library/");
     const architectureDocumentation = file === "UNIVERSAL-SKILLS-ENGINE-ARCHITECTURE.md";
     const candidateSkill = file.startsWith(".agents/skills/") &&
       /^(?:project-evidence-documentation|web-color-system|web-content-clarity|web-responsive-design|web-typography)\//.test(file.slice(".agents/skills/".length));
-    if (update) {
+    if (archivedReleaseEvidence) {
+      entry = {
+        path: file,
+        classification: "NEEDS_OWNER_REVIEW",
+        rationale: "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload."
+      };
+    } else if (update) {
       entry = { path: file, classification: update[0], rationale: update[1] };
     } else if (addition) {
       entry = { path: file, classification: addition[0], rationale: addition[1] };
@@ -279,6 +338,7 @@ async function writeReleaseInventory(manifest) {
 async function checkInventory() {
   const manifest = await readJson(distributionPath);
   const release = await readJson(integrityPath);
+  validateReleaseEvidenceInventory(manifest, await listReleaseEvidenceFiles());
   if (manifest.file_count !== manifest.files.length) throw new Error("Distribution manifest file count is inconsistent.");
   for (const classification of classes) {
     const count = manifest.files.filter((entry) => entry.classification === classification).length;

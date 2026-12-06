@@ -56,11 +56,44 @@ async function findMarkdownFiles(relativeDirectory = "") {
   return files;
 }
 
+async function findArchivedFiles(relativeDirectory = "12-archive/release-evidence") {
+  const directory = path.join(root, relativeDirectory);
+  let entries;
+  try {
+    entries = await readdir(directory, { withFileTypes: true });
+  } catch (error) {
+    errors.push(`${relativeDirectory}: ${error.message}`);
+    return [];
+  }
+  const files = [];
+  for (const entry of entries) {
+    const child = path.posix.join(relativeDirectory, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...await findArchivedFiles(child));
+    } else if (entry.isFile()) {
+      files.push(child);
+    } else {
+      errors.push(`${child}: archived entries must be regular files or directories.`);
+    }
+  }
+  return files;
+}
+
 const manifest = await readJson("MANIFEST.json");
 const distributionManifest = manifest?.public_distribution_manifest
   ? await readJson(manifest.public_distribution_manifest)
   : null;
-const distributionClassByPath = new Map((distributionManifest?.files || []).map((entry) => [entry.path, entry.classification]));
+const distributionFiles = distributionManifest?.files || [];
+const seenDistributionPaths = new Set();
+const duplicateDistributionPaths = new Set();
+for (const entry of distributionFiles) {
+  if (seenDistributionPaths.has(entry.path)) duplicateDistributionPaths.add(entry.path);
+  seenDistributionPaths.add(entry.path);
+}
+if (duplicateDistributionPaths.size) {
+  errors.push(`PUBLIC-DISTRIBUTION-MANIFEST: duplicate file entries: ${[...duplicateDistributionPaths].join(", ")}.`);
+}
+const distributionClassByPath = new Map(distributionFiles.map((entry) => [entry.path, entry.classification]));
 const candidateSkillPaths = new Set(manifest?.candidate_agent_skills || []);
 const approvedCodexOnlySkillPaths = new Set(manifest?.approved_codex_only_agent_skills || []);
 const indexText = await readFile(path.join(root, "09-shared-knowledge/skill-index.md"), "utf8");
@@ -114,6 +147,48 @@ for (const sourcePath of markdownFiles) {
     const destination = path.posix.normalize(path.posix.join(path.posix.dirname(sourcePath), decoded));
     if (!await exists(destination) && distributionClassByPath.get(destination) !== "NEEDS_OWNER_REVIEW") {
       errors.push(`${sourcePath}: broken Markdown link ${target}.`);
+    }
+  }
+}
+
+const releaseEvidencePrefix = "12-archive/release-evidence/";
+const expectedReleaseEvidenceCount = 59;
+const archiveEntries = distributionFiles.filter((entry) => entry.path.startsWith(releaseEvidencePrefix));
+const expectedArchivePaths = new Set(archiveEntries.map((entry) => entry.path));
+if (archiveEntries.length !== expectedReleaseEvidenceCount) {
+  errors.push(`12-archive/release-evidence: expected exactly ${expectedReleaseEvidenceCount} unique manifest entries, found ${archiveEntries.length}.`);
+}
+for (const entry of archiveEntries) {
+  if (entry.classification !== "NEEDS_OWNER_REVIEW") {
+    errors.push(`${entry.path}: archived release evidence must remain classified NEEDS_OWNER_REVIEW.`);
+  }
+}
+const archivedFiles = await findArchivedFiles();
+const actualArchivePaths = new Set(archivedFiles);
+const missingArchivePaths = [...expectedArchivePaths].filter((file) => !actualArchivePaths.has(file));
+const unexpectedArchivePaths = [...actualArchivePaths].filter((file) => !expectedArchivePaths.has(file));
+if (missingArchivePaths.length || unexpectedArchivePaths.length) {
+  errors.push(`12-archive/release-evidence inventory mismatch (missing: ${missingArchivePaths.join(", ") || "none"}; unexpected: ${unexpectedArchivePaths.join(", ") || "none"}).`);
+}
+const archivedMarkdownFiles = archivedFiles.filter((file) => file.toLowerCase().endsWith(".md"));
+for (const sourcePath of archivedMarkdownFiles) {
+  const markdown = await readFile(path.join(root, sourcePath), "utf8");
+  for (const [, rawTarget] of markdown.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
+    const raw = rawTarget.trim();
+    const target = raw.startsWith("<") ? raw.slice(1, raw.indexOf(">")) : raw.split(/\s+/, 1)[0];
+    if (!target || /^(?:https?:|mailto:|tel:|data:)/i.test(target)) continue;
+    const withoutFragment = target.split("#", 1)[0].split("?", 1)[0];
+    if (!withoutFragment) continue;
+    let decoded;
+    try {
+      decoded = decodeURIComponent(withoutFragment);
+    } catch {
+      errors.push(`${sourcePath}: invalid percent-encoding in Markdown link ${target}.`);
+      continue;
+    }
+    const destination = path.posix.normalize(path.posix.join(path.posix.dirname(sourcePath), decoded));
+    if (!await exists(destination)) {
+      errors.push(`${sourcePath}: broken archived Markdown link ${target}.`);
     }
   }
 }

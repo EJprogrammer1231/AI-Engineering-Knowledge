@@ -58,7 +58,7 @@ Status values: `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED`, `PASSED`, `PASSED_WITH_D
 - Evidence: M17 verified installation and validation from an isolated dirty-candidate distribution snapshot; the current committed `main` still lacks the root `package.json`.
 - Owner decisions required: disposition of the proposed `read-only-change-review` sample; rights and provenance review; intended scope for optional and historical evidence; whether to include M18 review reports in a future source commit.
 - Authorization: `COMMIT_NOT_AUTHORIZED`. This milestone does not stage, commit, push, tag, or publish.
-- Reports: see `M18-END-TO-END-REPORT.md`, `M18-WORKTREE-CLASSIFICATION.md`, `M18-RELEASE-CANDIDATE-MANIFEST.md`, and `M18-EXCLUSION-MANIFEST.md`.
+- Reports: see `12-archive/release-evidence/M18-END-TO-END-REPORT.md`, `12-archive/release-evidence/M18-WORKTREE-CLASSIFICATION.md`, `12-archive/release-evidence/M18-RELEASE-CANDIDATE-MANIFEST.md`, and `12-archive/release-evidence/M18-EXCLUSION-MANIFEST.md`.
 
 ## M19 Release Manifest Finalization
 
@@ -69,7 +69,7 @@ Status values: `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED`, `PASSED`, `PASSED_WITH_D
 - Historical evidence: M16-M19 reports remain internal and are excluded from the public payload. M18 review-only reports are recommended to remain internal; exact source-commit scope still requires explicit owner authorization.
 - Limitation: validation used a temporary snapshot of the dirty candidate, not a clean Git clone. The committed `main` revision still lacks the root `package.json`.
 - Authorization: `COMMIT_NOT_AUTHORIZED`. No staging, commit, push, tag, release, or publication occurred.
-- Reports: see `M19-END-TO-END-REPORT.md`, `M19-FINAL-RELEASE-MANIFEST.md`, `M19-FINAL-EXCLUSION-MANIFEST.md`, and `M19-PRE-COMMIT-VALIDATION.md`.
+- Reports: see `12-archive/release-evidence/M19-END-TO-END-REPORT.md`, `12-archive/release-evidence/M19-FINAL-RELEASE-MANIFEST.md`, `12-archive/release-evidence/M19-FINAL-EXCLUSION-MANIFEST.md`, and `12-archive/release-evidence/M19-PRE-COMMIT-VALIDATION.md`.
 
 ## M20 Final Commit Scope Verification
 
@@ -90,7 +90,7 @@ Status values: `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED`, `PASSED`, `PASSED_WITH_D
 - Protected content: five approved skill instruction hashes and the approved-skill record hash match the M20 evidence.
 - Limitation: no clean-clone validation of the uncommitted candidate is claimed; live host integration and independent legal clearance remain separate.
 - Authorization: `COMMIT_NOT_AUTHORIZED`. No files are staged; no commit, push, tag, release, or publication occurred.
-- Reports: see `M21-END-TO-END-REPORT.md`, `M21-EXACT-STAGING-REVIEW.md`, `M21-RELEASE-SCOPE-RECONCILIATION.md`, `M21-PROTECTED-CONTENT-VERIFICATION.md`, `M21-COMMIT-AUTHORIZATION-REQUEST.md`, and `M21-POST-COMMIT-VALIDATION-PLAN.md`.
+- Reports: see `12-archive/release-evidence/M21-END-TO-END-REPORT.md`, `12-archive/release-evidence/M21-EXACT-STAGING-REVIEW.md`, `12-archive/release-evidence/M21-RELEASE-SCOPE-RECONCILIATION.md`, `12-archive/release-evidence/M21-PROTECTED-CONTENT-VERIFICATION.md`, `12-archive/release-evidence/M21-COMMIT-AUTHORIZATION-REQUEST.md`, and `12-archive/release-evidence/M21-POST-COMMIT-VALIDATION-PLAN.md`.
 
 ## M22 Public Release Content and Security Review
 
@@ -99,7 +99,7 @@ Status values: `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED`, `PASSED`, `PASSED_WITH_D
 - Evidence: all 116 paths exist and belong to approved public manifest classes; all six protected hashes match; knowledge validation and workspace syntax checks pass; no high-confidence secret exposure was found.
 - Limitation: `node scripts/generate-release-integrity.mjs --check` reports `ROADMAP.md` mismatched, so release inventory remediation remains required. Live host integration, clean-clone validation, independent legal clearance, and production trust implementation remain outside M22 evidence.
 - Authorization: `COMMIT_NOT_AUTHORIZED`. M22 is read-only with respect to Git, staging, commits, pushes, tags, releases, and publication.
-- Internal reports: see `M22-PUBLIC-CONTENT-REVIEW.md`, `M22-SECRET-AND-PRIVACY-REVIEW.md`, `M22-SKILL-AND-PROVENANCE-REVIEW.md`, `M22-DEPENDENCY-AND-INSTALLATION-REVIEW.md`, `M22-SECURITY-CLAIMS-REVIEW.md`, `M22-RELEASE-SCOPE-RECONCILIATION.md`, `M22-OWNER-DECISIONS-REQUIRED.md`, and `M22-END-TO-END-REPORT.md`.
+- Internal reports: see `12-archive/release-evidence/M22-PUBLIC-CONTENT-REVIEW.md`, `12-archive/release-evidence/M22-SECRET-AND-PRIVACY-REVIEW.md`, `12-archive/release-evidence/M22-SKILL-AND-PROVENANCE-REVIEW.md`, `12-archive/release-evidence/M22-DEPENDENCY-AND-INSTALLATION-REVIEW.md`, `12-archive/release-evidence/M22-SECURITY-CLAIMS-REVIEW.md`, `12-archive/release-evidence/M22-RELEASE-SCOPE-RECONCILIATION.md`, `12-archive/release-evidence/M22-OWNER-DECISIONS-REQUIRED.md`, and `12-archive/release-evidence/M22-END-TO-END-REPORT.md`.
 
 ## M23 v1.2.1 Release Candidate Implementation
 

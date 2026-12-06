@@ -4,9 +4,32 @@ AI-SKILLS is a provider-agnostic engineering knowledge base and set of local dev
 
 ## Distribution status
 
-This worktree is the unreleased `v1.2.1` release candidate. The existing `v1.2.0` release remains unchanged and published. Five additional Agent Skills retain `OWNER_APPROVAL_RESOLVED` status and are approved only for Codex-compatible Agent Skill discovery; they are not approved for GitHub Copilot discovery or as universally supported baseline skills. See the [Codex-only approval record](06-audit/APPROVED-CODEX-SKILLS-20261206.json), [distribution manifest](06-audit/PUBLIC-DISTRIBUTION-MANIFEST-20261205.json), and [fresh-copy validation report](06-audit/AI-SKILLS-DISTRIBUTION-VALIDATION-20261205.md).
+`v1.2.1` is published. The exact released tag commit is
+`30c37a94b1f76f5f0240442cd32c02032a526473` (`v1.2.1`, tag object
+`ead65afb8dec5b44000e4f4036b4bdab5a9dc76d`). The existing `v1.2.0`
+release remains unchanged and published.
 
-**Installation status:** the root package manifest and lockfile exist in this uncommitted candidate, but the current remote `main` and local committed HEAD (`4aabad73d690ba00c807f85aa42c94c84e1d4696`) do not contain them. A clone of that revision cannot install from the repository root yet. No commit or release has been created; do not treat candidate-worktree tests as clean-clone evidence.
+Current `main` is at `83bc5d30f0be21ad7356bc35881920695f7060c0` and
+contains post-release changes after `30c37a94b1f76f5f0240442cd32c02032a526473`.
+The seven-file post-release delta includes cross-platform integrity and
+Universal Installer changes. It is not part of the published `v1.2.1`
+release.
+
+The five additional Agent Skills retain `OWNER_APPROVAL_RESOLVED` status
+and are approved only for Codex-compatible Agent Skill discovery. They are
+not approved for GitHub Copilot discovery or as universally supported
+baseline skills. See the [Codex-only approval record](06-audit/APPROVED-CODEX-SKILLS-20261206.json),
+[distribution manifest](06-audit/PUBLIC-DISTRIBUTION-MANIFEST-20261205.json),
+and [fresh-copy validation report](06-audit/AI-SKILLS-DISTRIBUTION-VALIDATION-20261205.md).
+
+**Installation status:** the released tag commit and current `main` both
+contain the root `package.json` and `package-lock.json`. This worktree may
+contain additional post-release changes, so do not treat worktree tests or
+candidate-worktree results as clean-clone evidence for `v1.2.1`.
+
+Live GitHub Copilot or Codex discovery and invocation remain unverified.
+The repository configuration and integration guidance are not evidence of
+live host discovery or behavior.
 
 ## Requirements
 

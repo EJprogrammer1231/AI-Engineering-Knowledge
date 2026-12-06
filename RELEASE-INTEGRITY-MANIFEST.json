@@ -6,7 +6,7 @@
   "remote_verification": "not performed: gh authentication unavailable; remote main/tag observed by git ls-remote",
   "inventory_scope": "Regular files classified REQUIRED_PUBLIC_DISTRIBUTION, OPTIONAL_PUBLIC_DOCUMENTATION, or APPROVED_CODEX_COMPATIBLE_AGENTS_ONLY; excludes runtime, owner-review, secret/sensitive, MOPA, unrelated/unapproved files, .git/**, node_modules/**, and this inventory itself.",
   "file_count": 241,
-  "total_bytes": 1380516,
+  "total_bytes": 1390227,
   "self_hash_note": "This inventory does not hash itself. The file-level classification manifest omits its hash for the same non-recursive-integrity reason.",
   "skills": {
     "discovered_count": 7,
@@ -575,8 +575,8 @@
     },
     {
       "path": "06-audit/PUBLIC-DISTRIBUTION-MANIFEST-20261205.json",
-      "size_bytes": 145237,
-      "sha256": "f4199e7240a460332175004978acbfc156d3274a5f1cf98e52e694d2c51933ef",
+      "size_bytes": 147362,
+      "sha256": "35dba075c015a8b96c84d7b0d842a560e428d0de8aafd7c6afe046af2ed2a847",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
       "integrity_mode": "text-lf"
     },
@@ -1023,8 +1023,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 12734,
-      "sha256": "d36599081e0504a58429eb6bca196e3b1833e33687c1f71cb680ec64c9a4627c",
+      "size_bytes": 13220,
+      "sha256": "2216e3e42cb7d5591e25bbe18e4e8d85910f8d4dca24a6e35bc065566cdd673e",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1037,8 +1037,8 @@
     },
     {
       "path": "ROADMAP.md",
-      "size_bytes": 10012,
-      "sha256": "98880fe4924352e914a8b83567fbcc50d9cc0e8abf8bc2c69291960c3c9b451e",
+      "size_bytes": 10628,
+      "sha256": "18c555d51592beb7f9f0c2d7ca89d1f0c2e72b516e8e96bd573acd9eef42cda5",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
       "integrity_mode": "text-lf"
     },
@@ -1401,8 +1401,8 @@
     },
     {
       "path": "scripts/generate-release-integrity.mjs",
-      "size_bytes": 27121,
-      "sha256": "36929b384f64f2b8b411dbafd348aedbd550b2cdcfd7428142bbeaf6a91eb714",
+      "size_bytes": 30103,
+      "sha256": "49a014f4aff92b5c0ad155a106fa1cb6fc57c061fe9f22b446b2010acc9f0b8c",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1415,8 +1415,8 @@
     },
     {
       "path": "scripts/validate-knowledge.mjs",
-      "size_bytes": 9757,
-      "sha256": "2b5f067d17b02cc44b7e8a75b2e3d8546f2996df2b8c376153a5a21f9bf247e8",
+      "size_bytes": 13259,
+      "sha256": "ce4273f2662f6f06a953a0d303323b6787cfbf6a90bbca8c1fa77964befbd6e2",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },

@@ -1,0 +1,570 @@
+# M20 Exact Commit Preview
+
+## Authorization
+
+COMMIT_NOT_AUTHORIZED - this is a hypothetical path preview only. Nothing was staged.
+
+Proposed commit message: Prepare AI-Engineering-Knowledge v1.2.0 release candidate
+
+## Owner-confirmed full distribution scope
+
+- Included payload: **242 paths**, exactly enumerated in [M19-FINAL-RELEASE-MANIFEST.md](./M19-FINAL-RELEASE-MANIFEST.md). The stage preview below includes only currently changed/untracked paths within that set; unchanged payload files are not stage candidates.
+- Excluded set: **107 paths** (the 101 exact M19 exclusions plus six M20 internal reports). Exact paths follow.
+
+- .ai-skills-brain/embeddings.json
+- .ai-skills-brain/index.json
+- .ai-skills-brain/knowledge-graph.json
+- .ai-skills-brain/retrievals.jsonl
+- .knowledge-updater/index.json
+- 05-project-context/projects/m10-windows-provider-prototype/change-log.md
+- 05-project-context/projects/m10-windows-provider-prototype/implementation-plan.md
+- 05-project-context/projects/m10-windows-provider-prototype/README.md
+- 05-project-context/projects/m10-windows-provider-prototype/requirements-register.md
+- 06-audit/AI-SKILLS-AUDIT-20261205-080004.md
+- 06-audit/AI-SKILLS-BENCHMARK-RECOVERY-AND-BASELINE-20261205-2314.md
+- 06-audit/AI-SKILLS-RELIABILITY-AUDIT-20261205-081500.md
+- 06-audit/AI-SKILLS-RELIABILITY-INTEGRATION-VALIDATION-20261205-082000.md
+- 07-evaluation/real-agent-knowledge-delivery/A-codex-events.jsonl
+- 07-evaluation/real-agent-knowledge-delivery/A-last-message.md
+- 07-evaluation/real-agent-knowledge-delivery/A-no-retrieval/package.json
+- 07-evaluation/real-agent-knowledge-delivery/A-no-retrieval/README.md
+- 07-evaluation/real-agent-knowledge-delivery/A-no-retrieval/src/registration-validation.mjs
+- 07-evaluation/real-agent-knowledge-delivery/A-no-retrieval/test/registration-validation.test.mjs
+- 07-evaluation/real-agent-knowledge-delivery/B-brain-retrieval/package.json
+- 07-evaluation/real-agent-knowledge-delivery/B-brain-retrieval/README.md
+- 07-evaluation/real-agent-knowledge-delivery/B-brain-retrieval/src/registration-validation.mjs
+- 07-evaluation/real-agent-knowledge-delivery/B-brain-retrieval/test/registration-validation.test.mjs
+- 07-evaluation/real-agent-knowledge-delivery/seed/package.json
+- 07-evaluation/real-agent-knowledge-delivery/seed/README.md
+- 07-evaluation/real-agent-knowledge-delivery/seed/src/registration-validation.mjs
+- 07-evaluation/real-agent-knowledge-delivery/seed/test/registration-validation.test.mjs
+- AGENT-INTEGRATION-SPEC.md
+- CODEX-MCP-INTEGRATION-TEST.md
+- COPILOT-KNOWLEDGE-DELIVERY-VALIDATION.md
+- COPILOT-MCP-CONNECTION-REPAIR-REPORT.md
+- M10-PHASE1-INSPECTION.md
+- M10-PHASE2-CAPABILITY-FINDINGS.md
+- M10-PHASE3-VALIDATION.md
+- M11-CHECKPOINT-ARCHITECTURE-DECISION.md
+- M11-CNG-TPM-FINDINGS.md
+- M11-OWNER-AUTHENTICATION-DECISION.md
+- M11-PRODUCTION-PROVIDER-DECISION.md
+- M11-RECOVERY-ROTATION-PLAN.md
+- M11-SECURITY-GAP-MATRIX.md
+- M11-SECURITY-REVIEW.md
+- M12-ALGORITHM-AND-PLATFORM-DECISION.md
+- M12-CHECKPOINT-VALIDATION.md
+- M12-IMPLEMENTATION-ROADMAP.md
+- M12-OWNER-AUTHORIZATION-VALIDATION.md
+- M12-OWNER-SECURITY-DECISIONS.md
+- M12-RECOVERY-VALIDATION.md
+- M12-SECURITY-GAP-STATUS.md
+- M12-SECURITY-REVIEW.md
+- M13-CORE-ENGINE-PARALLEL-ROADMAP.md
+- M13-EXIT-CRITERIA.md
+- M13-IMPLEMENTATION-AUTHORIZATION-MATRIX.md
+- M13-OWNER-DECISION-REQUEST.md
+- M13-PROVIDER-IMPLEMENTATION-OPTIONS.md
+- M13-SECURITY-PREREQUISITES.md
+- M16-CLEAN-CLONE-VALIDATION.md
+- M16-DEPENDENCY-AND-INSTALLATION-AUDIT.md
+- M16-DEVELOPER-ONBOARDING.md
+- M16-DISTRIBUTION-INVENTORY.md
+- M16-END-TO-END-REPORT.md
+- M16-M10-INTEGRITY-BLOCKER-INVESTIGATION.md
+- M16-PUBLIC-RELEASE-SAFETY-AUDIT.md
+- M16-RELEASE-READINESS-MATRIX.md
+- M17-DEPENDENCY-AND-LOCKFILE-REPORT.md
+- M17-DEVELOPER-ONBOARDING-REVIEW.md
+- M17-DISTRIBUTION-COMPLETENESS-REPORT.md
+- M17-END-TO-END-REPORT.md
+- M17-PUBLIC-RELEASE-SAFETY-REPORT.md
+- M17-RELEASE-READINESS-MATRIX.md
+- M17-REPRODUCIBILITY-VALIDATION.md
+- M17-ROOT-PACKAGING-IMPLEMENTATION.md
+- M18-COMMIT-AUTHORIZATION-PLAN.md
+- M18-END-TO-END-REPORT.md
+- M18-EXCLUSION-MANIFEST.md
+- M18-PROTECTED-CONTENT-INTEGRITY.md
+- M18-RELEASE-CANDIDATE-MANIFEST.md
+- M18-RIGHTS-AND-PROVENANCE-REVIEW.md
+- M18-SKILL-SAMPLE-OWNER-REVIEW.md
+- M18-WORKTREE-CLASSIFICATION.md
+- M19-END-TO-END-REPORT.md
+- M19-FINAL-EXCLUSION-MANIFEST.md
+- M19-FINAL-RELEASE-MANIFEST.md
+- M19-HISTORICAL-EVIDENCE-CLASSIFICATION.md
+- M19-PRE-COMMIT-VALIDATION.md
+- M19-PROTECTED-CONTENT-INTEGRITY.md
+- M19-PUBLIC-PAYLOAD-VALIDATION.md
+- M19-ROOT-PACKAGING-REVIEW.md
+- M20-END-TO-END-REPORT.md
+- M20-EXACT-COMMIT-PREVIEW.md
+- M20-FINAL-SCOPE-RECONCILIATION.md
+- M20-PACKAGING-CONSISTENCY-REPORT.md
+- M20-POST-COMMIT-VALIDATION-PLAN.md
+- M20-PROTECTED-CONTENT-VERIFICATION.md
+- M9-IMPLEMENTATION-ROADMAP.md
+- M9-PRODUCTION-PROVIDER-EVALUATION.md
+- M9-PROVIDER-ARCHITECTURE.md
+- M9-THREAT-MODEL.md
+- OLLAMA-COMPATIBILITY-REPORT.md
+- OLLAMA-SETUP-GUIDE.md
+- OLLAMA-TEST-REPORT.md
+- OWNER-TRUST-ARCHITECTURE.md
+- skill-library/skills/read-only-change-review/skill.json
+- skill-library/skills/read-only-change-review/SKILL.md
+- universal-installer/.ai-skills-brain/embeddings.json
+- universal-installer/.ai-skills-brain/index.json
+- universal-installer/.ai-skills-brain/knowledge-graph.json
+- universal-installer/.ai-skills-brain/retrievals.jsonl
+
+## Exact hypothetical stage list
+
+**116 currently changed included paths** (status shown); this is the only proposed stage list, subject to separate explicit owner authorization.
+
+- .agents/skills/project-evidence-documentation/SKILL.md - Modified tracked ( M)
+- .agents/skills/web-color-system/SKILL.md - Modified tracked ( M)
+- .agents/skills/web-content-clarity/SKILL.md - Modified tracked ( M)
+- .agents/skills/web-responsive-design/SKILL.md - Modified tracked ( M)
+- .agents/skills/web-typography/SKILL.md - Modified tracked ( M)
+- .gitignore - Modified tracked ( M)
+- .mcp.json - Modified tracked ( M)
+- 04-agent-adapters/codex/README.md - Modified tracked ( M)
+- 04-agent-adapters/vscode-agents/knowledge-updater-integration.md - Modified tracked ( M)
+- 04-agent-adapters/vscode-agents/README.md - Modified tracked ( M)
+- 06-audit/AI-SKILLS-DISTRIBUTION-VALIDATION-20261205.md - Untracked (new) (??)
+- 06-audit/AI-SKILLS-PUBLIC-DISTRIBUTION-AUDIT-20261205.md - Untracked (new) (??)
+- 06-audit/AI-SKILLS-RETRIEVAL-IMPROVEMENT-AND-FINAL-VALIDATION-20261205-2248.md - Untracked (new) (??)
+- 06-audit/APPROVED-CODEX-SKILLS-20261206.json - Untracked (new) (??)
+- 06-audit/FRESH-CLONE-VALIDATION-PLAN-20261205.md - Untracked (new) (??)
+- 06-audit/PUBLIC-DISTRIBUTION-MANIFEST-20261205.json - Untracked (new) (??)
+- 07-evaluation/retrieval-benchmark-v1/dataset.json - Untracked (new) (??)
+- 07-evaluation/retrieval-benchmark-v1/results-20261205-final-snapshot.json - Untracked (new) (??)
+- 07-evaluation/retrieval-benchmark-v1/results.json - Untracked (new) (??)
+- 07-evaluation/retrieval-benchmark-v1/run.mjs - Untracked (new) (??)
+- 08-governance/changelog.md - Modified tracked ( M)
+- 09-shared-knowledge/skill-index.md - Modified tracked ( M)
+- ACCEPTANCE-CRITERIA.md - Untracked (new) (??)
+- docs/PRIVACY.md - Modified tracked ( M)
+- docs/PROVENANCE.md - Modified tracked ( M)
+- INSTALLATION-FLOW.md - Untracked (new) (??)
+- INSTALLER-ARCHITECTURE.md - Untracked (new) (??)
+- intelligence-engine/README.md - Untracked (new) (??)
+- knowledge-updater/package.json - Modified tracked ( M)
+- knowledge-updater/README.md - Untracked (new) (??)
+- knowledge-updater/src/mcp-server.mjs - Modified tracked ( M)
+- LOCAL-BRAIN-END-TO-END-ACCEPTANCE.md - Untracked (new) (??)
+- LOCAL-ENGINEERING-BRAIN-ARCHITECTURE.md - Untracked (new) (??)
+- LOCAL-ENGINEERING-BRAIN-BENCHMARK.md - Untracked (new) (??)
+- LOCAL-ENGINEERING-BRAIN-TEST-REPORT.md - Untracked (new) (??)
+- M14-COPILOT-INTEGRATION-VALIDATION.md - Untracked (new) (??)
+- M14-END-TO-END-WORKFLOW-REPORT.md - Untracked (new) (??)
+- M14-IMPLEMENTATION-GAPS.md - Untracked (new) (??)
+- M14-PROPOSAL-AND-GOVERNANCE-SIMULATION.md - Untracked (new) (??)
+- M14-ROLLBACK-VALIDATION.md - Untracked (new) (??)
+- M14-SECURITY-AND-PROVENANCE-REPORT.md - Untracked (new) (??)
+- M14-SKILL-DISCOVERY-VALIDATION.md - Untracked (new) (??)
+- M14-VERSION-UPDATE-VALIDATION.md - Untracked (new) (??)
+- M15-COPILOT-DISCOVERY-EVIDENCE.md - Untracked (new) (??)
+- M15-COPILOT-INVOCATION-RESULTS.md - Untracked (new) (??)
+- M15-END-TO-END-ACCEPTANCE-REPORT.md - Untracked (new) (??)
+- M15-ENVIRONMENT-CAPABILITY-AUDIT.md - Untracked (new) (??)
+- M15-IMPLEMENTATION-GAPS.md - Untracked (new) (??)
+- M15-PROJECT-ISOLATION-VALIDATION.md - Untracked (new) (??)
+- M15-REAL-DEVELOPMENT-WORKFLOW.md - Untracked (new) (??)
+- M15-SKILL-PROPOSAL-VALIDATION.md - Untracked (new) (??)
+- M15-UPDATE-WORKFLOW-VALIDATION.md - Untracked (new) (??)
+- MANIFEST.json - Modified tracked ( M)
+- OLLAMA-INTEGRATION-SPEC.md - Untracked (new) (??)
+- package-lock.json - Untracked (new) (??)
+- package.json - Untracked (new) (??)
+- project-bootstrap/README.md - Modified tracked ( M)
+- README.md - Modified tracked ( M)
+- REAL-AGENT-KNOWLEDGE-DELIVERY-REPORT.md - Untracked (new) (??)
+- RELEASE-INTEGRITY-MANIFEST.json - Modified tracked ( M)
+- ROADMAP.md - Modified tracked ( M)
+- scripts/generate-release-integrity.mjs - Untracked (new) (??)
+- scripts/validate-agent-skill-discovery.mjs - Untracked (new) (??)
+- scripts/validate-knowledge.mjs - Modified tracked ( M)
+- SECURITY-AND-SAFETY-SPEC.md - Untracked (new) (??)
+- SEMANTIC-RETRIEVAL-VALIDATION.md - Untracked (new) (??)
+- skill-engine/GOVERNANCE.md - Untracked (new) (??)
+- skill-engine/OWNER-TRUST-SECURITY-TEST-PLAN.md - Untracked (new) (??)
+- skill-engine/package.json - Untracked (new) (??)
+- skill-engine/README.md - Untracked (new) (??)
+- skill-engine/schema/approval-record.v1.schema.json - Untracked (new) (??)
+- skill-engine/schema/approval-record.v2.schema.json - Untracked (new) (??)
+- skill-engine/schema/approval-request.v1.schema.json - Untracked (new) (??)
+- skill-engine/schema/governance-event.v1.schema.json - Untracked (new) (??)
+- skill-engine/schema/owner-authorization-payload.v1.schema.json - Untracked (new) (??)
+- skill-engine/schema/owner-trust-registry.v1.schema.json - Untracked (new) (??)
+- skill-engine/schema/release-manifest.v1.schema.json - Untracked (new) (??)
+- skill-engine/schema/skill-metadata.v1.schema.json - Untracked (new) (??)
+- skill-engine/src/cli.mjs - Untracked (new) (??)
+- skill-engine/src/copilot-adapter.mjs - Untracked (new) (??)
+- skill-engine/src/governance-cli.mjs - Untracked (new) (??)
+- skill-engine/src/governance-store.mjs - Untracked (new) (??)
+- skill-engine/src/governance.mjs - Untracked (new) (??)
+- skill-engine/src/inventory.mjs - Untracked (new) (??)
+- skill-engine/src/key-custody.mjs - Untracked (new) (??)
+- skill-engine/src/lifecycle.mjs - Untracked (new) (??)
+- skill-engine/src/preview.mjs - Untracked (new) (??)
+- skill-engine/src/skill-package.mjs - Untracked (new) (??)
+- skill-engine/src/trust-bootstrap.mjs - Untracked (new) (??)
+- skill-engine/src/trust-registry.mjs - Untracked (new) (??)
+- skill-engine/src/trust-store.mjs - Untracked (new) (??)
+- skill-engine/src/trust-verification.mjs - Untracked (new) (??)
+- skill-engine/src/windows-provider-prototype.mjs - Untracked (new) (??)
+- skill-engine/test/fixtures/sample-skill/references/checklist.md - Untracked (new) (??)
+- skill-engine/test/fixtures/sample-skill/skill.json - Untracked (new) (??)
+- skill-engine/test/fixtures/sample-skill/SKILL.md - Untracked (new) (??)
+- skill-engine/test/m12-security-validation.test.mjs - Untracked (new) (??)
+- skill-engine/test/m14-lifecycle.test.mjs - Untracked (new) (??)
+- skill-engine/test/m15-lifecycle.test.mjs - Untracked (new) (??)
+- skill-engine/test/m16-distribution.test.mjs - Untracked (new) (??)
+- skill-engine/test/skill-engine.test.mjs - Untracked (new) (??)
+- skill-engine/test/trust-registry.test.mjs - Untracked (new) (??)
+- skill-engine/test/windows-provider-prototype.test.mjs - Untracked (new) (??)
+- TOKEN-EFFICIENCY-COMPARISON.md - Untracked (new) (??)
+- UNIVERSAL-INSTALLER-AUDIT-REPORT.md - Untracked (new) (??)
+- UNIVERSAL-INSTALLER-ROADMAP.md - Untracked (new) (??)
+- universal-installer/package.json - Modified tracked ( M)
+- universal-installer/README.md - Modified tracked ( M)
+- universal-installer/src/cli.mjs - Modified tracked ( M)
+- universal-installer/src/knowledge-brain.mjs - Untracked (new) (??)
+- universal-installer/src/ollama-adapter.mjs - Untracked (new) (??)
+- universal-installer/src/setup.mjs - Modified tracked ( M)
+- universal-installer/test/knowledge-brain.test.mjs - Untracked (new) (??)
+- universal-installer/test/ollama-adapter.test.mjs - Untracked (new) (??)
+- universal-installer/test/setup.test.mjs - Modified tracked ( M)
+- UNIVERSAL-SKILLS-ENGINE-ARCHITECTURE.md - Untracked (new) (??)
+
+## Current worktree paths by Git status
+
+Observed after adding the six M20 reports: 214 changed paths; 27 modified tracked; 187 untracked; 0 staged; 0 deleted/renamed.
+
+### Modified tracked paths (27)
+
+- .agents/skills/project-evidence-documentation/SKILL.md - Modified tracked ( M)
+- .agents/skills/web-color-system/SKILL.md - Modified tracked ( M)
+- .agents/skills/web-content-clarity/SKILL.md - Modified tracked ( M)
+- .agents/skills/web-responsive-design/SKILL.md - Modified tracked ( M)
+- .agents/skills/web-typography/SKILL.md - Modified tracked ( M)
+- .gitignore - Modified tracked ( M)
+- .mcp.json - Modified tracked ( M)
+- 04-agent-adapters/codex/README.md - Modified tracked ( M)
+- 04-agent-adapters/vscode-agents/knowledge-updater-integration.md - Modified tracked ( M)
+- 04-agent-adapters/vscode-agents/README.md - Modified tracked ( M)
+- 08-governance/changelog.md - Modified tracked ( M)
+- 09-shared-knowledge/skill-index.md - Modified tracked ( M)
+- docs/PRIVACY.md - Modified tracked ( M)
+- docs/PROVENANCE.md - Modified tracked ( M)
+- knowledge-updater/package.json - Modified tracked ( M)
+- knowledge-updater/src/mcp-server.mjs - Modified tracked ( M)
+- MANIFEST.json - Modified tracked ( M)
+- project-bootstrap/README.md - Modified tracked ( M)
+- README.md - Modified tracked ( M)
+- RELEASE-INTEGRITY-MANIFEST.json - Modified tracked ( M)
+- ROADMAP.md - Modified tracked ( M)
+- scripts/validate-knowledge.mjs - Modified tracked ( M)
+- universal-installer/package.json - Modified tracked ( M)
+- universal-installer/README.md - Modified tracked ( M)
+- universal-installer/src/cli.mjs - Modified tracked ( M)
+- universal-installer/src/setup.mjs - Modified tracked ( M)
+- universal-installer/test/setup.test.mjs - Modified tracked ( M)
+
+### New untracked paths (187)
+
+- 05-project-context/projects/m10-windows-provider-prototype/change-log.md - Untracked (new) (??)
+- 05-project-context/projects/m10-windows-provider-prototype/implementation-plan.md - Untracked (new) (??)
+- 05-project-context/projects/m10-windows-provider-prototype/README.md - Untracked (new) (??)
+- 05-project-context/projects/m10-windows-provider-prototype/requirements-register.md - Untracked (new) (??)
+- 06-audit/AI-SKILLS-AUDIT-20261205-080004.md - Untracked (new) (??)
+- 06-audit/AI-SKILLS-BENCHMARK-RECOVERY-AND-BASELINE-20261205-2314.md - Untracked (new) (??)
+- 06-audit/AI-SKILLS-DISTRIBUTION-VALIDATION-20261205.md - Untracked (new) (??)
+- 06-audit/AI-SKILLS-PUBLIC-DISTRIBUTION-AUDIT-20261205.md - Untracked (new) (??)
+- 06-audit/AI-SKILLS-RELIABILITY-AUDIT-20261205-081500.md - Untracked (new) (??)
+- 06-audit/AI-SKILLS-RELIABILITY-INTEGRATION-VALIDATION-20261205-082000.md - Untracked (new) (??)
+- 06-audit/AI-SKILLS-RETRIEVAL-IMPROVEMENT-AND-FINAL-VALIDATION-20261205-2248.md - Untracked (new) (??)
+- 06-audit/APPROVED-CODEX-SKILLS-20261206.json - Untracked (new) (??)
+- 06-audit/FRESH-CLONE-VALIDATION-PLAN-20261205.md - Untracked (new) (??)
+- 06-audit/PUBLIC-DISTRIBUTION-MANIFEST-20261205.json - Untracked (new) (??)
+- 07-evaluation/real-agent-knowledge-delivery/A-codex-events.jsonl - Untracked (new) (??)
+- 07-evaluation/real-agent-knowledge-delivery/A-last-message.md - Untracked (new) (??)
+- 07-evaluation/real-agent-knowledge-delivery/A-no-retrieval/package.json - Untracked (new) (??)
+- 07-evaluation/real-agent-knowledge-delivery/A-no-retrieval/README.md - Untracked (new) (??)
+- 07-evaluation/real-agent-knowledge-delivery/A-no-retrieval/src/registration-validation.mjs - Untracked (new) (??)
+- 07-evaluation/real-agent-knowledge-delivery/A-no-retrieval/test/registration-validation.test.mjs - Untracked (new) (??)
+- 07-evaluation/real-agent-knowledge-delivery/B-brain-retrieval/package.json - Untracked (new) (??)
+- 07-evaluation/real-agent-knowledge-delivery/B-brain-retrieval/README.md - Untracked (new) (??)
+- 07-evaluation/real-agent-knowledge-delivery/B-brain-retrieval/src/registration-validation.mjs - Untracked (new) (??)
+- 07-evaluation/real-agent-knowledge-delivery/B-brain-retrieval/test/registration-validation.test.mjs - Untracked (new) (??)
+- 07-evaluation/real-agent-knowledge-delivery/seed/package.json - Untracked (new) (??)
+- 07-evaluation/real-agent-knowledge-delivery/seed/README.md - Untracked (new) (??)
+- 07-evaluation/real-agent-knowledge-delivery/seed/src/registration-validation.mjs - Untracked (new) (??)
+- 07-evaluation/real-agent-knowledge-delivery/seed/test/registration-validation.test.mjs - Untracked (new) (??)
+- 07-evaluation/retrieval-benchmark-v1/dataset.json - Untracked (new) (??)
+- 07-evaluation/retrieval-benchmark-v1/results-20261205-final-snapshot.json - Untracked (new) (??)
+- 07-evaluation/retrieval-benchmark-v1/results.json - Untracked (new) (??)
+- 07-evaluation/retrieval-benchmark-v1/run.mjs - Untracked (new) (??)
+- ACCEPTANCE-CRITERIA.md - Untracked (new) (??)
+- AGENT-INTEGRATION-SPEC.md - Untracked (new) (??)
+- CODEX-MCP-INTEGRATION-TEST.md - Untracked (new) (??)
+- COPILOT-KNOWLEDGE-DELIVERY-VALIDATION.md - Untracked (new) (??)
+- COPILOT-MCP-CONNECTION-REPAIR-REPORT.md - Untracked (new) (??)
+- INSTALLATION-FLOW.md - Untracked (new) (??)
+- INSTALLER-ARCHITECTURE.md - Untracked (new) (??)
+- intelligence-engine/README.md - Untracked (new) (??)
+- knowledge-updater/README.md - Untracked (new) (??)
+- LOCAL-BRAIN-END-TO-END-ACCEPTANCE.md - Untracked (new) (??)
+- LOCAL-ENGINEERING-BRAIN-ARCHITECTURE.md - Untracked (new) (??)
+- LOCAL-ENGINEERING-BRAIN-BENCHMARK.md - Untracked (new) (??)
+- LOCAL-ENGINEERING-BRAIN-TEST-REPORT.md - Untracked (new) (??)
+- M10-PHASE1-INSPECTION.md - Untracked (new) (??)
+- M10-PHASE2-CAPABILITY-FINDINGS.md - Untracked (new) (??)
+- M10-PHASE3-VALIDATION.md - Untracked (new) (??)
+- M11-CHECKPOINT-ARCHITECTURE-DECISION.md - Untracked (new) (??)
+- M11-CNG-TPM-FINDINGS.md - Untracked (new) (??)
+- M11-OWNER-AUTHENTICATION-DECISION.md - Untracked (new) (??)
+- M11-PRODUCTION-PROVIDER-DECISION.md - Untracked (new) (??)
+- M11-RECOVERY-ROTATION-PLAN.md - Untracked (new) (??)
+- M11-SECURITY-GAP-MATRIX.md - Untracked (new) (??)
+- M11-SECURITY-REVIEW.md - Untracked (new) (??)
+- M12-ALGORITHM-AND-PLATFORM-DECISION.md - Untracked (new) (??)
+- M12-CHECKPOINT-VALIDATION.md - Untracked (new) (??)
+- M12-IMPLEMENTATION-ROADMAP.md - Untracked (new) (??)
+- M12-OWNER-AUTHORIZATION-VALIDATION.md - Untracked (new) (??)
+- M12-OWNER-SECURITY-DECISIONS.md - Untracked (new) (??)
+- M12-RECOVERY-VALIDATION.md - Untracked (new) (??)
+- M12-SECURITY-GAP-STATUS.md - Untracked (new) (??)
+- M12-SECURITY-REVIEW.md - Untracked (new) (??)
+- M13-CORE-ENGINE-PARALLEL-ROADMAP.md - Untracked (new) (??)
+- M13-EXIT-CRITERIA.md - Untracked (new) (??)
+- M13-IMPLEMENTATION-AUTHORIZATION-MATRIX.md - Untracked (new) (??)
+- M13-OWNER-DECISION-REQUEST.md - Untracked (new) (??)
+- M13-PROVIDER-IMPLEMENTATION-OPTIONS.md - Untracked (new) (??)
+- M13-SECURITY-PREREQUISITES.md - Untracked (new) (??)
+- M14-COPILOT-INTEGRATION-VALIDATION.md - Untracked (new) (??)
+- M14-END-TO-END-WORKFLOW-REPORT.md - Untracked (new) (??)
+- M14-IMPLEMENTATION-GAPS.md - Untracked (new) (??)
+- M14-PROPOSAL-AND-GOVERNANCE-SIMULATION.md - Untracked (new) (??)
+- M14-ROLLBACK-VALIDATION.md - Untracked (new) (??)
+- M14-SECURITY-AND-PROVENANCE-REPORT.md - Untracked (new) (??)
+- M14-SKILL-DISCOVERY-VALIDATION.md - Untracked (new) (??)
+- M14-VERSION-UPDATE-VALIDATION.md - Untracked (new) (??)
+- M15-COPILOT-DISCOVERY-EVIDENCE.md - Untracked (new) (??)
+- M15-COPILOT-INVOCATION-RESULTS.md - Untracked (new) (??)
+- M15-END-TO-END-ACCEPTANCE-REPORT.md - Untracked (new) (??)
+- M15-ENVIRONMENT-CAPABILITY-AUDIT.md - Untracked (new) (??)
+- M15-IMPLEMENTATION-GAPS.md - Untracked (new) (??)
+- M15-PROJECT-ISOLATION-VALIDATION.md - Untracked (new) (??)
+- M15-REAL-DEVELOPMENT-WORKFLOW.md - Untracked (new) (??)
+- M15-SKILL-PROPOSAL-VALIDATION.md - Untracked (new) (??)
+- M15-UPDATE-WORKFLOW-VALIDATION.md - Untracked (new) (??)
+- M16-CLEAN-CLONE-VALIDATION.md - Untracked (new) (??)
+- M16-DEPENDENCY-AND-INSTALLATION-AUDIT.md - Untracked (new) (??)
+- M16-DEVELOPER-ONBOARDING.md - Untracked (new) (??)
+- M16-DISTRIBUTION-INVENTORY.md - Untracked (new) (??)
+- M16-END-TO-END-REPORT.md - Untracked (new) (??)
+- M16-M10-INTEGRITY-BLOCKER-INVESTIGATION.md - Untracked (new) (??)
+- M16-PUBLIC-RELEASE-SAFETY-AUDIT.md - Untracked (new) (??)
+- M16-RELEASE-READINESS-MATRIX.md - Untracked (new) (??)
+- M17-DEPENDENCY-AND-LOCKFILE-REPORT.md - Untracked (new) (??)
+- M17-DEVELOPER-ONBOARDING-REVIEW.md - Untracked (new) (??)
+- M17-DISTRIBUTION-COMPLETENESS-REPORT.md - Untracked (new) (??)
+- M17-END-TO-END-REPORT.md - Untracked (new) (??)
+- M17-PUBLIC-RELEASE-SAFETY-REPORT.md - Untracked (new) (??)
+- M17-RELEASE-READINESS-MATRIX.md - Untracked (new) (??)
+- M17-REPRODUCIBILITY-VALIDATION.md - Untracked (new) (??)
+- M17-ROOT-PACKAGING-IMPLEMENTATION.md - Untracked (new) (??)
+- M18-COMMIT-AUTHORIZATION-PLAN.md - Untracked (new) (??)
+- M18-END-TO-END-REPORT.md - Untracked (new) (??)
+- M18-EXCLUSION-MANIFEST.md - Untracked (new) (??)
+- M18-PROTECTED-CONTENT-INTEGRITY.md - Untracked (new) (??)
+- M18-RELEASE-CANDIDATE-MANIFEST.md - Untracked (new) (??)
+- M18-RIGHTS-AND-PROVENANCE-REVIEW.md - Untracked (new) (??)
+- M18-SKILL-SAMPLE-OWNER-REVIEW.md - Untracked (new) (??)
+- M18-WORKTREE-CLASSIFICATION.md - Untracked (new) (??)
+- M19-END-TO-END-REPORT.md - Untracked (new) (??)
+- M19-FINAL-EXCLUSION-MANIFEST.md - Untracked (new) (??)
+- M19-FINAL-RELEASE-MANIFEST.md - Untracked (new) (??)
+- M19-HISTORICAL-EVIDENCE-CLASSIFICATION.md - Untracked (new) (??)
+- M19-PRE-COMMIT-VALIDATION.md - Untracked (new) (??)
+- M19-PROTECTED-CONTENT-INTEGRITY.md - Untracked (new) (??)
+- M19-PUBLIC-PAYLOAD-VALIDATION.md - Untracked (new) (??)
+- M19-ROOT-PACKAGING-REVIEW.md - Untracked (new) (??)
+- M20-END-TO-END-REPORT.md - Untracked (new) (??)
+- M20-EXACT-COMMIT-PREVIEW.md - Untracked (new) (??)
+- M20-FINAL-SCOPE-RECONCILIATION.md - Untracked (new) (??)
+- M20-PACKAGING-CONSISTENCY-REPORT.md - Untracked (new) (??)
+- M20-POST-COMMIT-VALIDATION-PLAN.md - Untracked (new) (??)
+- M20-PROTECTED-CONTENT-VERIFICATION.md - Untracked (new) (??)
+- M9-IMPLEMENTATION-ROADMAP.md - Untracked (new) (??)
+- M9-PRODUCTION-PROVIDER-EVALUATION.md - Untracked (new) (??)
+- M9-PROVIDER-ARCHITECTURE.md - Untracked (new) (??)
+- M9-THREAT-MODEL.md - Untracked (new) (??)
+- OLLAMA-COMPATIBILITY-REPORT.md - Untracked (new) (??)
+- OLLAMA-INTEGRATION-SPEC.md - Untracked (new) (??)
+- OLLAMA-SETUP-GUIDE.md - Untracked (new) (??)
+- OLLAMA-TEST-REPORT.md - Untracked (new) (??)
+- OWNER-TRUST-ARCHITECTURE.md - Untracked (new) (??)
+- package-lock.json - Untracked (new) (??)
+- package.json - Untracked (new) (??)
+- REAL-AGENT-KNOWLEDGE-DELIVERY-REPORT.md - Untracked (new) (??)
+- scripts/generate-release-integrity.mjs - Untracked (new) (??)
+- scripts/validate-agent-skill-discovery.mjs - Untracked (new) (??)
+- SECURITY-AND-SAFETY-SPEC.md - Untracked (new) (??)
+- SEMANTIC-RETRIEVAL-VALIDATION.md - Untracked (new) (??)
+- skill-engine/GOVERNANCE.md - Untracked (new) (??)
+- skill-engine/OWNER-TRUST-SECURITY-TEST-PLAN.md - Untracked (new) (??)
+- skill-engine/package.json - Untracked (new) (??)
+- skill-engine/README.md - Untracked (new) (??)
+- skill-engine/schema/approval-record.v1.schema.json - Untracked (new) (??)
+- skill-engine/schema/approval-record.v2.schema.json - Untracked (new) (??)
+- skill-engine/schema/approval-request.v1.schema.json - Untracked (new) (??)
+- skill-engine/schema/governance-event.v1.schema.json - Untracked (new) (??)
+- skill-engine/schema/owner-authorization-payload.v1.schema.json - Untracked (new) (??)
+- skill-engine/schema/owner-trust-registry.v1.schema.json - Untracked (new) (??)
+- skill-engine/schema/release-manifest.v1.schema.json - Untracked (new) (??)
+- skill-engine/schema/skill-metadata.v1.schema.json - Untracked (new) (??)
+- skill-engine/src/cli.mjs - Untracked (new) (??)
+- skill-engine/src/copilot-adapter.mjs - Untracked (new) (??)
+- skill-engine/src/governance-cli.mjs - Untracked (new) (??)
+- skill-engine/src/governance-store.mjs - Untracked (new) (??)
+- skill-engine/src/governance.mjs - Untracked (new) (??)
+- skill-engine/src/inventory.mjs - Untracked (new) (??)
+- skill-engine/src/key-custody.mjs - Untracked (new) (??)
+- skill-engine/src/lifecycle.mjs - Untracked (new) (??)
+- skill-engine/src/preview.mjs - Untracked (new) (??)
+- skill-engine/src/skill-package.mjs - Untracked (new) (??)
+- skill-engine/src/trust-bootstrap.mjs - Untracked (new) (??)
+- skill-engine/src/trust-registry.mjs - Untracked (new) (??)
+- skill-engine/src/trust-store.mjs - Untracked (new) (??)
+- skill-engine/src/trust-verification.mjs - Untracked (new) (??)
+- skill-engine/src/windows-provider-prototype.mjs - Untracked (new) (??)
+- skill-engine/test/fixtures/sample-skill/references/checklist.md - Untracked (new) (??)
+- skill-engine/test/fixtures/sample-skill/skill.json - Untracked (new) (??)
+- skill-engine/test/fixtures/sample-skill/SKILL.md - Untracked (new) (??)
+- skill-engine/test/m12-security-validation.test.mjs - Untracked (new) (??)
+- skill-engine/test/m14-lifecycle.test.mjs - Untracked (new) (??)
+- skill-engine/test/m15-lifecycle.test.mjs - Untracked (new) (??)
+- skill-engine/test/m16-distribution.test.mjs - Untracked (new) (??)
+- skill-engine/test/skill-engine.test.mjs - Untracked (new) (??)
+- skill-engine/test/trust-registry.test.mjs - Untracked (new) (??)
+- skill-engine/test/windows-provider-prototype.test.mjs - Untracked (new) (??)
+- skill-library/skills/read-only-change-review/skill.json - Untracked (new) (??)
+- skill-library/skills/read-only-change-review/SKILL.md - Untracked (new) (??)
+- TOKEN-EFFICIENCY-COMPARISON.md - Untracked (new) (??)
+- UNIVERSAL-INSTALLER-AUDIT-REPORT.md - Untracked (new) (??)
+- UNIVERSAL-INSTALLER-ROADMAP.md - Untracked (new) (??)
+- universal-installer/src/knowledge-brain.mjs - Untracked (new) (??)
+- universal-installer/src/ollama-adapter.mjs - Untracked (new) (??)
+- universal-installer/test/knowledge-brain.test.mjs - Untracked (new) (??)
+- universal-installer/test/ollama-adapter.test.mjs - Untracked (new) (??)
+- UNIVERSAL-SKILLS-ENGINE-ARCHITECTURE.md - Untracked (new) (??)
+
+## Changed paths excluded from stage preview (98)
+
+- 05-project-context/projects/m10-windows-provider-prototype/change-log.md - Untracked (new) (??)
+- 05-project-context/projects/m10-windows-provider-prototype/implementation-plan.md - Untracked (new) (??)
+- 05-project-context/projects/m10-windows-provider-prototype/README.md - Untracked (new) (??)
+- 05-project-context/projects/m10-windows-provider-prototype/requirements-register.md - Untracked (new) (??)
+- 06-audit/AI-SKILLS-AUDIT-20261205-080004.md - Untracked (new) (??)
+- 06-audit/AI-SKILLS-BENCHMARK-RECOVERY-AND-BASELINE-20261205-2314.md - Untracked (new) (??)
+- 06-audit/AI-SKILLS-RELIABILITY-AUDIT-20261205-081500.md - Untracked (new) (??)
+- 06-audit/AI-SKILLS-RELIABILITY-INTEGRATION-VALIDATION-20261205-082000.md - Untracked (new) (??)
+- 07-evaluation/real-agent-knowledge-delivery/A-codex-events.jsonl - Untracked (new) (??)
+- 07-evaluation/real-agent-knowledge-delivery/A-last-message.md - Untracked (new) (??)
+- 07-evaluation/real-agent-knowledge-delivery/A-no-retrieval/package.json - Untracked (new) (??)
+- 07-evaluation/real-agent-knowledge-delivery/A-no-retrieval/README.md - Untracked (new) (??)
+- 07-evaluation/real-agent-knowledge-delivery/A-no-retrieval/src/registration-validation.mjs - Untracked (new) (??)
+- 07-evaluation/real-agent-knowledge-delivery/A-no-retrieval/test/registration-validation.test.mjs - Untracked (new) (??)
+- 07-evaluation/real-agent-knowledge-delivery/B-brain-retrieval/package.json - Untracked (new) (??)
+- 07-evaluation/real-agent-knowledge-delivery/B-brain-retrieval/README.md - Untracked (new) (??)
+- 07-evaluation/real-agent-knowledge-delivery/B-brain-retrieval/src/registration-validation.mjs - Untracked (new) (??)
+- 07-evaluation/real-agent-knowledge-delivery/B-brain-retrieval/test/registration-validation.test.mjs - Untracked (new) (??)
+- 07-evaluation/real-agent-knowledge-delivery/seed/package.json - Untracked (new) (??)
+- 07-evaluation/real-agent-knowledge-delivery/seed/README.md - Untracked (new) (??)
+- 07-evaluation/real-agent-knowledge-delivery/seed/src/registration-validation.mjs - Untracked (new) (??)
+- 07-evaluation/real-agent-knowledge-delivery/seed/test/registration-validation.test.mjs - Untracked (new) (??)
+- AGENT-INTEGRATION-SPEC.md - Untracked (new) (??)
+- CODEX-MCP-INTEGRATION-TEST.md - Untracked (new) (??)
+- COPILOT-KNOWLEDGE-DELIVERY-VALIDATION.md - Untracked (new) (??)
+- COPILOT-MCP-CONNECTION-REPAIR-REPORT.md - Untracked (new) (??)
+- M10-PHASE1-INSPECTION.md - Untracked (new) (??)
+- M10-PHASE2-CAPABILITY-FINDINGS.md - Untracked (new) (??)
+- M10-PHASE3-VALIDATION.md - Untracked (new) (??)
+- M11-CHECKPOINT-ARCHITECTURE-DECISION.md - Untracked (new) (??)
+- M11-CNG-TPM-FINDINGS.md - Untracked (new) (??)
+- M11-OWNER-AUTHENTICATION-DECISION.md - Untracked (new) (??)
+- M11-PRODUCTION-PROVIDER-DECISION.md - Untracked (new) (??)
+- M11-RECOVERY-ROTATION-PLAN.md - Untracked (new) (??)
+- M11-SECURITY-GAP-MATRIX.md - Untracked (new) (??)
+- M11-SECURITY-REVIEW.md - Untracked (new) (??)
+- M12-ALGORITHM-AND-PLATFORM-DECISION.md - Untracked (new) (??)
+- M12-CHECKPOINT-VALIDATION.md - Untracked (new) (??)
+- M12-IMPLEMENTATION-ROADMAP.md - Untracked (new) (??)
+- M12-OWNER-AUTHORIZATION-VALIDATION.md - Untracked (new) (??)
+- M12-OWNER-SECURITY-DECISIONS.md - Untracked (new) (??)
+- M12-RECOVERY-VALIDATION.md - Untracked (new) (??)
+- M12-SECURITY-GAP-STATUS.md - Untracked (new) (??)
+- M12-SECURITY-REVIEW.md - Untracked (new) (??)
+- M13-CORE-ENGINE-PARALLEL-ROADMAP.md - Untracked (new) (??)
+- M13-EXIT-CRITERIA.md - Untracked (new) (??)
+- M13-IMPLEMENTATION-AUTHORIZATION-MATRIX.md - Untracked (new) (??)
+- M13-OWNER-DECISION-REQUEST.md - Untracked (new) (??)
+- M13-PROVIDER-IMPLEMENTATION-OPTIONS.md - Untracked (new) (??)
+- M13-SECURITY-PREREQUISITES.md - Untracked (new) (??)
+- M16-CLEAN-CLONE-VALIDATION.md - Untracked (new) (??)
+- M16-DEPENDENCY-AND-INSTALLATION-AUDIT.md - Untracked (new) (??)
+- M16-DEVELOPER-ONBOARDING.md - Untracked (new) (??)
+- M16-DISTRIBUTION-INVENTORY.md - Untracked (new) (??)
+- M16-END-TO-END-REPORT.md - Untracked (new) (??)
+- M16-M10-INTEGRITY-BLOCKER-INVESTIGATION.md - Untracked (new) (??)
+- M16-PUBLIC-RELEASE-SAFETY-AUDIT.md - Untracked (new) (??)
+- M16-RELEASE-READINESS-MATRIX.md - Untracked (new) (??)
+- M17-DEPENDENCY-AND-LOCKFILE-REPORT.md - Untracked (new) (??)
+- M17-DEVELOPER-ONBOARDING-REVIEW.md - Untracked (new) (??)
+- M17-DISTRIBUTION-COMPLETENESS-REPORT.md - Untracked (new) (??)
+- M17-END-TO-END-REPORT.md - Untracked (new) (??)
+- M17-PUBLIC-RELEASE-SAFETY-REPORT.md - Untracked (new) (??)
+- M17-RELEASE-READINESS-MATRIX.md - Untracked (new) (??)
+- M17-REPRODUCIBILITY-VALIDATION.md - Untracked (new) (??)
+- M17-ROOT-PACKAGING-IMPLEMENTATION.md - Untracked (new) (??)
+- M18-COMMIT-AUTHORIZATION-PLAN.md - Untracked (new) (??)
+- M18-END-TO-END-REPORT.md - Untracked (new) (??)
+- M18-EXCLUSION-MANIFEST.md - Untracked (new) (??)
+- M18-PROTECTED-CONTENT-INTEGRITY.md - Untracked (new) (??)
+- M18-RELEASE-CANDIDATE-MANIFEST.md - Untracked (new) (??)
+- M18-RIGHTS-AND-PROVENANCE-REVIEW.md - Untracked (new) (??)
+- M18-SKILL-SAMPLE-OWNER-REVIEW.md - Untracked (new) (??)
+- M18-WORKTREE-CLASSIFICATION.md - Untracked (new) (??)
+- M19-END-TO-END-REPORT.md - Untracked (new) (??)
+- M19-FINAL-EXCLUSION-MANIFEST.md - Untracked (new) (??)
+- M19-FINAL-RELEASE-MANIFEST.md - Untracked (new) (??)
+- M19-HISTORICAL-EVIDENCE-CLASSIFICATION.md - Untracked (new) (??)
+- M19-PRE-COMMIT-VALIDATION.md - Untracked (new) (??)
+- M19-PROTECTED-CONTENT-INTEGRITY.md - Untracked (new) (??)
+- M19-PUBLIC-PAYLOAD-VALIDATION.md - Untracked (new) (??)
+- M19-ROOT-PACKAGING-REVIEW.md - Untracked (new) (??)
+- M20-END-TO-END-REPORT.md - Untracked (new) (??)
+- M20-EXACT-COMMIT-PREVIEW.md - Untracked (new) (??)
+- M20-FINAL-SCOPE-RECONCILIATION.md - Untracked (new) (??)
+- M20-PACKAGING-CONSISTENCY-REPORT.md - Untracked (new) (??)
+- M20-POST-COMMIT-VALIDATION-PLAN.md - Untracked (new) (??)
+- M20-PROTECTED-CONTENT-VERIFICATION.md - Untracked (new) (??)
+- M9-IMPLEMENTATION-ROADMAP.md - Untracked (new) (??)
+- M9-PRODUCTION-PROVIDER-EVALUATION.md - Untracked (new) (??)
+- M9-PROVIDER-ARCHITECTURE.md - Untracked (new) (??)
+- M9-THREAT-MODEL.md - Untracked (new) (??)
+- OLLAMA-COMPATIBILITY-REPORT.md - Untracked (new) (??)
+- OLLAMA-SETUP-GUIDE.md - Untracked (new) (??)
+- OLLAMA-TEST-REPORT.md - Untracked (new) (??)
+- OWNER-TRUST-ARCHITECTURE.md - Untracked (new) (??)
+- skill-library/skills/read-only-change-review/skill.json - Untracked (new) (??)
+- skill-library/skills/read-only-change-review/SKILL.md - Untracked (new) (??)
+
+## Scope reconciliation and remaining risk
+
+No pre-M20 discrepancy was found: all 208 changed paths were accounted for by the M19 242/101 manifests, and 116 of those were in the included set. The six M20 reports are newly created internal-only exclusions; the current full exclusion set is now 107. No deleted or renamed paths were observed. Exact staged content still requires owner review and explicit authorization.

@@ -1086,6 +1086,478 @@
       "integrity_mode": "text-lf"
     },
     {
+      "path": "12-archive/release-evidence/M16-CLEAN-CLONE-VALIDATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 984,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M16-DEPENDENCY-AND-INSTALLATION-AUDIT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 3652,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M16-DEVELOPER-ONBOARDING.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1294,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M16-DISTRIBUTION-INVENTORY.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1814,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M16-END-TO-END-REPORT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 2540,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M16-M10-INTEGRITY-BLOCKER-INVESTIGATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1847,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M16-PUBLIC-RELEASE-SAFETY-AUDIT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1634,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M16-RELEASE-READINESS-MATRIX.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1463,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M17-DEPENDENCY-AND-LOCKFILE-REPORT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1787,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M17-DEVELOPER-ONBOARDING-REVIEW.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1616,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M17-DISTRIBUTION-COMPLETENESS-REPORT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 4970,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M17-END-TO-END-REPORT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 4192,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M17-PUBLIC-RELEASE-SAFETY-REPORT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 4303,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M17-RELEASE-READINESS-MATRIX.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1871,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M17-REPRODUCIBILITY-VALIDATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 3523,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M17-ROOT-PACKAGING-IMPLEMENTATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 2772,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M18-COMMIT-AUTHORIZATION-PLAN.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 4620,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M18-END-TO-END-REPORT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 5617,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M18-EXCLUSION-MANIFEST.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 25438,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M18-PROTECTED-CONTENT-INTEGRITY.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 3036,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M18-RELEASE-CANDIDATE-MANIFEST.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 109432,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M18-RIGHTS-AND-PROVENANCE-REVIEW.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 4968,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M18-SKILL-SAMPLE-OWNER-REVIEW.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 2663,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M18-WORKTREE-CLASSIFICATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 92425,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M19-END-TO-END-REPORT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 2699,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M19-FINAL-EXCLUSION-MANIFEST.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 42690,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M19-FINAL-RELEASE-MANIFEST.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 134307,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M19-HISTORICAL-EVIDENCE-CLASSIFICATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 8425,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M19-PRE-COMMIT-VALIDATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 3257,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M19-PROTECTED-CONTENT-INTEGRITY.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 3070,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M19-PUBLIC-PAYLOAD-VALIDATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 7674,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M19-ROOT-PACKAGING-REVIEW.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 2366,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M20-END-TO-END-REPORT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 3356,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M20-EXACT-COMMIT-PREVIEW.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 33878,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M20-FINAL-SCOPE-RECONCILIATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 2175,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M20-PACKAGING-CONSISTENCY-REPORT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 2813,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M20-POST-COMMIT-VALIDATION-PLAN.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 2789,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M20-PROTECTED-CONTENT-VERIFICATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 2620,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M21-COMMIT-AUTHORIZATION-REQUEST.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 9999,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M21-END-TO-END-REPORT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1558,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M21-EXACT-STAGING-REVIEW.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 49866,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M21-POST-COMMIT-VALIDATION-PLAN.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 760,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M21-PROTECTED-CONTENT-VERIFICATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1688,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M21-RELEASE-SCOPE-RECONCILIATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1558,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M22-DEPENDENCY-AND-INSTALLATION-REVIEW.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1719,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M22-END-TO-END-REPORT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1784,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M22-OWNER-DECISIONS-REQUIRED.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 532,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M22-PUBLIC-CONTENT-REVIEW.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 61433,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M22-RELEASE-SCOPE-RECONCILIATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1243,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M22-SECRET-AND-PRIVACY-REVIEW.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1972,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M22-SECURITY-CLAIMS-REVIEW.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 2008,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M22-SKILL-AND-PROVENANCE-REVIEW.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1335,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M23-DISTRIBUTION-SCOPE-RECONCILIATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 922,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M23-END-TO-END-REPORT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1365,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M23-EXACT-STAGING-PREVIEW.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 681,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M23-RELEASE-INTEGRITY-VALIDATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 654,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M23-V1.2.1-ROOT-CAUSE-ANALYSIS.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1557,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/M23-VERSION-RECONCILIATION.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 849,
+      "sha256": null
+    },
+    {
+      "path": "12-archive/release-evidence/V1.2.1-RELEASE-NOTES-DRAFT.md",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "rationale": "Internal M16-M23 release-review evidence or the v1.2.1 release-notes draft is retained outside the public payload.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1455,
+      "sha256": null
+    },
+    {
       "path": "ACCEPTANCE-CRITERIA.md",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
       "rationale": "Related repository documentation or evidence; not required to run the core packages.",
@@ -1526,470 +1998,6 @@
       "sha256": "4114c044d97a8fe1509a8e9f341abd52938d2f2113415f5f7a66fe1f8bf7b34c"
     },
     {
-      "path": "M16-CLEAN-CLONE-VALIDATION.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Historical M16 clean-clone evidence is superseded by M17 and retained internally; not selected as current public engineering documentation.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 984,
-      "sha256": null
-    },
-    {
-      "path": "M16-DEPENDENCY-AND-INSTALLATION-AUDIT.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Contains temporary observed host versions and superseded four-workspace installation evidence; retain internally, exclude from public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 3652,
-      "sha256": null
-    },
-    {
-      "path": "M16-DEVELOPER-ONBOARDING.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Contains machine-specific host and local model observations and is superseded by the M17 README review; retain internally.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 1294,
-      "sha256": null
-    },
-    {
-      "path": "M16-DISTRIBUTION-INVENTORY.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Superseded M16 file counts and candidate inventory; retain as internal audit evidence, not current public documentation.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 1814,
-      "sha256": null
-    },
-    {
-      "path": "M16-END-TO-END-REPORT.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Historical M16 test and clean-clone evidence is superseded by M17; retain internally, exclude from public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 2540,
-      "sha256": null
-    },
-    {
-      "path": "M16-M10-INTEGRITY-BLOCKER-INVESTIGATION.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Contains project-specific M10 blocker and context references; preserve internally and exclude from public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 1847,
-      "sha256": null
-    },
-    {
-      "path": "M16-PUBLIC-RELEASE-SAFETY-AUDIT.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Historical bounded safety-audit evidence is superseded by M17/M19; retain internally, not as current public guidance.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 1634,
-      "sha256": null
-    },
-    {
-      "path": "M16-RELEASE-READINESS-MATRIX.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Historical M16 readiness statuses are superseded by M17/M19; retain as internal audit evidence.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 1463,
-      "sha256": null
-    },
-    {
-      "path": "M17-DEPENDENCY-AND-LOCKFILE-REPORT.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Candidate-specific dependency evidence is retained internally; the current README and M19 report provide release-facing information.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 1787,
-      "sha256": null
-    },
-    {
-      "path": "M17-DEVELOPER-ONBOARDING-REVIEW.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "README review is historical evidence; current onboarding remains in the root README, so retain this report internally.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 1616,
-      "sha256": null
-    },
-    {
-      "path": "M17-DISTRIBUTION-COMPLETENESS-REPORT.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "M17 inventory includes the sample now excluded by owner decision; retain internally as historical audit evidence.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 4970,
-      "sha256": null
-    },
-    {
-      "path": "M17-END-TO-END-REPORT.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "M17 worktree status and validation evidence are historical; retain internally, not in the final public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 4192,
-      "sha256": null
-    },
-    {
-      "path": "M17-PUBLIC-RELEASE-SAFETY-REPORT.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Historical safety and rights findings are superseded by the M19 owner declaration and review; retain internally.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 4303,
-      "sha256": null
-    },
-    {
-      "path": "M17-RELEASE-READINESS-MATRIX.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "M17 readiness state is historical and not the current release decision; retain internally.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 1871,
-      "sha256": null
-    },
-    {
-      "path": "M17-REPRODUCIBILITY-VALIDATION.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "M17 snapshot included the now-excluded proposed sample; retain internally and do not use as proof for the final payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 3523,
-      "sha256": null
-    },
-    {
-      "path": "M17-ROOT-PACKAGING-IMPLEMENTATION.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "M17 packaging implementation report is historical candidate evidence; current public onboarding is in README, so retain internally.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 2772,
-      "sha256": null
-    },
-    {
-      "path": "M18-COMMIT-AUTHORIZATION-PLAN.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "M18 commit plan is internal owner-review history; retain locally and exclude from the public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 4620,
-      "sha256": null
-    },
-    {
-      "path": "M18-END-TO-END-REPORT.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "M18 end-to-end owner-review report is internal history; retain locally and exclude from the public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 5617,
-      "sha256": null
-    },
-    {
-      "path": "M18-EXCLUSION-MANIFEST.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "M18 exclusion and conditional sample decision are internal audit evidence; retain locally and exclude from the public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 25438,
-      "sha256": null
-    },
-    {
-      "path": "M18-PROTECTED-CONTENT-INTEGRITY.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "M18 protected-file hash evidence is internal audit history; retain locally and exclude from the public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 3036,
-      "sha256": null
-    },
-    {
-      "path": "M18-RELEASE-CANDIDATE-MANIFEST.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "M18 conditional manifest is internal owner-review evidence; retain locally and exclude from the public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 109432,
-      "sha256": null
-    },
-    {
-      "path": "M18-RIGHTS-AND-PROVENANCE-REVIEW.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "M18 rights and provenance review is internal evidence, superseded by the M19 owner declaration; retain locally.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 4968,
-      "sha256": null
-    },
-    {
-      "path": "M18-SKILL-SAMPLE-OWNER-REVIEW.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "M18 proposed-skill review is internal validation evidence; retain locally and exclude from the public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 2663,
-      "sha256": null
-    },
-    {
-      "path": "M18-WORKTREE-CLASSIFICATION.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "M18 owner-review classification is internal audit evidence; retain locally and exclude from the public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 92425,
-      "sha256": null
-    },
-    {
-      "path": "M19-END-TO-END-REPORT.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "M19 end-to-end report contains owner declarations and commit scope; retain internally, exclude from public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 2699,
-      "sha256": null
-    },
-    {
-      "path": "M19-FINAL-EXCLUSION-MANIFEST.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "M19 exclusion inventory is internal audit evidence; retain internally, exclude from public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 42690,
-      "sha256": null
-    },
-    {
-      "path": "M19-FINAL-RELEASE-MANIFEST.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "M19 final candidate manifest contains owner scope and authorization status; retain internally, exclude from public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 134307,
-      "sha256": null
-    },
-    {
-      "path": "M19-HISTORICAL-EVIDENCE-CLASSIFICATION.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "M19 report classification and internal-source disposition are owner-review evidence; retain internally.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 8425,
-      "sha256": null
-    },
-    {
-      "path": "M19-PRE-COMMIT-VALIDATION.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "M19 pre-commit scope and COMMIT_NOT_AUTHORIZED status are internal owner-review evidence.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 3257,
-      "sha256": null
-    },
-    {
-      "path": "M19-PROTECTED-CONTENT-INTEGRITY.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "M19 protected-content hash comparison is internal audit evidence; retain locally and exclude from public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 3070,
-      "sha256": null
-    },
-    {
-      "path": "M19-PUBLIC-PAYLOAD-VALIDATION.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "M19 bounded safety and integrity validation evidence is internal; retain locally and exclude from public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 7674,
-      "sha256": null
-    },
-    {
-      "path": "M19-ROOT-PACKAGING-REVIEW.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "M19 root packaging decision and historical installation evidence are internal review documentation.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 2366,
-      "sha256": null
-    },
-    {
-      "path": "M20-END-TO-END-REPORT.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "M20 end-to-end owner-review report is internal audit evidence; retain locally and exclude from the public payload and M19's historical 242/101 counts.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 3356,
-      "sha256": null
-    },
-    {
-      "path": "M20-EXACT-COMMIT-PREVIEW.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "M20 exact staging preview is internal authorization-preparation evidence; retain locally and exclude from the public payload and M19's historical 242/101 counts.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 33878,
-      "sha256": null
-    },
-    {
-      "path": "M20-FINAL-SCOPE-RECONCILIATION.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "M20 scope reconciliation is internal owner-review evidence; retain locally and exclude from the public payload and M19's historical 242/101 counts.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 2175,
-      "sha256": null
-    },
-    {
-      "path": "M20-PACKAGING-CONSISTENCY-REPORT.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "M20 package/workspace consistency evidence is internal owner-review documentation; retain locally and exclude from the public payload and M19's historical 242/101 counts.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 2813,
-      "sha256": null
-    },
-    {
-      "path": "M20-POST-COMMIT-VALIDATION-PLAN.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "M20 post-commit validation plan is internal authorization-preparation evidence; retain locally and exclude from the public payload and M19's historical 242/101 counts.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 2789,
-      "sha256": null
-    },
-    {
-      "path": "M20-PROTECTED-CONTENT-VERIFICATION.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "M20 protected-content hash verification is internal audit evidence; retain locally and exclude from the public payload and M19's historical 242/101 counts.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 2620,
-      "sha256": null
-    },
-    {
-      "path": "M21-COMMIT-AUTHORIZATION-REQUEST.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 9999,
-      "sha256": null
-    },
-    {
-      "path": "M21-END-TO-END-REPORT.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 1558,
-      "sha256": null
-    },
-    {
-      "path": "M21-EXACT-STAGING-REVIEW.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 49866,
-      "sha256": null
-    },
-    {
-      "path": "M21-POST-COMMIT-VALIDATION-PLAN.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 760,
-      "sha256": null
-    },
-    {
-      "path": "M21-PROTECTED-CONTENT-VERIFICATION.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 1688,
-      "sha256": null
-    },
-    {
-      "path": "M21-RELEASE-SCOPE-RECONCILIATION.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 1558,
-      "sha256": null
-    },
-    {
-      "path": "M22-DEPENDENCY-AND-INSTALLATION-REVIEW.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 1719,
-      "sha256": null
-    },
-    {
-      "path": "M22-END-TO-END-REPORT.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 1784,
-      "sha256": null
-    },
-    {
-      "path": "M22-OWNER-DECISIONS-REQUIRED.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 532,
-      "sha256": null
-    },
-    {
-      "path": "M22-PUBLIC-CONTENT-REVIEW.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 61433,
-      "sha256": null
-    },
-    {
-      "path": "M22-RELEASE-SCOPE-RECONCILIATION.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 1243,
-      "sha256": null
-    },
-    {
-      "path": "M22-SECRET-AND-PRIVACY-REVIEW.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 1972,
-      "sha256": null
-    },
-    {
-      "path": "M22-SECURITY-CLAIMS-REVIEW.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 2008,
-      "sha256": null
-    },
-    {
-      "path": "M22-SKILL-AND-PROVENANCE-REVIEW.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 1335,
-      "sha256": null
-    },
-    {
-      "path": "M23-DISTRIBUTION-SCOPE-RECONCILIATION.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 922,
-      "sha256": null
-    },
-    {
-      "path": "M23-END-TO-END-REPORT.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 1365,
-      "sha256": null
-    },
-    {
-      "path": "M23-EXACT-STAGING-PREVIEW.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 681,
-      "sha256": null
-    },
-    {
-      "path": "M23-RELEASE-INTEGRITY-VALIDATION.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 654,
-      "sha256": null
-    },
-    {
-      "path": "M23-V1.2.1-ROOT-CAUSE-ANALYSIS.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 1557,
-      "sha256": null
-    },
-    {
-      "path": "M23-VERSION-RECONCILIATION.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Internal M16-M24 release-review evidence is retained outside the public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 849,
-      "sha256": null
-    },
-    {
       "path": "M9-IMPLEMENTATION-ROADMAP.md",
       "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
       "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
@@ -2082,8 +2090,8 @@
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Root developer documentation covers the complete workspace, packages, setup, MCP, security, and known release limitations.",
       "integrity_mode": "text-lf",
-      "size_bytes": 12734,
-      "sha256": "d36599081e0504a58429eb6bca196e3b1833e33687c1f71cb680ec64c9a4627c"
+      "size_bytes": 13220,
+      "sha256": "2216e3e42cb7d5591e25bbe18e4e8d85910f8d4dca24a6e35bc065566cdd673e"
     },
     {
       "path": "REAL-AGENT-KNOWLEDGE-DELIVERY-REPORT.md",
@@ -2105,8 +2113,8 @@
       "path": "ROADMAP.md",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
       "rationale": "Contribution or planning documentation.",
-      "size_bytes": 10012,
-      "sha256": "98880fe4924352e914a8b83567fbcc50d9cc0e8abf8bc2c69291960c3c9b451e",
+      "size_bytes": 10628,
+      "sha256": "18c555d51592beb7f9f0c2d7ca89d1f0c2e72b516e8e96bd573acd9eef42cda5",
       "integrity_mode": "text-lf"
     },
     {
@@ -2156,14 +2164,6 @@
       "integrity_mode": "text-lf",
       "size_bytes": 34946,
       "sha256": "df6529264be14429c0d00b4c254cc96d88ebf86bbca1d4817a5e7f8b58f1f59c"
-    },
-    {
-      "path": "V1.2.1-RELEASE-NOTES-DRAFT.md",
-      "classification": "NEEDS_OWNER_REVIEW",
-      "rationale": "Internal v1.2.1 release-notes draft is excluded from the public payload.",
-      "integrity_mode": "text-lf",
-      "size_bytes": 1455,
-      "sha256": null
     },
     {
       "path": "docs/PRIVACY.md",
@@ -2530,8 +2530,8 @@
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Reproducibly generates and checks file-level distribution hashes and the release integrity inventory.",
       "integrity_mode": "text-lf",
-      "size_bytes": 27121,
-      "sha256": "36929b384f64f2b8b411dbafd348aedbd550b2cdcfd7428142bbeaf6a91eb714"
+      "size_bytes": 30103,
+      "sha256": "49a014f4aff92b5c0ad155a106fa1cb6fc57c061fe9f22b446b2010acc9f0b8c"
     },
     {
       "path": "scripts/validate-agent-skill-discovery.mjs",
@@ -2545,8 +2545,8 @@
       "path": "scripts/validate-knowledge.mjs",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Repository validator invoked by documented package scripts and release checks.",
-      "size_bytes": 9757,
-      "sha256": "2b5f067d17b02cc44b7e8a75b2e3d8546f2996df2b8c376153a5a21f9bf247e8",
+      "size_bytes": 13259,
+      "sha256": "ce4273f2662f6f06a953a0d303323b6787cfbf6a90bbca8c1fa77964befbd6e2",
       "integrity_mode": "text-lf"
     },
     {
