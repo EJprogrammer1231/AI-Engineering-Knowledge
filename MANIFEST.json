@@ -36,14 +36,16 @@
     ".agents/skills/web-color-system/SKILL.md",
     ".agents/skills/web-content-clarity/SKILL.md",
     ".agents/skills/web-responsive-design/SKILL.md",
-    ".agents/skills/web-typography/SKILL.md"
+    ".agents/skills/web-typography/SKILL.md",
+    ".agents/skills/verified-engineering-workflow/SKILL.md"
   ],
   "copilot_skill_mirrors": [
     ".github/skills/project-evidence-documentation/SKILL.md",
     ".github/skills/web-color-system/SKILL.md",
     ".github/skills/web-content-clarity/SKILL.md",
     ".github/skills/web-responsive-design/SKILL.md",
-    ".github/skills/web-typography/SKILL.md"
+    ".github/skills/web-typography/SKILL.md",
+    ".github/skills/verified-engineering-workflow/SKILL.md"
   ],
   "candidate_agent_skills": [],
   "root_files": [

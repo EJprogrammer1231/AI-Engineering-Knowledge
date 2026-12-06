@@ -58,27 +58,28 @@ const expected = [
   "web-color-system",
   "web-content-clarity",
   "web-responsive-design",
-  "web-typography"
+  "web-typography",
+  "verified-engineering-workflow"
 ];
 const approvedPaths = manifest.approved_agent_skills || [];
 const mirrorPaths = manifest.copilot_skill_mirrors || [];
-if (approvedPaths.length !== 5) errors.push("MANIFEST.json must list exactly five approved Agent Skill sources.");
-if (mirrorPaths.length !== 5) errors.push("MANIFEST.json must list exactly five Copilot skill mirrors.");
+if (approvedPaths.length !== 6) errors.push("MANIFEST.json must list exactly six approved Agent Skill sources.");
+if (mirrorPaths.length !== 6) errors.push("MANIFEST.json must list exactly six Copilot skill mirrors.");
 const expectedPaths = expected.map((name) => `.agents/skills/${name}/SKILL.md`);
 const expectedMirrorPaths = expectedPaths.map((skillPath) =>
   skillPath.replace(".agents/skills/", ".github/skills/")
 );
 if (JSON.stringify([...approvedPaths].sort()) !== JSON.stringify([...expectedPaths].sort())) {
-  errors.push("MANIFEST.json approved Agent Skill sources do not match the five approved skills.");
+  errors.push("MANIFEST.json approved Agent Skill sources do not match the six approved skills.");
 }
 if (JSON.stringify([...mirrorPaths].sort()) !== JSON.stringify([...expectedMirrorPaths].sort())) {
-  errors.push("MANIFEST.json Copilot mirrors do not match the five approved skills.");
+  errors.push("MANIFEST.json Copilot mirrors do not match the six approved skills.");
 }
 if (approvalRecord.status !== "OWNER_APPROVAL_RESOLVED") errors.push("Approval record status must be OWNER_APPROVAL_RESOLVED.");
 if (approvalRecord.approved_host_scope !== "CODEX_AND_GITHUB_COPILOT") {
   errors.push("Approval record host scope must be CODEX_AND_GITHUB_COPILOT.");
 }
-if (approvalRecord.skills.length !== 5) errors.push("Approval record must contain exactly five skills.");
+if (approvalRecord.skills.length !== 6) errors.push("Approval record must contain exactly six skills.");
 
 for (const name of expected) {
   const skillPath = `.agents/skills/${name}/SKILL.md`;
@@ -146,7 +147,7 @@ for (const name of expected) {
 
 const copilotSkills = await findSkillDirectories(".github/skills");
 if (copilotSkills.length !== expected.length) {
-  errors.push(`Copilot repository discovery must expose exactly five approved skill mirrors; found ${copilotSkills.length}.`);
+  errors.push(`Copilot repository discovery must expose exactly six approved skill mirrors; found ${copilotSkills.length}.`);
 }
 for (const name of expected) {
   const sourceDirectory = `.agents/skills/${name}`;
@@ -220,5 +221,5 @@ if (errors.length) {
   for (const error of errors) console.error(`- ${error}`);
   process.exitCode = 1;
 } else {
-  console.log("Agent Skill discovery validation passed: 5 approved Codex/Copilot skills; canonical sources and Copilot mirrors match.");
+  console.log("Agent Skill discovery validation passed: 6 approved Codex/Copilot skills; canonical sources and Copilot mirrors match.");
 }

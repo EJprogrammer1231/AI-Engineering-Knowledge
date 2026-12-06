@@ -1,15 +1,15 @@
 {
   "status": "OWNER_APPROVAL_RESOLVED",
   "release_status": "UNRELEASED",
-  "owner_decision": "The repository owner approved all five skills for GitHub Copilot and Codex-compatible Agent Skills discovery.",
-  "approval_basis": "The repository owner explicitly approved GitHub Copilot support in addition to the prior Codex scope on 2026-12-06.",
+  "owner_decision": "The repository owner approved six Agent Skills for GitHub Copilot and Codex-compatible discovery.",
+  "approval_basis": "The repository owner approved GitHub Copilot and Codex-compatible scope for the five existing skills on 2026-12-06 and approved verified-engineering-workflow on 2026-12-07.",
   "approved_host_scope": "CODEX_AND_GITHUB_COPILOT",
   "host_verification_status": "LIVE_DISCOVERY_AND_INVOCATION_NOT_VERIFIED",
   "host_locations": {
     "codex": ".agents/skills/",
     "github_copilot": ".github/skills/"
   },
-  "approved_date": "2026-12-06",
+  "approved_date": "2026-12-07",
   "skills": [
     {
       "name": "web-typography",
@@ -80,6 +80,20 @@
       "host_scope": "CODEX_AND_GITHUB_COPILOT",
       "limitations": "It does not create or validate project-specific facts and must not claim approval, test, deployment, or implementation status without evidence.",
       "dependencies": "Uses repository-relative project context templates and does not require an external package or network service."
+    },
+    {
+      "name": "verified-engineering-workflow",
+      "directory": ".agents/skills/verified-engineering-workflow",
+      "skill_file": ".agents/skills/verified-engineering-workflow/SKILL.md",
+      "purpose": "Coordinate engineering work through clarified requirements, testable plans, evidence-first implementation, verification, review, and completion reporting.",
+      "capabilities": "Requirements clarification, architecture option review, test-first implementation, systematic debugging, scoped code review, verification reporting, and security and approval boundary checks.",
+      "source": "Independent synthesis of verified public engineering workflow patterns and existing Agent Knowledge Engine architecture; no upstream skill prose or implementation was copied.",
+      "provenance": ".agents/skills/verified-engineering-workflow/SKILL.md and LICENSE; repository workflow and security sources remain listed in the skill.",
+      "license": "MIT for repository-distributed skill content under the repository root LICENSE.",
+      "approval_status": "APPROVED",
+      "host_scope": "CODEX_AND_GITHUB_COPILOT",
+      "limitations": "The skill provides instructions only and must respect actual host capabilities. Live discovery and invocation remain unverified until observed in a host.",
+      "dependencies": "No required package or network dependency."
     }
   ]
 }

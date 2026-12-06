@@ -199,6 +199,34 @@ test("valid fixture metadata, frontmatter, and package hash pass schema validati
   assert.equal(result.metadata.content.sha256, await computeSkillContentHash(fixtureDirectory));
 });
 
+test("verified engineering workflow is promoted consistently to approved host discovery", async () => {
+  const canonical = path.join(repositoryRoot, ".agents", "skills", "verified-engineering-workflow", "SKILL.md");
+  const mirror = path.join(repositoryRoot, ".github", "skills", "verified-engineering-workflow", "SKILL.md");
+  assert.deepEqual(await readFile(canonical), await readFile(mirror));
+
+  const markdown = await readFile(canonical, "utf8");
+  assert.match(markdown, /^license:\s*MIT\s*$/m);
+  assert.match(markdown, /^  approval_status:\s*APPROVED\s*$/m);
+  assert.match(markdown, /^  host_scope:\s*CODEX_AND_GITHUB_COPILOT\s*$/m);
+  assert.match(markdown, /^  provenance:\s*\S.+$/m);
+
+  const distribution = JSON.parse(await readFile(path.join(repositoryRoot, "06-audit", "PUBLIC-DISTRIBUTION-MANIFEST-20261205.json"), "utf8"));
+  assert.equal(
+    distribution.files.some((file) =>
+      file.path === ".agents/skills/verified-engineering-workflow/SKILL.md" &&
+      file.classification === "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS"
+    ),
+    true
+  );
+  assert.equal(
+    distribution.files.some((file) =>
+      file.path === ".github/skills/verified-engineering-workflow/SKILL.md" &&
+      file.classification === "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS"
+    ),
+    true
+  );
+});
+
 test("owner-excluded proposed skill is absent from the public payload", async () => {
   const distribution = JSON.parse(await readFile(path.join(repositoryRoot, "06-audit", "PUBLIC-DISTRIBUTION-MANIFEST-20261205.json"), "utf8"));
   const release = JSON.parse(await readFile(path.join(repositoryRoot, "RELEASE-INTEGRITY-MANIFEST.json"), "utf8"));
@@ -552,13 +580,13 @@ test("packaging preview describes Copilot and Codex outputs without transformati
 test("repository inventory recognizes approved Copilot mirrors without treating them as duplicate skills", async () => {
   const result = await inventorySkills(repositoryRoot);
   const retainedProposal = result.skills.find((skill) => skill.id === "read-only-change-review");
-  assert.equal(result.skillCount, 12 + Number(Boolean(retainedProposal)));
+  assert.equal(result.skillCount, 15);
   if (retainedProposal) {
     assert.equal(retainedProposal.approval.status, "proposed");
     assert.equal(retainedProposal.approval.scope, "none");
   }
   const approvedSkills = result.skills.filter((skill) => skill.approval.scope === "CODEX_AND_GITHUB_COPILOT");
-  assert.equal(approvedSkills.length, 10);
+  assert.equal(approvedSkills.length, 12);
   for (const skill of approvedSkills) {
     assert.deepEqual(skill.approval.approvedHosts, ["codex", "copilot"]);
     assert.equal(skill.compatibility.declared.copilot.approval, "approved");

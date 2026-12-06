@@ -52,15 +52,16 @@ npm run validate
 
 The repository includes two general skills under `.agents/skills/`: `agent-skill-builder` and `knowledge-updater`.
 
-Five additional skills are approved for GitHub Copilot and Codex-compatible agents:
+Six additional skills are approved for GitHub Copilot and Codex-compatible agents:
 
 - Project evidence documentation
 - Web color systems
 - Web content clarity
 - Web responsive design
 - Web typography
+- Verified engineering workflow
 
-Codex-compatible agents use the canonical skill folders in `.agents/skills/`. GitHub Copilot's documented project skill location is `.github/skills/`; complete copies of the five approved skills are provided there. Validation checks that every Copilot copy has the same files and contents as its canonical source.
+Codex-compatible agents use the canonical skill folders in `.agents/skills/`. GitHub Copilot's documented project skill location is `.github/skills/`; complete copies of the six approved skills are provided there. Validation checks that every Copilot copy has the same files and contents as its canonical source.
 
 Open this repository as your agent's workspace, then check its skills list or invoke the skill relevant to your task. Host behavior depends on the specific product and version. **Live discovery and invocation have not been verified in this repository's current environment.**
 
@@ -104,7 +105,7 @@ The default MCP configuration exposes read-oriented tools. Capturing or rolling 
 
 ## Support and release status
 
-This repository includes instructions and packaging for GitHub Copilot and Codex-compatible agents. The five skills above are approved for both. Other integrations are documentation or adapter work, not a guarantee of live support. Confirm the supported skill locations and behavior with your host and version.
+This repository includes instructions and packaging for GitHub Copilot and Codex-compatible agents. The six skills above are approved for both. Other integrations are documentation or adapter work, not a guarantee of live support. Confirm the supported skill locations and behavior with your host and version.
 
 The latest published release is `v1.2.2`. Changes on `main` after that tag are not part of a published release unless they are separately tagged and published.
 
