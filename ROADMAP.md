@@ -7,7 +7,7 @@ Status values: `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED`, `PASSED`, `PASSED_WITH_D
 - Objective: publish a verified, sanitized AI-SKILLS release.
 - Status: `PASSED_WITH_DOCUMENTED_LIMITATIONS`
 - Exit criteria: reconstructed candidate, excluded-material contamination checks, security and rights evidence, integrity verification, authenticated GitHub push, tag, and release verification.
-- Evidence: public repository, `main` branch, annotated `v1.2.3` tag, and verified GitHub Release; see M24 for candidate evidence and limitations.
+- Evidence: public repository, `main` branch, annotated `v1.3.0` tag, and verified GitHub Release; see M25 for release evidence and limitations.
 - Limitation: independent file-by-file legal rights review remains a documented publication limitation.
 
 ## Intelligence Expansion
@@ -121,3 +121,13 @@ Status values: `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED`, `PASSED`, `PASSED_WITH_D
 - Evidence: exact v1.2.3 release commit `f066ce9aab2311a9e664990669f6c7ae7e10ceb0` passed clean-clone `npm ci`, all workspace tests, `npm run check`, `npm run validate`, and release-integrity checks; dependency audit found zero vulnerabilities. The 353-test aggregate reported 340 passed, 13 platform-limited skips, and 0 failures. Installed-model Ollama testing and brain status, doctor, index, search, inspect, and benchmark completed. Normal `main` push, annotated `v1.2.3` tag, and GitHub Release were verified.
 - Limitations: live Codex/Copilot skill discovery and invocation remain unverified. Symlink tests may be skipped when the host disallows symlink creation. Independent legal clearance remains outside this release evidence.
 - Outcome: `v1.2.3` was published from the verified release commit after the required gates passed. Production trust remains disabled; no model downloads or global Ollama configuration changes were made.
+
+## M25 v1.3.0 Read-only Change Review Skill Integration and Release
+
+- Objective: integrate the preserved reusable read-only change review workflow and publish the next appropriate additive skill release after all gates pass.
+- Status: `PASSED_WITH_DOCUMENTED_LIMITATIONS`
+- Scope: owner-authorized first-party `read-only-change-review` Skill v1.0.0, canonical `.agents/skills/` package, byte-identical `.github/skills/` mirror, separate approval record, discovery and integrity validation, README/index/changelog updates, and 1.3.0 package metadata. The preserved `skill-library/` source copy remains excluded. Existing Skills and the historical six-skill approval record remain unchanged.
+- Evidence: release commit `8be78f6b2bdf5d66ec7bc48e54a18cdecaaaed17`, annotated `v1.3.0` tag, and verified [GitHub Release](https://github.com/EJprogrammer1231/agent-knowledge-engine/releases/tag/v1.3.0). Clean `npm ci`, `npm run check`, `npm run validate`, individual Skill validation, and `npm audit --audit-level=high` passed; the dependency audit found zero vulnerabilities. The aggregate suite reported 353 tests: 340 passed, 13 platform-limited skips, and 0 failures. GitHub source checks confirmed the canonical instruction/metadata and Copilot mirror/metadata are present at the release tag with matching file SHAs.
+- Security review: no actionable prompt-injection, unsafe-command, secret, destructive-operation, network-disclosure, dependency, or implicit-approval issue was found in the Skill instructions. The Skill declares no runtime capabilities or dependencies and treats reviewed repository content as untrusted.
+- Limitations: live Codex and GitHub Copilot discovery/invocation were not tested; matching repository paths and validation do not establish host runtime compatibility. Thirteen existing platform tests skipped because symlink creation or unreadable-file permission behavior was unavailable. Independent legal rights clearance remains outside this release evidence.
+- Outcome: `v1.3.0` was published after the required release gates passed. The existing `v1.2.3` release and tag remain unchanged.
