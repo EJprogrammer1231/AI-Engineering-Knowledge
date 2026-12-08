@@ -4,7 +4,7 @@ The installer creates a project and a project-local `AI-SKILLS/` knowledge copy 
 
 ## Repository installation
 
-Install the four product packages once from the repository root with `npm install`. The installer is an npm workspace; do not install dependencies separately in this directory. From the root, run `npm run setup:project -- --workspace <absolute-path> --project-name <name> --knowledge-source <absolute-path> --confirm`.
+Install the five workspace packages once from the repository root with `npm ci` (or `npm install` while developing). The installer is an npm workspace; do not install dependencies separately in this directory. From the root, run `npm run setup:project -- --workspace <absolute-path> --project-name <name> --knowledge-source <absolute-path> --confirm`.
 
 ## First-time setup
 
@@ -61,6 +61,17 @@ The brain stores the node index, graph, source-bound chunk embeddings, and retri
 
 Setup may also write `.ai-skills/ollama-status.json` in the target project when Ollama is detected and the file does not exist. It can contain the local executable path, endpoint, version, and installed model names. Review it before sharing or committing the target project.
 
+### Ollama commands
+
+```powershell
+npm run ollama -- status
+npm run ollama -- models
+npm run ollama -- doctor
+npm run ollama -- test --model <installed-model>
+```
+
+The adapter defaults to `http://127.0.0.1:11434`, rejects non-loopback HTTP endpoints, disables redirects, bounds response bodies to 8 MiB, and applies request timeouts. These commands contact an already-running local API; they do not install Ollama, download models, or change global Ollama configuration. `test` sends a fixed prompt to the named installed model. Model output is untrusted and should not be treated as verified content.
+
 ## Guarded synchronization
 
 ```powershell
@@ -72,3 +83,5 @@ node src/cli.mjs sync-verify --target C:\central-ai-skills --commit <sha>
 ```
 
 Synchronization is disabled without `--authorize`, accepts only canonical Markdown paths, rejects credential/private-data patterns, preserves existing files until approval, and supports Git commit and rollback operations as explicit actions.
+
+`sync-plan` is review-only. `sync-apply --authorize` writes selected files; adding `--commit` also creates a local Git commit. `sync-rollback --authorize` creates a revert for the selected commit. `sync-push --authorize` pushes a selected branch to the named remote. Inspect the target, staged paths, commit, remote, and branch before approving each operation. `sync-verify` checks the requested commit without pushing.

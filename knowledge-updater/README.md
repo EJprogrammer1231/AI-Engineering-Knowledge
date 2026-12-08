@@ -5,7 +5,7 @@ Knowledge Updater searches canonical AI-SKILLS Markdown and supports evidence-ga
 ## Requirements
 
 - Node.js 20 or newer.
-- Run installation, checks, and commands from the repository root. The root npm workspace installs and links all four product packages.
+- Run installation, checks, and commands from the repository root. The root npm workspace installs and links all five packages.
 
 ```text
 npm install
@@ -13,7 +13,7 @@ npm test
 npm run validate
 ```
 
-The root `npm test` command runs tests for every product workspace. `npm run validate` validates repository links and skill metadata, then runs package syntax checks.
+The root `npm test` command runs tests for every workspace. `npm run validate` validates repository links and Agent Skill discovery/mirrors, then runs workspace syntax checks and verifies release integrity data.
 
 ## Search
 
@@ -27,7 +27,7 @@ Equivalent direct command:
 node knowledge-updater/src/cli.mjs search "JavaScript async error handling"
 ```
 
-Search uses the current canonical Markdown and refreshes stale local index data. It does not read assistant chat history. Local index files are stored under `.knowledge-updater/` and are excluded from the distribution.
+Search uses the current canonical Markdown and refreshes stale local index data. It does not read assistant chat history. Local index files are stored under `.knowledge-updater/` and are excluded from the distribution. Search can write or refresh the ignored `.knowledge-updater/index.json` cache; treat it as local runtime state and review it before sharing a workspace.
 
 ## MCP integration
 
@@ -43,7 +43,7 @@ node knowledge-updater/src/cli.mjs capture-provider <copilot|codex> <event.json>
 node knowledge-updater/src/cli.mjs rollback <update-id>
 ```
 
-The updater validates scope, required evidence, source paths, and content patterns, but does not independently verify claims supplied by a caller. Review any proposed canonical change and its provenance.
+The updater validates scope, required evidence, source paths, and content patterns, but does not independently verify claims supplied by a caller. Review any proposed canonical change and its provenance. Rollback is an explicit local write that restores a recorded prior version; it does not authorize or publish a change.
 
 ## Privacy
 

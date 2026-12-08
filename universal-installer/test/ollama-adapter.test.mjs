@@ -13,11 +13,10 @@ import {
 import { runCli } from "../src/cli.mjs";
 
 function jsonResponse(json, status = 200) {
-  return {
-    ok: status >= 200 && status < 300,
+  return new Response(JSON.stringify(json), {
     status,
-    text: async () => JSON.stringify(json)
-  };
+    headers: { "content-type": "application/json" }
+  });
 }
 
 test("detect reports executable unavailable without making an API claim", () => {
@@ -65,6 +64,31 @@ test("testConnection fails closed when the loopback service is unavailable", asy
   assert.equal(result.status, "UNAVAILABLE");
   assert.equal(result.verified, false);
   assert.deepEqual(result.models, []);
+});
+
+test("generation reports an unavailable Ollama model without exposing its response body", async () => {
+  await assert.rejects(generate({ endpoint: DEFAULT_OLLAMA_ENDPOINT }, "missing:model", "prompt", {
+    fetchImpl: async () => jsonResponse({ error: "model not found" }, 404),
+    timeoutMs: 100
+  }), /HTTP 404/i);
+});
+
+test("generation rejects malformed JSON responses", async () => {
+  await assert.rejects(generate({ endpoint: DEFAULT_OLLAMA_ENDPOINT }, "tiny:test", "prompt", {
+    fetchImpl: async () => new Response("not-json"),
+    timeoutMs: 100
+  }), /invalid generation response/i);
+});
+
+test("requests abort when the Ollama endpoint times out", async () => {
+  await assert.rejects(generate({ endpoint: DEFAULT_OLLAMA_ENDPOINT }, "tiny:test", "prompt", {
+    fetchImpl: async (_url, options) => await new Promise((_resolve, reject) => {
+      options.signal.addEventListener("abort", () => {
+        reject(Object.assign(new Error("aborted"), { name: "AbortError" }));
+      }, { once: true });
+    }),
+    timeoutMs: 5
+  }), { name: "AbortError" });
 });
 
 test("listModels normalizes model metadata", async () => {
@@ -147,6 +171,56 @@ test("embed rejects invalid or mismatched embedding responses", async () => {
 
 test("non-loopback HTTP endpoints are refused", () => {
   assert.throws(() => detect({ endpoint: "http://example.com:11434" }), /loopback/i);
+});
+
+test("Ollama requests refuse redirects so prompts stay at the selected endpoint", async () => {
+  let requestOptions;
+  await generate({ endpoint: DEFAULT_OLLAMA_ENDPOINT }, "tiny:test", "private task context", {
+    fetchImpl: async (_url, options) => {
+      requestOptions = options;
+      return jsonResponse({ response: "OK", done: true });
+    },
+    timeoutMs: 100
+  });
+  assert.equal(requestOptions.redirect, "error");
+});
+
+test("Ollama response bodies are rejected above the configured byte limit", async () => {
+  const oversized = new Uint8Array(8 * 1024 * 1024 + 1);
+  const body = new ReadableStream({
+    start(controller) {
+      controller.enqueue(oversized);
+      controller.close();
+    }
+  });
+  await assert.rejects(generate({ endpoint: DEFAULT_OLLAMA_ENDPOINT }, "tiny:test", "prompt", {
+    fetchImpl: async () => ({
+      ok: true,
+      status: 200,
+      headers: { get: () => null },
+      body
+    }),
+    timeoutMs: 100
+  }), /response exceeds the 8 MiB limit/i);
+});
+
+test("Ollama rejects oversized declared responses before reading the body", async () => {
+  let canceled = false;
+  const body = new ReadableStream({
+    cancel() { canceled = true; }
+  });
+  const result = await listModels({ endpoint: DEFAULT_OLLAMA_ENDPOINT }, {
+    fetchImpl: async () => ({
+      ok: true,
+      status: 200,
+      headers: { get: () => String(8 * 1024 * 1024 + 1) },
+      body
+    }),
+    timeoutMs: 100
+  });
+  assert.equal(result.reachable, false);
+  assert.match(result.reason, /unavailable/i);
+  assert.equal(canceled, true);
 });
 
 test("healthCheck separates executable, runtime, and model evidence", async () => {

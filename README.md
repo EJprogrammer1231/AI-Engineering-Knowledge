@@ -2,57 +2,56 @@
 
 **Engineering Knowledge. Intelligent Agents. Universal Integration.**
 
-A provider-agnostic engineering knowledge platform for AI coding agents. It brings reusable skills, evidence-based knowledge updates, project bootstrapping, governance, and integration guidance together in one repository.
+Agent Knowledge Engine is a provider-agnostic collection of reusable engineering guidance and local tools for AI coding-agent workflows. The repository combines a Markdown knowledge base, Agent Skills, evidence-gated knowledge updates, project setup, local retrieval, and governance utilities.
 
-## What you can do
-
-- **Find engineering guidance** in a searchable, organized Markdown knowledge base.
-- **Reuse focused Agent Skills** for documentation, web design, and knowledge workflows.
-- **Bootstrap project guidance** with a review-first tool that avoids overwriting existing files.
-- **Create project-local knowledge copies** with an installer that respects the distribution and privacy rules.
-- **Explore provider-neutral knowledge lifecycle tooling.** The Intelligence Engine is experimental; it does not publish changes autonomously.
-
-## Get started
-
-### Requirements
+## Requirements and installation
 
 - Node.js 20 or newer
 - npm 9 or newer
 - Git to clone the repository
 
-### Install
-
-Run these commands from a terminal:
-
-```text
+```sh
 git clone https://github.com/EJprogrammer1231/agent-knowledge-engine.git
 cd agent-knowledge-engine
 npm ci
 ```
 
-`npm ci` installs the five workspace packages from the committed lockfile. You do not need to install packages separately.
+The root npm workspace installs the five packages from the lockfile. No separate package installation is needed.
 
-### Try a search
+## Quick start
 
-```text
+Search the canonical Markdown knowledge:
+
+```sh
 npm run search -- "JavaScript async error handling"
+```
+
+Check the optional local engineering brain without creating an index:
+
+```sh
 npm run brain -- status
+npm run brain -- doctor
 ```
 
-The knowledge search finds relevant repository guidance. The brain status command is a read-only check for the optional local retrieval index. Local indexes and caches are stored in Git-ignored folders; they are not added to shared knowledge.
+For the full local retrieval workflow, first install Ollama separately and make sure the desired models are already available. These commands do not download models:
 
-To check your installation:
-
-```text
-npm test
-npm run validate
+```sh
+npm run ollama -- status
+npm run ollama -- models
+npm run ollama -- doctor
+npm run brain -- index --embedding-model nomic-embed-text:latest --ollama-model qwen3:4b
+npm run brain -- search "authentication security testing" --limit 3
+npm run brain -- inspect
+npm run brain -- benchmark "authentication security testing"
 ```
 
-## Use the included skills
+Brain indexing and rebuilding write generated local data under `.ai-skills-brain/`. Brain search can refresh an existing stale index. Status, doctor, inspect, and benchmark are read-oriented. Ollama is contacted at the loopback default `http://127.0.0.1:11434`; non-loopback HTTP and redirects are rejected. The CLI does not install Ollama, download models, or change global Ollama settings. Generated summaries are unverified aids and are returned with canonical source paths and hashes.
 
-The repository includes two general skills under `.agents/skills/`: `agent-skill-builder` and `knowledge-updater`.
+## Repository skills
 
-Six additional skills are approved for GitHub Copilot and Codex-compatible agents:
+Two general repository skills are available under `.agents/skills/`: `agent-skill-builder` and `knowledge-updater`.
+
+Six additional skills are owner-approved for Codex-compatible agents and GitHub Copilot:
 
 - Project evidence documentation
 - Web color systems
@@ -61,57 +60,81 @@ Six additional skills are approved for GitHub Copilot and Codex-compatible agent
 - Web typography
 - Verified engineering workflow
 
-Codex-compatible agents use the canonical skill folders in `.agents/skills/`. GitHub Copilot's documented project skill location is `.github/skills/`; complete copies of the six approved skills are provided there. Validation checks that every Copilot copy has the same files and contents as its canonical source.
-
-Open this repository as your agent's workspace, then check its skills list or invoke the skill relevant to your task. Host behavior depends on the specific product and version. **Live discovery and invocation have not been verified in this repository's current environment.**
-
-See the [skill index](09-shared-knowledge/skill-index.md), [approval and provenance record](06-audit/APPROVED-AGENT-SKILLS-20261206.json), and [VS Code Agent Skills documentation](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference).
+Codex-compatible tools use canonical `.agents/skills/` folders. GitHub Copilot mirrors are in `.github/skills/`; repository validation checks that the six mirrors match their canonical source files. The approval record and [skill index](09-shared-knowledge/skill-index.md) describe their scope. Live host discovery and invocation have not been verified in this environment. Claude and other hosts are documented or adapter-level only; repository files do not prove host compatibility.
 
 ## Packages
 
-| Package | What it provides |
+| Package | Purpose |
 |---|---|
-| [Knowledge Updater](knowledge-updater/README.md) | Local search and evidence-gated knowledge updates |
-| [Universal Installer](universal-installer/README.md) | Project-local knowledge copies, setup, and retrieval tools |
-| [Project Bootstrap](project-bootstrap/README.md) | Review-first project guidance files |
-| [Intelligence Engine](intelligence-engine/README.md) | Experimental lifecycle and knowledge-prioritization library |
-| [Universal Skills Engine](skill-engine/README.md) | Local skill lifecycle and governance tooling; production trust is disabled |
+| [Knowledge Updater](knowledge-updater/README.md) | Search Markdown guidance and apply evidence-gated local knowledge updates. |
+| [Universal Installer](universal-installer/README.md) | Create project-local knowledge copies, discover tools, operate local retrieval, and run explicitly authorized synchronization workflows. |
+| [Project Bootstrap](project-bootstrap/README.md) | Plan and apply reviewable README, AGENTS.md, and `.gitignore` files without replacing existing files. |
+| [Intelligence Engine](intelligence-engine/README.md) | Experimental provider-neutral knowledge lifecycle and prioritization library; no autonomous publishing. |
+| [Universal Skills Engine](skill-engine/README.md) | Local skill inventory, validation, packaging, governance, and trust tooling. Production trust remains disabled. |
 
-`skill-library/` contains skill content, not a separate npm package. Experimental real-agent evaluation work is not included in the product workspaces.
+`skill-library/` contains skill material, not a separate npm workspace. Experimental real-agent evaluation work is not part of these product packages.
 
 ## Set up a project
 
-The installer can create a project and a local knowledge copy. This command makes changes only after you include `--confirm`; replace the example paths with your own:
+The installer can create a new project and local knowledge copy. It writes only after explicit confirmation and preserves existing files:
 
 ```powershell
 npm run setup:project -- --workspace "C:\work" --project-name demo --knowledge-source "C:\path\to\agent-knowledge-engine" --confirm
 ```
 
-Review the target and output before using the command. Existing project files are preserved. For other workflows and limitations, see the [Universal Installer guide](universal-installer/README.md).
+Review the proposed target and output. For connecting an existing project, agent discovery, and synchronization controls, see the [Universal Installer guide](universal-installer/README.md).
+
+Project Bootstrap provides a separate plan/review/apply flow:
+
+```sh
+npm run bootstrap -- plan --target /absolute/path/to/project
+npm run bootstrap -- apply --target /absolute/path/to/project --plan-file /absolute/path/to/plan.json --confirm
+npm run bootstrap -- validate --target /absolute/path/to/project
+```
+
+`plan` and `validate` are read-only. `apply` requires a reviewed plan and confirmation. `init-git` initializes a local Git repository only; it does not commit or configure a remote.
+
+## Knowledge search and MCP
+
+```sh
+npm run search -- "<query>"
+npm run mcp
+```
+
+The root `.mcp.json` configures a local stdio server with read-oriented tools by default. Knowledge capture and rollback tools are disabled unless the server process explicitly receives `AI_SKILLS_ENABLE_MCP_WRITES=1`. The separate CLI exposes evidence-gated capture and rollback operations; review proposed content and provenance because the updater does not independently verify the truth of supplied claims. Hosts may retain tool inputs or logs under their own policies. See [Privacy](docs/PRIVACY.md).
+
+Local search and brain state is ignored by Git under `.knowledge-updater/` and `.ai-skills-brain/`. Do not share those directories without reviewing their contents.
+
+## Guarded synchronization
+
+Universal Installer synchronization accepts canonical Markdown paths and uses explicit authorization flags. Planning does not write. Apply can modify files and optionally create a commit; rollback creates a Git revert; push sends a selected commit to a remote. These operations require explicit authorization and must be reviewed before use. See the package guide for exact commands and limits.
 
 ## Develop and verify
 
-Run these from the repository root:
+```sh
+npm ci
+npm test
+npm run check
+npm run validate
+npm run integrity -- --check
+```
 
-| Command | Purpose |
-|---|---|
-| `npm test` | Run the workspace test suites |
-| `npm run check` | Run workspace syntax checks |
-| `npm run validate` | Check knowledge links, Agent Skill metadata, skill mirrors, workspace checks, and integrity data |
-| `npm run search -- "<query>"` | Search the shared Markdown knowledge |
-| `npm run mcp` | Start the local stdio MCP server |
+`npm test` runs every workspace suite. `npm run check` performs the workspace syntax checks. `npm run validate` checks repository knowledge, approved skill discovery and mirror consistency, syntax checks, and release integrity data. `npm run integrity` regenerates the distribution and release-integrity manifests; review its diff before accepting generated changes.
 
-The default MCP configuration exposes read-oriented tools. Capturing or rolling back knowledge is a separate, explicit local operation.
+The workspaces are `knowledge-updater`, `universal-installer`, `project-bootstrap`, `intelligence-engine`, and `skill-engine`. See each package README for commands and behavior.
 
-## Support and release status
+## Support and limits
 
-This repository includes instructions and packaging for GitHub Copilot and Codex-compatible agents. The six skills above are approved for both. Other integrations are documentation or adapter work, not a guarantee of live support. Confirm the supported skill locations and behavior with your host and version.
+Codex-compatible Agent Skills and GitHub Copilot skill copies are documented, with six skills approved for both. Their live host discovery and invocation have not been verified here. Ollama and local brain functions depend on the separately installed service and models. There is no formal OS support matrix; examples include PowerShell and POSIX shells, and operating-system permissions can affect filesystem tests such as symlink cases.
 
-The latest published release is `v1.2.2`. Changes on `main` after that tag are not part of a published release unless they are separately tagged and published.
+The repository does not silently enable production trust, automatic approval, unrestricted synchronization, or automatic publishing. The Intelligence Engine is experimental. Skill Engine production trust remains disabled. The MIT license does not independently establish third-party rights; review [Provenance and Rights](docs/PROVENANCE.md) and [Contribution guidance](CONTRIBUTING.md).
+
+## Release status
+
+The package metadata at this revision identifies version `1.2.3`. Check [GitHub Releases](https://github.com/EJprogrammer1231/agent-knowledge-engine/releases) for the published artifact corresponding to this source revision; changes on `main` may be newer than the latest release.
 
 ## Privacy and governance
 
-- Do not add credentials, private project rules, customer data, personal information, or private chat transcripts to shared guidance.
-- Review generated project files and any local state before committing or sharing them.
-- Read [Privacy and Data Handling](docs/PRIVACY.md), [Provenance and Rights](docs/PROVENANCE.md), and [Contribution guidance](CONTRIBUTING.md) before contributing.
-- This repository uses the MIT License. Its presence does not independently establish rights to third-party material.
+- Do not add credentials, customer or personal data, private project rules, or private chat transcripts to shared guidance or test fixtures.
+- Review generated project files, local indexes, logs, and other local state before committing or sharing them.
+- See [Privacy and Data Handling](docs/PRIVACY.md), [Provenance and Rights](docs/PROVENANCE.md), and [Contribution guidance](CONTRIBUTING.md).

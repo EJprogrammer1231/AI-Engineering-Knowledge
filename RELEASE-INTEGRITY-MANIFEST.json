@@ -1,12 +1,12 @@
 {
   "format": "AI-SKILLS release integrity inventory v1",
-  "generated_date": "2026-12-06",
+  "generated_date": "2026-12-08",
   "intended_repository": "EJprogrammer1231/agent-knowledge-engine",
   "candidate_status": "OWNER_APPROVAL_RESOLVED",
   "remote_verification": "verified with GitHub API and git ls-remote; remote main/tag state inspected",
-  "inventory_scope": "Regular files classified REQUIRED_PUBLIC_DISTRIBUTION, OPTIONAL_PUBLIC_DOCUMENTATION, or APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS; excludes runtime, owner-review, secret/sensitive, MOPA, unrelated/unapproved files, .git/**, node_modules/**, and this inventory itself.",
+  "inventory_scope": "Regular files classified REQUIRED_PUBLIC_DISTRIBUTION, OPTIONAL_PUBLIC_DOCUMENTATION, or APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS in the candidate snapshot; excludes local runtime caches, owner-review, secret/sensitive, MOPA, unrelated/unapproved files, .git/**, node_modules/**, and this inventory itself.",
   "file_count": 271,
-  "total_bytes": 1569511,
+  "total_bytes": 1581542,
   "self_hash_note": "This inventory does not hash itself. The file-level classification manifest omits its hash for the same non-recursive-integrity reason.",
   "skills": {
     "discovered_directory_count": 14,
@@ -802,8 +802,8 @@
     },
     {
       "path": "06-audit/PUBLIC-DISTRIBUTION-MANIFEST-20261205.json",
-      "size_bytes": 159206,
-      "sha256": "6d8cc5abbe8ecb880ff849b431a9ba595d820d24fd99535bc84f4e07039aad3b",
+      "size_bytes": 159394,
+      "sha256": "ec47ae160ea1118feda82be740157d95d89756fe5b904da77fe3456bf61f7cfc",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
       "integrity_mode": "text-lf"
     },
@@ -886,8 +886,8 @@
     },
     {
       "path": "08-governance/changelog.md",
-      "size_bytes": 5743,
-      "sha256": "73e72c82ffeee65df725627f2a494eea2a6b104e6cf3d5cec953fb87e5e08192",
+      "size_bytes": 6484,
+      "sha256": "5280e148c44d1bd875830dbc1d7f70b90d5613f71074bba275f6d8f822e5b537",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1229,8 +1229,8 @@
     },
     {
       "path": "MANIFEST.json",
-      "size_bytes": 3146,
-      "sha256": "d2489cfb65dd82683acf65b1a1e39eac046312bc0d4662d19eb5b67f54ecdeda",
+      "size_bytes": 3160,
+      "sha256": "c5ff862f32249d079c44db7d90440e7b18eb662d08fb21b421c3c17cbed14b03",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1250,8 +1250,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 5829,
-      "sha256": "05478d54d56cadddd1ff3b1662eebde8b2cddadbb9a7ea18468c3fb65b11f7f2",
+      "size_bytes": 8247,
+      "sha256": "66295ffcceaa5a88be89d2b3fd14c9838bd5558ce8d4f0f0c6049af303a53cde",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1264,8 +1264,8 @@
     },
     {
       "path": "ROADMAP.md",
-      "size_bytes": 10628,
-      "sha256": "18c555d51592beb7f9f0c2d7ca89d1f0c2e72b516e8e96bd573acd9eef42cda5",
+      "size_bytes": 12357,
+      "sha256": "65455b997cb7224d3dc0b5d41eaa9c8f7bd66b5e680a174f007dda167cf2a1a3",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
       "integrity_mode": "text-lf"
     },
@@ -1355,8 +1355,8 @@
     },
     {
       "path": "knowledge-updater/README.md",
-      "size_bytes": 2724,
-      "sha256": "8bc0e8316e6451a517ab7f8306f92d5847257dd06d8d9491ef574ae0ec99395a",
+      "size_bytes": 3033,
+      "sha256": "84500177cfbadec865e94b239439cb575d39c8051b88834a362a5ec490b9c1ad",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1433,14 +1433,14 @@
     {
       "path": "package-lock.json",
       "size_bytes": 2212,
-      "sha256": "fc605e1d79af880404668bf111b31ab987d169b5fbdc952439b47804936b0edf",
+      "sha256": "131386b1dd06c940176f141b8266710bd5754a13196ee21f0c3f109cfda28334",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
     {
       "path": "package.json",
       "size_bytes": 1139,
-      "sha256": "b06aadf7c93f6c1f92d9052e547612cb335ac615544bcd22b1c63f649cd8bf2d",
+      "sha256": "5354ff8eec14874e1b8eb9af9a964368502c1ddc1f977c7ba913a66602912571",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1628,8 +1628,8 @@
     },
     {
       "path": "scripts/generate-release-integrity.mjs",
-      "size_bytes": 33549,
-      "sha256": "c7ee72dbed1152694a31b7a9118cee5544afd14b3d10fa33ac44e648eedd1ad1",
+      "size_bytes": 35459,
+      "sha256": "a39e28ed305592870412f1b0656f79f3cb54607a27070afdd9ab870271962b4a",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1887,8 +1887,8 @@
     },
     {
       "path": "skill-engine/test/skill-engine.test.mjs",
-      "size_bytes": 48750,
-      "sha256": "2de9fceb4b943649a22a76abe5a32441c8e99951b9e53bed20b56f6567edaf51",
+      "size_bytes": 48642,
+      "sha256": "8f86b30bd1c3a17abfd5d2d067ec19165c260b8f061f42fd5b152a6185c8dfdf",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1908,8 +1908,8 @@
     },
     {
       "path": "universal-installer/README.md",
-      "size_bytes": 5153,
-      "sha256": "377392074aaa1cdda2c3ab4eb7411f0ba218afbbe370511d897203c82813efac",
+      "size_bytes": 6210,
+      "sha256": "17dd1006524a71304a56e308ef6ad2f09a07aa694efaf02e73ef4cf54c4a86ec",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1943,8 +1943,8 @@
     },
     {
       "path": "universal-installer/src/ollama-adapter.mjs",
-      "size_bytes": 8003,
-      "sha256": "e86c99f9080384bccb28917235e3ca61a77f41ce711fc792c8f5fb05f9df3527",
+      "size_bytes": 9142,
+      "sha256": "a377d3edbe8dff09c9c48b159403a2ec2d54c5192321a593faa790c901362de7",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1978,8 +1978,8 @@
     },
     {
       "path": "universal-installer/test/ollama-adapter.test.mjs",
-      "size_bytes": 7364,
-      "sha256": "e3dc73a4dcaf3e4a8a21ed327a61c656dbacadbfce80dfe5775d6a89389417bd",
+      "size_bytes": 9998,
+      "sha256": "b04f5ed63efd1b4c302f0f9122e89e928eb36189b53a882e30f1ba25aafd4a1d",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },

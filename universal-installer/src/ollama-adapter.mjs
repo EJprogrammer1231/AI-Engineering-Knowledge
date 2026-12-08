@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 
 export const DEFAULT_OLLAMA_ENDPOINT = "http://127.0.0.1:11434";
+const MAX_RESPONSE_BYTES = 8 * 1024 * 1024;
 
 function text(value) {
   return String(value || "").trim();
@@ -62,8 +63,38 @@ async function requestJson(fetchImpl, url, options = {}, timeoutMs = 5000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const response = await fetchImpl(url, { ...options, signal: controller.signal });
-    const body = await response.text();
+    const response = await fetchImpl(url, { ...options, redirect: "error", signal: controller.signal });
+    const declaredLength = response.headers?.get?.("content-length");
+    if (/^\d+$/.test(declaredLength || "") && Number(declaredLength) > MAX_RESPONSE_BYTES) {
+      if (response.body?.cancel) {
+        try { await response.body.cancel(); } catch {}
+      }
+      throw new Error("Ollama response exceeds the 8 MiB limit.");
+    }
+    let body;
+    if (response.body?.getReader) {
+      const reader = response.body.getReader();
+      const chunks = [];
+      let totalBytes = 0;
+      try {
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          const chunk = Buffer.from(value);
+          totalBytes += chunk.byteLength;
+          if (totalBytes > MAX_RESPONSE_BYTES) {
+            await reader.cancel().catch(() => {});
+            throw new Error("Ollama response exceeds the 8 MiB limit.");
+          }
+          chunks.push(chunk);
+        }
+        body = Buffer.concat(chunks, totalBytes).toString("utf8");
+      } finally {
+        reader.releaseLock();
+      }
+    } else {
+      throw new Error("Ollama response body is unavailable.");
+    }
     let json = null;
     try { json = body ? JSON.parse(body) : null; } catch {}
     if (!response.ok) throw new Error(`Ollama API returned HTTP ${response.status}.`);

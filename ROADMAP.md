@@ -1,13 +1,13 @@
 # AI-SKILLS Roadmap
 
-Status values: `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED`, `PASSED`, `PASSED_WITH_DOCUMENTED_LIMITATIONS`.
+Status values: `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED`, `PASSED`, `PASSED_WITH_DOCUMENTED_LIMITATIONS`, `SUPERSEDED_HISTORICAL`.
 
 ## Public Release
 
 - Objective: publish a verified, sanitized AI-SKILLS release.
 - Status: `PASSED_WITH_DOCUMENTED_LIMITATIONS`
 - Exit criteria: reconstructed candidate, excluded-material contamination checks, security and rights evidence, integrity verification, authenticated GitHub push, tag, and release verification.
-- Evidence: verified public repository, `main` branch, `v1.1.0` tag, and GitHub Release.
+- Evidence: public repository, `main` branch, and published release `v1.2.2`; the current `v1.2.3` candidate is covered by the M24 gate below.
 - Limitation: independent file-by-file legal rights review remains a documented publication limitation.
 
 ## Intelligence Expansion
@@ -101,6 +101,8 @@ Status values: `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED`, `PASSED`, `PASSED_WITH_D
 - Authorization: `COMMIT_NOT_AUTHORIZED`. M22 is read-only with respect to Git, staging, commits, pushes, tags, releases, and publication.
 - Internal reports: see `12-archive/release-evidence/M22-PUBLIC-CONTENT-REVIEW.md`, `12-archive/release-evidence/M22-SECRET-AND-PRIVACY-REVIEW.md`, `12-archive/release-evidence/M22-SKILL-AND-PROVENANCE-REVIEW.md`, `12-archive/release-evidence/M22-DEPENDENCY-AND-INSTALLATION-REVIEW.md`, `12-archive/release-evidence/M22-SECURITY-CLAIMS-REVIEW.md`, `12-archive/release-evidence/M22-RELEASE-SCOPE-RECONCILIATION.md`, `12-archive/release-evidence/M22-OWNER-DECISIONS-REQUIRED.md`, and `12-archive/release-evidence/M22-END-TO-END-REPORT.md`.
 
+- Historical status: the integrity mismatch was subsequently addressed before the published `v1.2.2` release. M22's blocked status and reports are preserved as evidence of the state at that time; the current candidate still runs the integrity gate.
+
 ## M23 v1.2.1 Release Candidate Implementation
 
 - Objective: remediate M22 integrity findings and prepare the exact v1.2.1 release candidate.
@@ -108,3 +110,14 @@ Status values: `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED`, `PASSED`, `PASSED_WITH_D
 - Scope: preserve the existing published v1.2.0 release, approved distribution scope, exclusions, provenance declarations, and protected skill hashes.
 - Evidence: root package and manifest metadata identify the candidate as v1.2.1; the release generator will classify M16-M24 review evidence as internal.
 - Limitation: clean-clone reproducibility, exact staged scope, commit, remote synchronization, tag, and GitHub Release remain gates for the authorized workflow.
+
+- Historical status: this section records its original v1.2.1 candidate state. Later repository metadata and remote history record v1.2.2 as the latest published release; M24 tracks the new candidate.
+
+## M24 v1.2.3 Security Hardening and Release
+
+- Objective: apply bounded local Ollama response handling, complete developer documentation, validate the exact public candidate, and publish only after all release gates pass.
+- Status: `IN_PROGRESS`
+- Scope: Ollama redirect rejection, 8 MiB response bound, timeout behavior, regression tests, five-workspace README consistency, and synchronized `1.2.3` release metadata. Preserve the owner-approved six Codex/Copilot skills, distribution exclusions, and disabled production trust.
+- Evidence to collect: clean clone; `npm ci`, `npm test`, `npm run check`, `npm run validate`, integrity generation followed by validation, dependency audit, installed-model Ollama check, and brain status/doctor/index/search/inspect/benchmark.
+- Limitations: live Codex/Copilot skill discovery and invocation remain unverified. Symlink tests may be skipped when the host disallows symlink creation. Independent legal clearance remains outside this release evidence.
+- Authorization: normal commit, push, version tag, and GitHub Release are authorized after the gates pass. Do not publish if a required gate fails or an unresolved Critical/High security issue remains.

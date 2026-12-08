@@ -1,14 +1,21 @@
 # Changelog
 
-## Unreleased - GitHub Copilot skills and clearer onboarding
+## 1.2.3 - Local Provider Hardening and Release Documentation
 
-- Approved five additional Agent Skills for GitHub Copilot as well as Codex-compatible agents, and added complete `.github/skills/` mirrors.
+- Hardened Ollama HTTP requests against redirects, unbounded responses, and stalled requests; added focused regression coverage.
+- Corrected the Skill Engine inventory test to match the owner's six approved skills and retained sample exclusion.
+- Completed root and package onboarding for all five workspaces, local brain and Ollama workflows, authorization boundaries, and runtime-state behavior.
+- Recorded that Codex and Copilot host discovery/invocation remain unverified.
+- Preserved the disabled production trust policy, explicit synchronization approval, and existing distribution exclusions.
+- Reconciled package, lockfile, distribution, and release-integrity metadata for version 1.2.3. Publication status is recorded on GitHub Releases.
+
+## 1.2.2 - GitHub Copilot Skills, Installer, and Integrity Remediation
+
+- Approved six additional Agent Skills for GitHub Copilot as well as Codex-compatible agents, and added complete `.github/skills/` mirrors.
 - Added validation that Copilot mirrors have the same files and bytes as their canonical `.agents/skills/` sources.
 - Updated the Universal Skills Engine inventory to recognize approved mirrors without flagging them as duplicate or unapproved skills.
 - Rewrote the root README for simpler setup, clearer package descriptions, and accurate host-support limitations.
-- Updated current repository metadata and provenance documentation without creating a new release.
-
-## 1.2.2 - Installer and Integrity Remediation
+- Updated current repository metadata and provenance documentation.
 
 - Hardened destination handling for exclusive creation, atomic replacement, final identity/content verification, and temporary-file cleanup.
 - Strengthened commit-enabled synchronization with exact staged-path and staged-blob verification.

@@ -580,11 +580,8 @@ test("packaging preview describes Copilot and Codex outputs without transformati
 test("repository inventory recognizes approved Copilot mirrors without treating them as duplicate skills", async () => {
   const result = await inventorySkills(repositoryRoot);
   const retainedProposal = result.skills.find((skill) => skill.id === "read-only-change-review");
-  assert.equal(result.skillCount, 15);
-  if (retainedProposal) {
-    assert.equal(retainedProposal.approval.status, "proposed");
-    assert.equal(retainedProposal.approval.scope, "none");
-  }
+  assert.equal(result.skillCount, 14);
+  assert.equal(retainedProposal, undefined);
   const approvedSkills = result.skills.filter((skill) => skill.approval.scope === "CODEX_AND_GITHUB_COPILOT");
   assert.equal(approvedSkills.length, 12);
   for (const skill of approvedSkills) {

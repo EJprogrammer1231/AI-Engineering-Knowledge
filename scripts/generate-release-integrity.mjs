@@ -97,6 +97,10 @@ const additions = new Map([
   ["06-audit/AI-SKILLS-DISTRIBUTION-VALIDATION-20261205.md", ["OPTIONAL_PUBLIC_DOCUMENTATION", "Sanitized observed fresh-copy validation report for the unreleased candidate distribution."]],
   ["07-evaluation/retrieval-benchmark-v1/results-20261205-final-snapshot.json", ["REQUIRED_PUBLIC_DISTRIBUTION", "Reproduced v1 benchmark results for the current candidate corpus snapshot, including source hashes and per-category metrics."]]
 ]);
+const requiredAbsentExclusions = new Map([
+  ["skill-library/skills/read-only-change-review/SKILL.md", "Owner-directed exclusion of a proposed, unapproved engine sample; retain source and validation evidence internally, with no public or host-discoverable package."],
+  ["skill-library/skills/read-only-change-review/skill.json", "Owner-directed exclusion of a proposed, unapproved engine sample; retain source and validation evidence internally, with no public or host-discoverable package."]
+]);
 
 function hash(content) {
   return createHash("sha256").update(content).digest("hex");
@@ -126,7 +130,7 @@ function safePath(value) {
 async function listRegularFiles(directory, relative = "") {
   const found = [];
   for (const entry of await readdir(directory, { withFileTypes: true })) {
-    if (entry.name === ".git" || entry.name === "node_modules") continue;
+    if ([".git", "node_modules", ".knowledge-updater", ".ai-skills-brain"].includes(entry.name)) continue;
     const absolute = path.join(directory, entry.name);
     const file = relative ? `${relative}/${entry.name}` : entry.name;
     const info = await lstat(absolute);
@@ -216,10 +220,30 @@ async function updateInventory() {
     }
   }
   const migratableOwnerReviewRoot = (file) => expectedReleaseEvidencePaths.has(`${releaseEvidencePrefix}${file}`);
-  const missing = [...previous.keys()].filter((file) =>
-    !current.has(file) && !migratableOwnerReviewRoot(file) && !approvedRenames.has(file)
+  const missingPublic = [...previous.keys()].filter((file) =>
+    !current.has(file) && !migratableOwnerReviewRoot(file) && !approvedRenames.has(file) &&
+    distributable.has(previous.get(file)?.classification)
   );
-  if (missing.length) throw new Error(`Manifest paths are missing from the candidate worktree: ${missing.join(", ")}`);
+  if (missingPublic.length) {
+    throw new Error(`Public distribution files are missing from the candidate worktree: ${missingPublic.join(", ")}`);
+  }
+  // Missing excluded and owner-review paths remain explicit records, but are never exported or hashed.
+  // Missing distributable paths still fail closed above.
+  const absentExcludedEntries = [...previous.values()]
+    .filter((entry) => !current.has(entry.path) && !distributable.has(entry.classification))
+    .map((entry) => ({ ...entry, size_bytes: null, sha256: null }));
+  for (const [file, rationale] of requiredAbsentExclusions) {
+    if (!current.has(file) && !previous.has(file)) {
+      absentExcludedEntries.push({
+        path: file,
+        classification: "EXCLUDE_UNRELATED_OR_UNAPPROVED",
+        rationale,
+        integrity_mode: integrityModeForPath(file),
+        size_bytes: null,
+        sha256: null
+      });
+    }
+  }
 
   manifest.files = [];
   for (const file of paths) {
@@ -304,19 +328,22 @@ async function updateInventory() {
       : null;
     manifest.files.push(entry);
   }
+  manifest.files.push(...absentExcludedEntries);
+  manifest.files.sort((left, right) => left.path < right.path ? -1 : left.path > right.path ? 1 : 0);
 
   const counts = Object.fromEntries([...classes].map((classification) => [
     classification,
     manifest.files.filter((entry) => entry.classification === classification).length
   ]));
   manifest.generated_date = new Date().toISOString().slice(0, 10);
-  manifest.purpose = "File-level classification of the current candidate worktree for public developer distribution and approved Codex and GitHub Copilot Agent Skills.";
+  manifest.purpose = "File-level classification of the current candidate snapshot for public developer distribution and approved Codex and GitHub Copilot Agent Skills.";
+  manifest.scope = "Regular candidate files present in this snapshot, plus retained explicit records for excluded or owner-review paths absent from the clone; excludes .git internals, node_modules, and local .knowledge-updater/.ai-skills-brain runtime caches.";
   manifest.approved_agent_skills_record = "APPROVED-AGENT-SKILLS-20261206.json";
   delete manifest.approved_codex_only_agent_skills_record;
   manifest.file_count = manifest.files.length;
   manifest.classes = [...classes];
   manifest.classification_counts = counts;
-  manifest.snapshot_warning = "This inventory records the local candidate worktree, including uncommitted files. It is not proof that these files exist in a remote clone or are approved for publication.";
+  manifest.snapshot_warning = "This inventory records the current candidate snapshot. Explicit excluded or owner-review entries may be retained even when their source files are absent; such records are not proof that the files exist in a remote clone or are approved for publication.";
   manifest.self_hash_note = "The file-level manifest and RELEASE-INTEGRITY-MANIFEST.json are not self-hashed here; the release inventory separately hashes this manifest.";
   manifest.hash_policy = "Known UTF-8 text files use CRLF-to-LF canonical bytes; binary and unrecognized file types use exact raw bytes. SHA-256 and size are recorded for required, optional, and approved Codex/Copilot public files, except the two inventory files to avoid self-reference. Owner-review and excluded files have null SHA-256.";
   await writeJson(distributionPath, manifest);
@@ -335,7 +362,7 @@ async function writeReleaseInventory(manifest, rootManifest) {
   release.generated_date = new Date().toISOString().slice(0, 10);
   release.remote_verification = "verified with GitHub API and git ls-remote; remote main/tag state inspected";
   release.candidate_status = "OWNER_APPROVAL_RESOLVED";
-  release.inventory_scope = "Regular files classified REQUIRED_PUBLIC_DISTRIBUTION, OPTIONAL_PUBLIC_DOCUMENTATION, or APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS; excludes runtime, owner-review, secret/sensitive, MOPA, unrelated/unapproved files, .git/**, node_modules/**, and this inventory itself.";
+  release.inventory_scope = "Regular files classified REQUIRED_PUBLIC_DISTRIBUTION, OPTIONAL_PUBLIC_DOCUMENTATION, or APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS in the candidate snapshot; excludes local runtime caches, owner-review, secret/sensitive, MOPA, unrelated/unapproved files, .git/**, node_modules/**, and this inventory itself.";
   release.self_hash_note = "This inventory does not hash itself. The file-level classification manifest omits its hash for the same non-recursive-integrity reason.";
   release.file_count = files.length;
   release.total_bytes = files.reduce((total, entry) => total + entry.size_bytes, 0);
