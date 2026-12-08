@@ -41,8 +41,8 @@ const updates = new Map([
   ["OLLAMA-COMPATIBILITY-REPORT.md", ["EXCLUDE_PRIVATE_OR_RUNTIME", "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution."]],
   ["OLLAMA-SETUP-GUIDE.md", ["EXCLUDE_PRIVATE_OR_RUNTIME", "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution."]],
   ["OLLAMA-TEST-REPORT.md", ["EXCLUDE_PRIVATE_OR_RUNTIME", "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution."]],
-  ["skill-library/skills/read-only-change-review/SKILL.md", ["EXCLUDE_UNRELATED_OR_UNAPPROVED", "Owner-directed exclusion of a proposed, unapproved engine sample; retain source and validation evidence internally, with no public or host-discoverable package."]],
-  ["skill-library/skills/read-only-change-review/skill.json", ["EXCLUDE_UNRELATED_OR_UNAPPROVED", "Owner-directed exclusion of a proposed, unapproved engine sample; retain source and validation evidence internally, with no public or host-discoverable package."]],
+  ["skill-library/skills/read-only-change-review/SKILL.md", ["EXCLUDE_UNRELATED_OR_UNAPPROVED", "Preserved source copy remains internal; the owner-approved canonical package and Copilot mirror are distributed only from the approved host-discovery locations."]],
+  ["skill-library/skills/read-only-change-review/skill.json", ["EXCLUDE_UNRELATED_OR_UNAPPROVED", "Preserved source metadata remains internal; the owner-approved canonical package and Copilot mirror are distributed only from the approved host-discovery locations."]],
   ["skill-library/skills/verified-engineering-workflow/SKILL.md", ["EXCLUDE_UNRELATED_OR_UNAPPROVED", "Proposed source implementation retained internally; publication is represented only by the approved canonical and Copilot host-discovery copies."]],
   ["skill-library/skills/verified-engineering-workflow/skill.json", ["EXCLUDE_UNRELATED_OR_UNAPPROVED", "Unapproved proposal metadata retained internally; publication is represented only by the approved canonical host-discovery package."]],
   ["M16-CLEAN-CLONE-VALIDATION.md", ["NEEDS_OWNER_REVIEW", "Historical M16 clean-clone evidence is superseded by M17 and retained internally; not selected as current public engineering documentation."]],
@@ -87,7 +87,8 @@ const updates = new Map([
 const additions = new Map([
   ["V1.2.1-RELEASE-NOTES-DRAFT.md", ["NEEDS_OWNER_REVIEW", "Internal v1.2.1 release-notes draft is excluded from the public payload."]],
   ["scripts/validate-agent-skill-discovery.mjs", ["REQUIRED_PUBLIC_DISTRIBUTION", "Automated validation for approved Codex and GitHub Copilot skill metadata, discovery paths, and byte-identical mirrors."]],
-  ["06-audit/APPROVED-AGENT-SKILLS-20261206.json", ["OPTIONAL_PUBLIC_DOCUMENTATION", "Owner approval, provenance, license, dependency, and host-scope record for the six approved Agent Skills."]],
+  ["06-audit/APPROVED-AGENT-SKILLS-20261206.json", ["OPTIONAL_PUBLIC_DOCUMENTATION", "Owner approval, provenance, license, dependency, and host-scope record for the original six approved Agent Skills."]],
+  ["06-audit/APPROVED-AGENT-SKILLS-20261208.json", ["OPTIONAL_PUBLIC_DOCUMENTATION", "Owner authorization, provenance, security review, host scope, compatibility limits, and rollback record for read-only-change-review."]],
   ["package.json", ["REQUIRED_PUBLIC_DISTRIBUTION", "Root npm workspace manifest for centralized installation and aggregate developer commands."]],
   ["package-lock.json", ["REQUIRED_PUBLIC_DISTRIBUTION", "Root npm lockfile for reproducible workspace installation."]],
   ["skill-engine/package.json", ["REQUIRED_PUBLIC_DISTRIBUTION", "Workspace package manifest for Universal Skills Engine source, tests, and checks."]],
@@ -98,8 +99,8 @@ const additions = new Map([
   ["07-evaluation/retrieval-benchmark-v1/results-20261205-final-snapshot.json", ["REQUIRED_PUBLIC_DISTRIBUTION", "Reproduced v1 benchmark results for the current candidate corpus snapshot, including source hashes and per-category metrics."]]
 ]);
 const requiredAbsentExclusions = new Map([
-  ["skill-library/skills/read-only-change-review/SKILL.md", "Owner-directed exclusion of a proposed, unapproved engine sample; retain source and validation evidence internally, with no public or host-discoverable package."],
-  ["skill-library/skills/read-only-change-review/skill.json", "Owner-directed exclusion of a proposed, unapproved engine sample; retain source and validation evidence internally, with no public or host-discoverable package."]
+  ["skill-library/skills/read-only-change-review/SKILL.md", "Preserved source copy remains internal; the owner-approved canonical package and Copilot mirror are distributed only from the approved host-discovery locations."],
+  ["skill-library/skills/read-only-change-review/skill.json", "Preserved source metadata remains internal; the owner-approved canonical package and Copilot mirror are distributed only from the approved host-discovery locations."]
 ]);
 
 function hash(content) {
@@ -260,7 +261,7 @@ async function updateInventory() {
     const publicMilestone = /^(?:M14|M15|M16|M17)-.+\.md$/.test(file);
     const requiredEngine = file.startsWith("skill-engine/") || file.startsWith("skill-library/");
     const architectureDocumentation = file === "UNIVERSAL-SKILLS-ENGINE-ARCHITECTURE.md";
-    const candidateSkill = /^(?:\.agents|\.github)\/skills\/(?:project-evidence-documentation|web-color-system|web-content-clarity|web-responsive-design|web-typography|verified-engineering-workflow)\//.test(file);
+    const candidateSkill = /^(?:\.agents|\.github)\/skills\/(?:project-evidence-documentation|web-color-system|web-content-clarity|web-responsive-design|web-typography|verified-engineering-workflow|read-only-change-review)\//.test(file);
     if (archivedReleaseEvidence) {
       entry = {
         path: file,

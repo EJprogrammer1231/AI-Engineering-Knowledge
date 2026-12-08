@@ -51,7 +51,7 @@ Brain indexing and rebuilding write generated local data under `.ai-skills-brain
 
 Two general repository skills are available under `.agents/skills/`: `agent-skill-builder` and `knowledge-updater`.
 
-Six additional skills are owner-approved for Codex-compatible agents and GitHub Copilot:
+Seven additional skills are owner-approved for Codex-compatible agents and GitHub Copilot:
 
 - Project evidence documentation
 - Web color systems
@@ -59,8 +59,9 @@ Six additional skills are owner-approved for Codex-compatible agents and GitHub 
 - Web responsive design
 - Web typography
 - Verified engineering workflow
+- Read-only change review
 
-Codex-compatible tools use canonical `.agents/skills/` folders. GitHub Copilot mirrors are in `.github/skills/`; repository validation checks that the six mirrors match their canonical source files. The approval record and [skill index](09-shared-knowledge/skill-index.md) describe their scope. Live host discovery and invocation have not been verified in this environment. Claude and other hosts are documented or adapter-level only; repository files do not prove host compatibility.
+Codex-compatible tools use canonical `.agents/skills/` folders. GitHub Copilot mirrors are in `.github/skills/`; repository validation checks that all seven mirrors match their canonical source files. The [approval records](06-audit/) and [skill index](09-shared-knowledge/skill-index.md) describe their scope. Live host discovery and invocation have not been verified in this environment. Claude and other hosts are documented or adapter-level only; repository files do not prove host compatibility.
 
 ## Packages
 
@@ -125,13 +126,13 @@ The workspaces are `knowledge-updater`, `universal-installer`, `project-bootstra
 
 ## Support and limits
 
-Codex-compatible Agent Skills and GitHub Copilot skill copies are documented, with six skills approved for both. Their live host discovery and invocation have not been verified here. Ollama and local brain functions depend on the separately installed service and models. There is no formal OS support matrix; examples include PowerShell and POSIX shells, and operating-system permissions can affect filesystem tests such as symlink cases.
+Codex-compatible Agent Skills and GitHub Copilot skill copies are documented, with seven skills approved for both. Their live host discovery and invocation have not been verified here. Ollama and local brain functions depend on the separately installed service and models. There is no formal OS support matrix; examples include PowerShell and POSIX shells, and operating-system permissions can affect filesystem tests such as symlink cases.
 
 The repository does not silently enable production trust, automatic approval, unrestricted synchronization, or automatic publishing. The Intelligence Engine is experimental. Skill Engine production trust remains disabled. The MIT license does not independently establish third-party rights; review [Provenance and Rights](docs/PROVENANCE.md) and [Contribution guidance](CONTRIBUTING.md).
 
 ## Release status
 
-The package metadata at this revision identifies version `1.2.3`. Check [GitHub Releases](https://github.com/EJprogrammer1231/agent-knowledge-engine/releases) for the published artifact corresponding to this source revision; changes on `main` may be newer than the latest release.
+The package metadata at this revision identifies version `1.3.0`. Check [GitHub Releases](https://github.com/EJprogrammer1231/agent-knowledge-engine/releases) for the published artifact corresponding to this source revision; changes on `main` may be newer than the latest release.
 
 ## Privacy and governance
 

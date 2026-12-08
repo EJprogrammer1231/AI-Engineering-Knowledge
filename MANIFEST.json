@@ -1,15 +1,16 @@
 {
   "name": "Agent Knowledge Engine",
-  "version": "1.2.3",
+  "version": "1.3.0",
   "published_releases": [
     "v1.0.0",
     "v1.1.0",
     "v1.2.0",
     "v1.2.1",
     "v1.2.2",
-    "v1.2.3"
+    "v1.2.3",
+    "v1.3.0"
   ],
-  "updated_date": "2026-12-06",
+  "updated_date": "2026-12-08",
   "status": "post-release-maintenance",
   "license": "MIT",
   "purpose": "A provider-agnostic engineering knowledge platform for AI coding agents, combining reusable skills, intelligent knowledge updates, project bootstrapping, governance, and universal integrations.",
@@ -38,7 +39,8 @@
     ".agents/skills/web-content-clarity/SKILL.md",
     ".agents/skills/web-responsive-design/SKILL.md",
     ".agents/skills/web-typography/SKILL.md",
-    ".agents/skills/verified-engineering-workflow/SKILL.md"
+    ".agents/skills/verified-engineering-workflow/SKILL.md",
+    ".agents/skills/read-only-change-review/SKILL.md"
   ],
   "copilot_skill_mirrors": [
     ".github/skills/project-evidence-documentation/SKILL.md",
@@ -46,7 +48,8 @@
     ".github/skills/web-content-clarity/SKILL.md",
     ".github/skills/web-responsive-design/SKILL.md",
     ".github/skills/web-typography/SKILL.md",
-    ".github/skills/verified-engineering-workflow/SKILL.md"
+    ".github/skills/verified-engineering-workflow/SKILL.md",
+    ".github/skills/read-only-change-review/SKILL.md"
   ],
   "candidate_agent_skills": [],
   "root_files": [
@@ -75,6 +78,7 @@
     "06-audit/PUBLIC-DISTRIBUTION-MANIFEST-20261205.json",
     "RELEASE-INTEGRITY-MANIFEST.json",
     "06-audit/APPROVED-AGENT-SKILLS-20261206.json",
+    "06-audit/APPROVED-AGENT-SKILLS-20261208.json",
     "scripts/validate-agent-skill-discovery.mjs"
   ],
   "integrity_manifest": "RELEASE-INTEGRITY-MANIFEST.json",

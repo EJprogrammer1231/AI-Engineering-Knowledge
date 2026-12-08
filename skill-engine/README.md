@@ -28,7 +28,7 @@ The repository root package scripts and existing manifests are intentionally not
 
 ## Fixture and packaging boundary
 
-The preview and packaging tests use only `test/fixtures/sample-skill`, which is proposed and not installable. Preview does not create host-discovery directories. Actual package generation is an explicit caller-selected operation and does not approve or publish a skill. No candidate proposal is included in this package's public distribution.
+The preview and packaging tests use only `test/fixtures/sample-skill`, which is proposed and not installable. Preview does not create host-discovery directories. Actual package generation is an explicit caller-selected operation and does not approve or publish a skill. No unapproved candidate proposal is included in the public distribution. The owner-approved `read-only-change-review` Skill is distributed from its canonical `.agents/skills/` package and its `.github/skills/` mirror; the preserved `skill-library/` source copy remains excluded.
 
 ## Milestone 4 approval and release governance
 

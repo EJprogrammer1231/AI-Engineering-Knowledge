@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "read-only-change-review",
+  "version": "1.0.0",
+  "description": "Review a supplied code change for scope, correctness, and risks without modifying files. Use when asked to inspect or assess a diff.",
+  "provenance": {
+    "kind": "first_party",
+    "record": "../../../06-audit/APPROVED-AGENT-SKILLS-20261208.json",
+    "sources": [
+      "../../../06-audit/APPROVED-AGENT-SKILLS-20261208.json",
+      "Repository-authored content; no third-party code, prose, scripts, or assets."
+    ]
+  },
+  "approval": {
+    "status": "approved",
+    "scope": "host-limited",
+    "approvedHosts": [
+      "codex",
+      "copilot"
+    ],
+    "record": "06-audit/APPROVED-AGENT-SKILLS-20261208.json"
+  },
+  "content": {
+    "algorithm": "sha256",
+    "sha256": "63c4fb3b5c4856f6b1c57deba90c213a5f3f13c4d24b7cb9341a26cb0f75ff01"
+  },
+  "compatibility": {
+    "copilot": {
+      "status": "not_tested",
+      "surfaces": [
+        "GitHub Copilot project skill location; live discovery and invocation were not exercised for this release."
+      ]
+    },
+    "codex": {
+      "status": "not_tested",
+      "surfaces": [
+        "Codex project skill location; live discovery and invocation were not exercised for this release."
+      ]
+    }
+  },
+  "requiredCapabilities": [],
+  "dependencies": [],
+  "riskClassification": "low",
+  "lifecycleStatus": "approved"
+}

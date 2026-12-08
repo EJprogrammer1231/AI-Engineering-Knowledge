@@ -51,9 +51,13 @@ const approvalRecord = JSON.parse(await readFile(
   path.join(root, "06-audit/APPROVED-AGENT-SKILLS-20261206.json"),
   "utf8"
 ));
+const newApprovalRecord = JSON.parse(await readFile(
+  path.join(root, "06-audit/APPROVED-AGENT-SKILLS-20261208.json"),
+  "utf8"
+));
 
 
-const expected = [
+const historicallyApproved = [
   "project-evidence-documentation",
   "web-color-system",
   "web-content-clarity",
@@ -61,25 +65,39 @@ const expected = [
   "web-typography",
   "verified-engineering-workflow"
 ];
+const expected = [...historicallyApproved, "read-only-change-review"];
 const approvedPaths = manifest.approved_agent_skills || [];
 const mirrorPaths = manifest.copilot_skill_mirrors || [];
-if (approvedPaths.length !== 6) errors.push("MANIFEST.json must list exactly six approved Agent Skill sources.");
-if (mirrorPaths.length !== 6) errors.push("MANIFEST.json must list exactly six Copilot skill mirrors.");
+if (approvedPaths.length !== expected.length) errors.push(`MANIFEST.json must list exactly ${expected.length} approved Agent Skill sources.`);
+if (mirrorPaths.length !== expected.length) errors.push(`MANIFEST.json must list exactly ${expected.length} Copilot skill mirrors.`);
 const expectedPaths = expected.map((name) => `.agents/skills/${name}/SKILL.md`);
 const expectedMirrorPaths = expectedPaths.map((skillPath) =>
   skillPath.replace(".agents/skills/", ".github/skills/")
 );
 if (JSON.stringify([...approvedPaths].sort()) !== JSON.stringify([...expectedPaths].sort())) {
-  errors.push("MANIFEST.json approved Agent Skill sources do not match the six approved skills.");
+  errors.push("MANIFEST.json approved Agent Skill sources do not match the seven approved skills.");
 }
 if (JSON.stringify([...mirrorPaths].sort()) !== JSON.stringify([...expectedMirrorPaths].sort())) {
-  errors.push("MANIFEST.json Copilot mirrors do not match the six approved skills.");
+  errors.push("MANIFEST.json Copilot mirrors do not match the seven approved skills.");
 }
 if (approvalRecord.status !== "OWNER_APPROVAL_RESOLVED") errors.push("Approval record status must be OWNER_APPROVAL_RESOLVED.");
 if (approvalRecord.approved_host_scope !== "CODEX_AND_GITHUB_COPILOT") {
   errors.push("Approval record host scope must be CODEX_AND_GITHUB_COPILOT.");
 }
-if (approvalRecord.skills.length !== 6) errors.push("Approval record must contain exactly six skills.");
+if (approvalRecord.skills.length !== historicallyApproved.length) errors.push("Historical approval record must retain exactly six skills.");
+if (newApprovalRecord.status !== "OWNER_APPROVAL_RESOLVED") {
+  errors.push("New skill approval record status must be OWNER_APPROVAL_RESOLVED.");
+}
+if (newApprovalRecord.approved_host_scope !== "CODEX_AND_GITHUB_COPILOT") {
+  errors.push("New skill approval record host scope must be CODEX_AND_GITHUB_COPILOT.");
+}
+if (newApprovalRecord.skill?.name !== "read-only-change-review" || newApprovalRecord.skill?.version !== "1.0.0") {
+  errors.push("New skill approval record must identify read-only-change-review version 1.0.0.");
+}
+if (newApprovalRecord.skill?.approval_status !== "APPROVED" ||
+    newApprovalRecord.skill?.host_scope !== "CODEX_AND_GITHUB_COPILOT") {
+  errors.push("New skill approval record must retain APPROVED status and the authorized Codex/Copilot scope.");
+}
 
 for (const name of expected) {
   const skillPath = `.agents/skills/${name}/SKILL.md`;
@@ -125,7 +143,7 @@ for (const name of expected) {
 }
 
 for (const skill of approvalRecord.skills) {
-  if (!expected.includes(skill.name)) errors.push(`Unexpected skill in approval record: ${skill.name}`);
+  if (!historicallyApproved.includes(skill.name)) errors.push(`Unexpected skill in historical approval record: ${skill.name}`);
   if (skill.approval_status !== "APPROVED") errors.push(`${skill.name} approval status is not APPROVED.`);
   if (skill.host_scope !== "CODEX_AND_GITHUB_COPILOT") {
     errors.push(`${skill.name} host scope is not CODEX_AND_GITHUB_COPILOT.`);
@@ -147,7 +165,7 @@ for (const name of expected) {
 
 const copilotSkills = await findSkillDirectories(".github/skills");
 if (copilotSkills.length !== expected.length) {
-  errors.push(`Copilot repository discovery must expose exactly six approved skill mirrors; found ${copilotSkills.length}.`);
+  errors.push(`Copilot repository discovery must expose exactly ${expected.length} approved skill mirrors; found ${copilotSkills.length}.`);
 }
 for (const name of expected) {
   const sourceDirectory = `.agents/skills/${name}`;
@@ -189,24 +207,39 @@ for (const skillDirectory of codexSkills) {
 }
 
 const releasePaths = new Set(releaseIntegrity.files.map((entry) => entry.path));
-const proposedSamplePaths = [
+const preservedSourcePaths = [
   "skill-library/skills/read-only-change-review/SKILL.md",
   "skill-library/skills/read-only-change-review/skill.json"
 ];
-for (const skillPath of proposedSamplePaths) {
+for (const skillPath of preservedSourcePaths) {
   const entry = publicManifest.files.find((file) => file.path === skillPath);
   if (!entry || entry.classification !== "EXCLUDE_UNRELATED_OR_UNAPPROVED") {
-    errors.push(`${skillPath} must remain explicitly excluded as a proposed unapproved sample.`);
+    errors.push(`${skillPath} must remain explicitly excluded as the preserved internal source copy.`);
   }
   if (releasePaths.has(skillPath)) {
     errors.push(`${skillPath} must not appear in the public release inventory.`);
   }
 }
-for (const hostPath of [
-  ".agents/skills/read-only-change-review/SKILL.md",
-  ".github/skills/read-only-change-review/SKILL.md",
-  ".claude/skills/read-only-change-review/SKILL.md"
-]) {
+const canonicalMetadata = JSON.parse(await readFile(
+  path.join(root, ".agents/skills/read-only-change-review/skill.json"),
+  "utf8"
+));
+if (canonicalMetadata.version !== newApprovalRecord.skill?.version) {
+  errors.push("Canonical skill metadata version does not match the new approval record.");
+}
+if (canonicalMetadata.content?.sha256 !== newApprovalRecord.skill?.content_sha256) {
+  errors.push("Canonical skill content hash does not match the new approval record.");
+}
+if (canonicalMetadata.approval?.status !== "approved" ||
+    canonicalMetadata.approval?.record !== "06-audit/APPROVED-AGENT-SKILLS-20261208.json" ||
+    JSON.stringify(canonicalMetadata.approval?.approvedHosts) !== JSON.stringify(["codex", "copilot"])) {
+  errors.push("Canonical skill metadata does not match its recorded approval and host scope.");
+}
+if (newApprovalRecord.skill?.canonical_skill_file !== ".agents/skills/read-only-change-review/SKILL.md" ||
+    newApprovalRecord.skill?.copilot_mirror_path !== ".github/skills/read-only-change-review/") {
+  errors.push("New skill approval record does not identify the canonical and Copilot paths.");
+}
+for (const hostPath of [".claude/skills/read-only-change-review/SKILL.md"]) {
   if (await exists(hostPath)) errors.push(`Owner-excluded proposal is host-discoverable at ${hostPath}.`);
 }
 
@@ -221,5 +254,5 @@ if (errors.length) {
   for (const error of errors) console.error(`- ${error}`);
   process.exitCode = 1;
 } else {
-  console.log("Agent Skill discovery validation passed: 6 approved Codex/Copilot skills; canonical sources and Copilot mirrors match.");
+  console.log("Agent Skill discovery validation passed: 7 approved Codex/Copilot skills; canonical sources and Copilot mirrors match. Live host discovery remains unverified.");
 }

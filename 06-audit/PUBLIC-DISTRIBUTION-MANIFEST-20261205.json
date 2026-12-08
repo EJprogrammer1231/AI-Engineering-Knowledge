@@ -7,11 +7,11 @@
   "snapshot_warning": "This inventory records the current candidate snapshot. Explicit excluded or owner-review entries may be retained even when their source files are absent; such records are not proof that the files exist in a remote clone or are approved for publication.",
   "self_hash_note": "The file-level manifest and RELEASE-INTEGRITY-MANIFEST.json are not self-hashed here; the release inventory separately hashes this manifest.",
   "hash_policy": "Known UTF-8 text files use CRLF-to-LF canonical bytes; binary and unrecognized file types use exact raw bytes. SHA-256 and size are recorded for required, optional, and approved Codex/Copilot public files, except the two inventory files to avoid self-reference. Owner-review and excluded files have null SHA-256.",
-  "file_count": 401,
+  "file_count": 406,
   "classification_counts": {
     "REQUIRED_PUBLIC_DISTRIBUTION": 174,
-    "OPTIONAL_PUBLIC_DOCUMENTATION": 40,
-    "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS": 58,
+    "OPTIONAL_PUBLIC_DOCUMENTATION": 41,
+    "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS": 62,
     "EXCLUDE_PRIVATE_OR_RUNTIME": 54,
     "EXCLUDE_SECRET_OR_SENSITIVE": 0,
     "EXCLUDE_MOPA": 0,
@@ -52,6 +52,22 @@
       "integrity_mode": "text-lf",
       "size_bytes": 4552,
       "sha256": "dfadd127c0df3c8d72bd159c3ef7aae8da8bbd6fec4e1b30e7bb2e2e5d86fab5"
+    },
+    {
+      "path": ".agents/skills/read-only-change-review/SKILL.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1989,
+      "sha256": "afab59013149eaaae7506d9ea27487b645f2b0717aa68427f75b5d8bf612a9cc"
+    },
+    {
+      "path": ".agents/skills/read-only-change-review/skill.json",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1385,
+      "sha256": "1e7963f79608edf5fc8bfb45fb5abdac0f3bb9eef35b4dbe5841e3310b47c1d1"
     },
     {
       "path": ".agents/skills/verified-engineering-workflow/SKILL.md",
@@ -340,6 +356,22 @@
       "integrity_mode": "text-lf",
       "size_bytes": 4552,
       "sha256": "dfadd127c0df3c8d72bd159c3ef7aae8da8bbd6fec4e1b30e7bb2e2e5d86fab5"
+    },
+    {
+      "path": ".github/skills/read-only-change-review/SKILL.md",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1989,
+      "sha256": "afab59013149eaaae7506d9ea27487b645f2b0717aa68427f75b5d8bf612a9cc"
+    },
+    {
+      "path": ".github/skills/read-only-change-review/skill.json",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "rationale": "Owner-approved; canonical Codex skill and byte-identical GitHub Copilot skill distribution.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1385,
+      "sha256": "1e7963f79608edf5fc8bfb45fb5abdac0f3bb9eef35b4dbe5841e3310b47c1d1"
     },
     {
       "path": ".github/skills/verified-engineering-workflow/SKILL.md",
@@ -928,10 +960,18 @@
     {
       "path": "06-audit/APPROVED-AGENT-SKILLS-20261206.json",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
-      "rationale": "Owner approval, provenance, license, dependency, and host-scope record for the six approved Agent Skills.",
+      "rationale": "Owner approval, provenance, license, dependency, and host-scope record for the original six approved Agent Skills.",
       "integrity_mode": "text-lf",
       "size_bytes": 7963,
       "sha256": "d11535da6bdd6380bd39f97f7b432b04dcdca45dc0f909a400c6b34722e0766c"
+    },
+    {
+      "path": "06-audit/APPROVED-AGENT-SKILLS-20261208.json",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "rationale": "Owner authorization, provenance, security review, host scope, compatibility limits, and rollback record for read-only-change-review.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 3110,
+      "sha256": "d3836a836fc66ffd0ba01b3b10f3374be19369db7e8ebdae971945ef145c339d"
     },
     {
       "path": "06-audit/FRESH-CLONE-VALIDATION-PLAN-20261205.md",
@@ -1153,8 +1193,8 @@
       "path": "08-governance/changelog.md",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
-      "size_bytes": 6484,
-      "sha256": "5280e148c44d1bd875830dbc1d7f70b90d5613f71074bba275f6d8f822e5b537",
+      "size_bytes": 7147,
+      "sha256": "cd1ceccfb83a245e8e7fbb41b998488b1d0d1a981955750fb33cc1abdcff7c55",
       "integrity_mode": "text-lf"
     },
     {
@@ -1177,8 +1217,8 @@
       "path": "09-shared-knowledge/skill-index.md",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
-      "size_bytes": 4459,
-      "sha256": "83fc95f31c891f84768af019ce07a5ec7deae82c5c366d5352a88fa488a07982",
+      "size_bytes": 4946,
+      "sha256": "da4560ff6de2b37977151283ddfad19e31ab566b4d7d1302a761c07eab922382",
       "integrity_mode": "text-lf"
     },
     {
@@ -2282,8 +2322,8 @@
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Release metadata declares all workspaces, prerequisites, and the file-level distribution manifest.",
       "integrity_mode": "text-lf",
-      "size_bytes": 3160,
-      "sha256": "c5ff862f32249d079c44db7d90440e7b18eb662d08fb21b421c3c17cbed14b03"
+      "size_bytes": 3336,
+      "sha256": "415ad97793d7d3ecb1137bea0bb206580ba63fe017db12f77722a3b629f1def3"
     },
     {
       "path": "MASTER-PROMPT.md",
@@ -2338,8 +2378,8 @@
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Root developer documentation explains the product, setup, packages, Agent Skills, and support boundaries.",
       "integrity_mode": "text-lf",
-      "size_bytes": 8247,
-      "sha256": "66295ffcceaa5a88be89d2b3fd14c9838bd5558ce8d4f0f0c6049af303a53cde"
+      "size_bytes": 8293,
+      "sha256": "14120c4ef238d1a43b47aa4f9f58de7b7e6e7f0bbe27cbec012d3c3bc7c6987d"
     },
     {
       "path": "REAL-AGENT-KNOWLEDGE-DELIVERY-REPORT.md",
@@ -2555,7 +2595,7 @@
       "rationale": "Root npm lockfile for reproducible workspace installation.",
       "integrity_mode": "text-lf",
       "size_bytes": 2212,
-      "sha256": "131386b1dd06c940176f141b8266710bd5754a13196ee21f0c3f109cfda28334"
+      "sha256": "30f7fc9db6b722da94fd36e0efb111cbfcb4c8ef5ec08e96ddf9395e05763af1"
     },
     {
       "path": "package.json",
@@ -2563,7 +2603,7 @@
       "rationale": "Root npm workspace manifest for centralized installation and aggregate developer commands.",
       "integrity_mode": "text-lf",
       "size_bytes": 1139,
-      "sha256": "5354ff8eec14874e1b8eb9af9a964368502c1ddc1f977c7ba913a66602912571"
+      "sha256": "86cf5f428647ed0b39d999bc606b4df19e7a6c5f0361b1acec32690be7d4e2de"
     },
     {
       "path": "project-bootstrap/README.md",
@@ -2778,16 +2818,16 @@
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Reproducibly generates and checks file-level distribution hashes and the release integrity inventory.",
       "integrity_mode": "text-lf",
-      "size_bytes": 35459,
-      "sha256": "a39e28ed305592870412f1b0656f79f3cb54607a27070afdd9ab870271962b4a"
+      "size_bytes": 35723,
+      "sha256": "0207a1c697fff86d1f2905f23c2bd70b275fca6d627dfc72aa33ddbe1d563f16"
     },
     {
       "path": "scripts/validate-agent-skill-discovery.mjs",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Automated validation for approved Codex and GitHub Copilot skill metadata, discovery paths, and byte-identical mirrors.",
       "integrity_mode": "text-lf",
-      "size_bytes": 10126,
-      "sha256": "cf229aadfac7f9fd42280e0c8e8ea6183fa664c4c9751f46ef87ba0375f83a0b"
+      "size_bytes": 12327,
+      "sha256": "943717f61044c58eab17fd8d76bbec4263fc7eea878617df88ce060a64425a2e"
     },
     {
       "path": "scripts/validate-knowledge.mjs",
@@ -2818,8 +2858,8 @@
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
       "integrity_mode": "text-lf",
-      "size_bytes": 14088,
-      "sha256": "345e5c11ca402aa015966838572140e20e8eca7d06f2b2d21f780cac83c46b8b"
+      "size_bytes": 14294,
+      "sha256": "70d33c65d4f668f86b5131096071ef204cb703f539e2d985c1a875297be94bda"
     },
     {
       "path": "skill-engine/package.json",
@@ -3074,8 +3114,8 @@
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
       "integrity_mode": "text-lf",
-      "size_bytes": 48642,
-      "sha256": "8f86b30bd1c3a17abfd5d2d067ec19165c260b8f061f42fd5b152a6185c8dfdf"
+      "size_bytes": 49723,
+      "sha256": "02a051c2e39cd979f316c2d60d113bd811617c22b58005b6a90005f820df041c"
     },
     {
       "path": "skill-engine/test/trust-registry.test.mjs",

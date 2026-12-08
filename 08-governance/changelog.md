@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0 - Read-only Change Review Skill
+
+- Promote the owner-authorized, first-party `read-only-change-review` workflow to an approved Agent Skill with a canonical Codex path and byte-identical GitHub Copilot mirror.
+- Record this approval separately from the original six-skill approval history; preserve the source copy as an explicit internal exclusion.
+- Add untrusted-content and prompt-injection boundaries to the skill instructions.
+- Add discovery, metadata, content-hash, and mirror-parity validation; version this backward-compatible Skill addition as 1.3.0.
+- Codex and Copilot live discovery/invocation are not claimed as verified for this release.
+
 ## 1.2.3 - Local Provider Hardening and Release Documentation
 
 - Hardened Ollama HTTP requests against redirects, unbounded responses, and stalled requests; added focused regression coverage.

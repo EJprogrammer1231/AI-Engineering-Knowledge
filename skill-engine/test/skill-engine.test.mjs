@@ -227,7 +227,7 @@ test("verified engineering workflow is promoted consistently to approved host di
   );
 });
 
-test("owner-excluded proposed skill is absent from the public payload", async () => {
+test("approved skill is distributed from host paths while its preserved source remains excluded", async () => {
   const distribution = JSON.parse(await readFile(path.join(repositoryRoot, "06-audit", "PUBLIC-DISTRIBUTION-MANIFEST-20261205.json"), "utf8"));
   const release = JSON.parse(await readFile(path.join(repositoryRoot, "RELEASE-INTEGRITY-MANIFEST.json"), "utf8"));
   const excludedPaths = [
@@ -238,6 +238,16 @@ test("owner-excluded proposed skill is absent from the public payload", async ()
     const entry = distribution.files.find((file) => file.path === excludedPath);
     assert.equal(entry?.classification, "EXCLUDE_UNRELATED_OR_UNAPPROVED");
     assert.equal(release.files.some((file) => file.path === excludedPath), false);
+  }
+  for (const distributedPath of [
+    ".agents/skills/read-only-change-review/SKILL.md",
+    ".agents/skills/read-only-change-review/skill.json",
+    ".github/skills/read-only-change-review/SKILL.md",
+    ".github/skills/read-only-change-review/skill.json"
+  ]) {
+    const entry = distribution.files.find((file) => file.path === distributedPath);
+    assert.equal(entry?.classification, "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS");
+    assert.equal(release.files.some((file) => file.path === distributedPath), true);
   }
 });
 
@@ -577,11 +587,22 @@ test("packaging preview describes Copilot and Codex outputs without transformati
   assert.equal(preview.approvalStatus, "proposed");
 });
 
-test("repository inventory recognizes approved Copilot mirrors without treating them as duplicate skills", async () => {
+test("repository inventory recognizes approved Codex and Copilot skills without treating their mirrors as conflicts", async () => {
   const result = await inventorySkills(repositoryRoot);
-  const retainedProposal = result.skills.find((skill) => skill.id === "read-only-change-review");
-  assert.equal(result.skillCount, 14);
-  assert.equal(retainedProposal, undefined);
+  const newSkillEntries = result.skills.filter((skill) => skill.id === "read-only-change-review");
+  assert.equal(result.skillCount, 16);
+  assert.equal(newSkillEntries.length, 2);
+  assert.deepEqual(newSkillEntries.map((skill) => skill.directory).sort(), [
+    ".agents/skills/read-only-change-review",
+    ".github/skills/read-only-change-review"
+  ]);
+  for (const skill of newSkillEntries) {
+    assert.equal(skill.metadata.valid, true);
+    assert.equal(skill.approval.status, "approved");
+    assert.deepEqual(skill.approval.approvedHosts, ["codex", "copilot"]);
+    assert.equal(skill.requiresOwnerReview, false);
+  }
+  assert.equal(newSkillEntries[0].contentHash, newSkillEntries[1].contentHash);
   const approvedSkills = result.skills.filter((skill) => skill.approval.scope === "CODEX_AND_GITHUB_COPILOT");
   assert.equal(approvedSkills.length, 12);
   for (const skill of approvedSkills) {
