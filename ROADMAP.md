@@ -7,7 +7,7 @@ Status values: `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED`, `PASSED`, `PASSED_WITH_D
 - Objective: publish a verified, sanitized AI-SKILLS release.
 - Status: `PASSED_WITH_DOCUMENTED_LIMITATIONS`
 - Exit criteria: reconstructed candidate, excluded-material contamination checks, security and rights evidence, integrity verification, authenticated GitHub push, tag, and release verification.
-- Evidence: public repository, `main` branch, and published release `v1.2.2`; the current `v1.2.3` candidate is covered by the M24 gate below.
+- Evidence: public repository, `main` branch, annotated `v1.2.3` tag, and verified GitHub Release; see M24 for candidate evidence and limitations.
 - Limitation: independent file-by-file legal rights review remains a documented publication limitation.
 
 ## Intelligence Expansion
@@ -111,13 +111,13 @@ Status values: `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED`, `PASSED`, `PASSED_WITH_D
 - Evidence: root package and manifest metadata identify the candidate as v1.2.1; the release generator will classify M16-M24 review evidence as internal.
 - Limitation: clean-clone reproducibility, exact staged scope, commit, remote synchronization, tag, and GitHub Release remain gates for the authorized workflow.
 
-- Historical status: this section records its original v1.2.1 candidate state. Later repository metadata and remote history record v1.2.2 as the latest published release; M24 tracks the new candidate.
+- Historical status: this section records its original v1.2.1 candidate state. Later v1.2.2 and v1.2.3 releases supersede its candidate status; M24 records the v1.2.3 evidence.
 
 ## M24 v1.2.3 Security Hardening and Release
 
 - Objective: apply bounded local Ollama response handling, complete developer documentation, validate the exact public candidate, and publish only after all release gates pass.
-- Status: `IN_PROGRESS`
+- Status: `PASSED_WITH_DOCUMENTED_LIMITATIONS`
 - Scope: Ollama redirect rejection, 8 MiB response bound, timeout behavior, regression tests, five-workspace README consistency, and synchronized `1.2.3` release metadata. Preserve the owner-approved six Codex/Copilot skills, distribution exclusions, and disabled production trust.
-- Evidence to collect: clean clone; `npm ci`, `npm test`, `npm run check`, `npm run validate`, integrity generation followed by validation, dependency audit, installed-model Ollama check, and brain status/doctor/index/search/inspect/benchmark.
+- Evidence: exact v1.2.3 release commit `f066ce9aab2311a9e664990669f6c7ae7e10ceb0` passed clean-clone `npm ci`, all workspace tests, `npm run check`, `npm run validate`, and release-integrity checks; dependency audit found zero vulnerabilities. The 353-test aggregate reported 340 passed, 13 platform-limited skips, and 0 failures. Installed-model Ollama testing and brain status, doctor, index, search, inspect, and benchmark completed. Normal `main` push, annotated `v1.2.3` tag, and GitHub Release were verified.
 - Limitations: live Codex/Copilot skill discovery and invocation remain unverified. Symlink tests may be skipped when the host disallows symlink creation. Independent legal clearance remains outside this release evidence.
-- Authorization: normal commit, push, version tag, and GitHub Release are authorized after the gates pass. Do not publish if a required gate fails or an unresolved Critical/High security issue remains.
+- Outcome: `v1.2.3` was published from the verified release commit after the required gates passed. Production trust remains disabled; no model downloads or global Ollama configuration changes were made.
