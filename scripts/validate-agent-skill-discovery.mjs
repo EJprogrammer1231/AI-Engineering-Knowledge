@@ -55,6 +55,10 @@ const newApprovalRecord = JSON.parse(await readFile(
   path.join(root, "06-audit/APPROVED-AGENT-SKILLS-20261208.json"),
   "utf8"
 ));
+const codebaseMapApprovalRecord = JSON.parse(await readFile(
+  path.join(root, "06-audit/APPROVED-AGENT-SKILLS-20261208-CODEBASE-MAP-REVIEW.json"),
+  "utf8"
+));
 
 
 const historicallyApproved = [
@@ -65,7 +69,12 @@ const historicallyApproved = [
   "web-typography",
   "verified-engineering-workflow"
 ];
-const expected = [...historicallyApproved, "read-only-change-review"];
+const expected = [...historicallyApproved, "read-only-change-review", "codebase-map-architecture-review"];
+const expectedApprovalRecords = [
+  "APPROVED-AGENT-SKILLS-20261206.json",
+  "APPROVED-AGENT-SKILLS-20261208.json",
+  "APPROVED-AGENT-SKILLS-20261208-CODEBASE-MAP-REVIEW.json"
+];
 const approvedPaths = manifest.approved_agent_skills || [];
 const mirrorPaths = manifest.copilot_skill_mirrors || [];
 if (approvedPaths.length !== expected.length) errors.push(`MANIFEST.json must list exactly ${expected.length} approved Agent Skill sources.`);
@@ -75,10 +84,10 @@ const expectedMirrorPaths = expectedPaths.map((skillPath) =>
   skillPath.replace(".agents/skills/", ".github/skills/")
 );
 if (JSON.stringify([...approvedPaths].sort()) !== JSON.stringify([...expectedPaths].sort())) {
-  errors.push("MANIFEST.json approved Agent Skill sources do not match the seven approved skills.");
+  errors.push(`MANIFEST.json approved Agent Skill sources do not match the ${expected.length} approved skills.`);
 }
 if (JSON.stringify([...mirrorPaths].sort()) !== JSON.stringify([...expectedMirrorPaths].sort())) {
-  errors.push("MANIFEST.json Copilot mirrors do not match the seven approved skills.");
+  errors.push(`MANIFEST.json Copilot mirrors do not match the ${expected.length} approved skills.`);
 }
 if (approvalRecord.status !== "OWNER_APPROVAL_RESOLVED") errors.push("Approval record status must be OWNER_APPROVAL_RESOLVED.");
 if (approvalRecord.approved_host_scope !== "CODEX_AND_GITHUB_COPILOT") {
@@ -97,6 +106,22 @@ if (newApprovalRecord.skill?.name !== "read-only-change-review" || newApprovalRe
 if (newApprovalRecord.skill?.approval_status !== "APPROVED" ||
     newApprovalRecord.skill?.host_scope !== "CODEX_AND_GITHUB_COPILOT") {
   errors.push("New skill approval record must retain APPROVED status and the authorized Codex/Copilot scope.");
+}
+if (codebaseMapApprovalRecord.status !== "OWNER_APPROVAL_RESOLVED" ||
+    codebaseMapApprovalRecord.approved_host_scope !== "CODEX_AND_GITHUB_COPILOT") {
+  errors.push("Codebase Map review Skill approval record must resolve owner approval for the established Codex/Copilot scope.");
+}
+if (JSON.stringify(publicManifest.approved_agent_skills_records) !== JSON.stringify(expectedApprovalRecords)) {
+  errors.push("Public distribution manifest must list the historical and separate approved-skill records.");
+}
+if (codebaseMapApprovalRecord.skill?.name !== "codebase-map-architecture-review" ||
+    codebaseMapApprovalRecord.skill?.version !== "1.0.0" ||
+    codebaseMapApprovalRecord.skill?.approval_status !== "APPROVED" ||
+    codebaseMapApprovalRecord.skill?.host_scope !== "CODEX_AND_GITHUB_COPILOT") {
+  errors.push("Codebase Map review Skill approval record must identify approved version 1.0.0.");
+}
+if (!codebaseMapApprovalRecord.architecture_decision_effect?.includes("does not approve D1")) {
+  errors.push("Codebase Map review Skill approval record must preserve the pending architecture gates.");
 }
 
 for (const name of expected) {
@@ -239,8 +264,26 @@ if (newApprovalRecord.skill?.canonical_skill_file !== ".agents/skills/read-only-
     newApprovalRecord.skill?.copilot_mirror_path !== ".github/skills/read-only-change-review/") {
   errors.push("New skill approval record does not identify the canonical and Copilot paths.");
 }
-for (const hostPath of [".claude/skills/read-only-change-review/SKILL.md"]) {
-  if (await exists(hostPath)) errors.push(`Owner-excluded proposal is host-discoverable at ${hostPath}.`);
+const codebaseMapMetadata = JSON.parse(await readFile(
+  path.join(root, ".agents/skills/codebase-map-architecture-review/skill.json"),
+  "utf8"
+));
+if (codebaseMapMetadata.version !== codebaseMapApprovalRecord.skill?.version ||
+    codebaseMapMetadata.content?.sha256 !== codebaseMapApprovalRecord.skill?.content_sha256 ||
+    codebaseMapMetadata.approval?.status !== "approved" ||
+    codebaseMapMetadata.approval?.record !== "06-audit/APPROVED-AGENT-SKILLS-20261208-CODEBASE-MAP-REVIEW.json" ||
+    JSON.stringify(codebaseMapMetadata.approval?.approvedHosts) !== JSON.stringify(["codex", "copilot"])) {
+  errors.push("Codebase Map review Skill metadata does not match its approval record and content hash.");
+}
+if (codebaseMapApprovalRecord.skill?.canonical_skill_file !== ".agents/skills/codebase-map-architecture-review/SKILL.md" ||
+    codebaseMapApprovalRecord.skill?.copilot_mirror_path !== ".github/skills/codebase-map-architecture-review/") {
+  errors.push("Codebase Map review Skill approval record does not identify the canonical and Copilot paths.");
+}
+for (const hostPath of [
+  ".claude/skills/read-only-change-review/SKILL.md",
+  ".claude/skills/codebase-map-architecture-review/SKILL.md"
+]) {
+  if (await exists(hostPath)) errors.push(`Skill is present on an unapproved host path: ${hostPath}.`);
 }
 
 for (const entry of publicManifest.files) {
@@ -254,5 +297,5 @@ if (errors.length) {
   for (const error of errors) console.error(`- ${error}`);
   process.exitCode = 1;
 } else {
-  console.log("Agent Skill discovery validation passed: 7 approved Codex/Copilot skills; canonical sources and Copilot mirrors match. Live host discovery remains unverified.");
+  console.log(`Agent Skill discovery validation passed: ${expected.length} approved Codex/Copilot skills; canonical sources and Copilot mirrors match. Live host discovery remains unverified.`);
 }

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "codebase-map-architecture-review",
+  "version": "1.0.0",
+  "description": "Review architecture proposals for codebase maps and source indexes across source identity, containment, parser boundaries, cache integrity, freshness, query contracts, and acceptance evidence. Use when auditing architecture documents before implementation.",
+  "provenance": {
+    "kind": "first_party",
+    "record": "../../../06-audit/APPROVED-AGENT-SKILLS-20261208-CODEBASE-MAP-REVIEW.json",
+    "sources": [
+      "../../../06-audit/APPROVED-AGENT-SKILLS-20261208-CODEBASE-MAP-REVIEW.json",
+      "Generalized first-party architecture review workflow; no third-party code, prose, scripts, or assets."
+    ]
+  },
+  "approval": {
+    "status": "approved",
+    "scope": "host-limited",
+    "approvedHosts": [
+      "codex",
+      "copilot"
+    ],
+    "record": "06-audit/APPROVED-AGENT-SKILLS-20261208-CODEBASE-MAP-REVIEW.json"
+  },
+  "content": {
+    "algorithm": "sha256",
+    "sha256": "6b17e49f78333b3ccee23b1e868cdf1bbe3abedba0715c0577ca20257bd4a3da"
+  },
+  "compatibility": {
+    "copilot": {
+      "status": "not_tested",
+      "surfaces": [
+        "GitHub Copilot project skill location; live discovery and invocation were not exercised for this release."
+      ]
+    },
+    "codex": {
+      "status": "not_tested",
+      "surfaces": [
+        "Codex project skill location; live discovery and invocation were not exercised for this release."
+      ]
+    }
+  },
+  "requiredCapabilities": [],
+  "dependencies": [],
+  "riskClassification": "low",
+  "lifecycleStatus": "approved"
+}

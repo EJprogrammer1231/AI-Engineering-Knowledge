@@ -243,7 +243,11 @@ test("approved skill is distributed from host paths while its preserved source r
     ".agents/skills/read-only-change-review/SKILL.md",
     ".agents/skills/read-only-change-review/skill.json",
     ".github/skills/read-only-change-review/SKILL.md",
-    ".github/skills/read-only-change-review/skill.json"
+    ".github/skills/read-only-change-review/skill.json",
+    ".agents/skills/codebase-map-architecture-review/SKILL.md",
+    ".agents/skills/codebase-map-architecture-review/skill.json",
+    ".github/skills/codebase-map-architecture-review/SKILL.md",
+    ".github/skills/codebase-map-architecture-review/skill.json"
   ]) {
     const entry = distribution.files.find((file) => file.path === distributedPath);
     assert.equal(entry?.classification, "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS");
@@ -590,7 +594,8 @@ test("packaging preview describes Copilot and Codex outputs without transformati
 test("repository inventory recognizes approved Codex and Copilot skills without treating their mirrors as conflicts", async () => {
   const result = await inventorySkills(repositoryRoot);
   const newSkillEntries = result.skills.filter((skill) => skill.id === "read-only-change-review");
-  assert.equal(result.skillCount, 16);
+  const architectureReviewEntries = result.skills.filter((skill) => skill.id === "codebase-map-architecture-review");
+  assert.equal(result.skillCount, 18);
   assert.equal(newSkillEntries.length, 2);
   assert.deepEqual(newSkillEntries.map((skill) => skill.directory).sort(), [
     ".agents/skills/read-only-change-review",
@@ -603,6 +608,18 @@ test("repository inventory recognizes approved Codex and Copilot skills without 
     assert.equal(skill.requiresOwnerReview, false);
   }
   assert.equal(newSkillEntries[0].contentHash, newSkillEntries[1].contentHash);
+  assert.equal(architectureReviewEntries.length, 2);
+  assert.deepEqual(architectureReviewEntries.map((skill) => skill.directory).sort(), [
+    ".agents/skills/codebase-map-architecture-review",
+    ".github/skills/codebase-map-architecture-review"
+  ]);
+  for (const skill of architectureReviewEntries) {
+    assert.equal(skill.metadata.valid, true);
+    assert.equal(skill.approval.status, "approved");
+    assert.deepEqual(skill.approval.approvedHosts, ["codex", "copilot"]);
+    assert.equal(skill.requiresOwnerReview, false);
+  }
+  assert.equal(architectureReviewEntries[0].contentHash, architectureReviewEntries[1].contentHash);
   const approvedSkills = result.skills.filter((skill) => skill.approval.scope === "CODEX_AND_GITHUB_COPILOT");
   assert.equal(approvedSkills.length, 12);
   for (const skill of approvedSkills) {

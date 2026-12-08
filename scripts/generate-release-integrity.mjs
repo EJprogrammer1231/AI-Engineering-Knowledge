@@ -89,6 +89,7 @@ const additions = new Map([
   ["scripts/validate-agent-skill-discovery.mjs", ["REQUIRED_PUBLIC_DISTRIBUTION", "Automated validation for approved Codex and GitHub Copilot skill metadata, discovery paths, and byte-identical mirrors."]],
   ["06-audit/APPROVED-AGENT-SKILLS-20261206.json", ["OPTIONAL_PUBLIC_DOCUMENTATION", "Owner approval, provenance, license, dependency, and host-scope record for the original six approved Agent Skills."]],
   ["06-audit/APPROVED-AGENT-SKILLS-20261208.json", ["OPTIONAL_PUBLIC_DOCUMENTATION", "Owner authorization, provenance, security review, host scope, compatibility limits, and rollback record for read-only-change-review."]],
+  ["06-audit/APPROVED-AGENT-SKILLS-20261208-CODEBASE-MAP-REVIEW.json", ["OPTIONAL_PUBLIC_DOCUMENTATION", "Owner authorization, provenance, review-only scope, pending-architecture boundary, compatibility limits, and rollback record for codebase-map-architecture-review."]],
   ["package.json", ["REQUIRED_PUBLIC_DISTRIBUTION", "Root npm workspace manifest for centralized installation and aggregate developer commands."]],
   ["package-lock.json", ["REQUIRED_PUBLIC_DISTRIBUTION", "Root npm lockfile for reproducible workspace installation."]],
   ["skill-engine/package.json", ["REQUIRED_PUBLIC_DISTRIBUTION", "Workspace package manifest for Universal Skills Engine source, tests, and checks."]],
@@ -261,7 +262,7 @@ async function updateInventory() {
     const publicMilestone = /^(?:M14|M15|M16|M17)-.+\.md$/.test(file);
     const requiredEngine = file.startsWith("skill-engine/") || file.startsWith("skill-library/");
     const architectureDocumentation = file === "UNIVERSAL-SKILLS-ENGINE-ARCHITECTURE.md";
-    const candidateSkill = /^(?:\.agents|\.github)\/skills\/(?:project-evidence-documentation|web-color-system|web-content-clarity|web-responsive-design|web-typography|verified-engineering-workflow|read-only-change-review)\//.test(file);
+    const candidateSkill = /^(?:\.agents|\.github)\/skills\/(?:project-evidence-documentation|web-color-system|web-content-clarity|web-responsive-design|web-typography|verified-engineering-workflow|read-only-change-review|codebase-map-architecture-review)\//.test(file);
     if (archivedReleaseEvidence) {
       entry = {
         path: file,
@@ -339,7 +340,12 @@ async function updateInventory() {
   manifest.generated_date = new Date().toISOString().slice(0, 10);
   manifest.purpose = "File-level classification of the current candidate snapshot for public developer distribution and approved Codex and GitHub Copilot Agent Skills.";
   manifest.scope = "Regular candidate files present in this snapshot, plus retained explicit records for excluded or owner-review paths absent from the clone; excludes .git internals, node_modules, and local .knowledge-updater/.ai-skills-brain runtime caches.";
-  manifest.approved_agent_skills_record = "APPROVED-AGENT-SKILLS-20261206.json";
+  manifest.approved_agent_skills_records = [
+    "APPROVED-AGENT-SKILLS-20261206.json",
+    "APPROVED-AGENT-SKILLS-20261208.json",
+    "APPROVED-AGENT-SKILLS-20261208-CODEBASE-MAP-REVIEW.json"
+  ];
+  delete manifest.approved_agent_skills_record;
   delete manifest.approved_codex_only_agent_skills_record;
   manifest.file_count = manifest.files.length;
   manifest.classes = [...classes];

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0 - Codebase Map Architecture Review Skill
+
+- Add a reusable, review-only Skill for evaluating codebase map and source-index architecture proposals across source identity, containment, parser boundaries, cache integrity, freshness, query contracts, and acceptance evidence.
+- Preserve owner and phase gates: the Skill does not approve the Codebase Map ADR, D1, Phase 1, or Phase 2.
+- Add a separate approval/provenance record and byte-identical Codex and GitHub Copilot discovery packages.
+- Update inventory, discovery, distribution, documentation, and package metadata for v1.4.0.
+- Live Codex and Copilot discovery/invocation are not claimed as verified for this release.
+
 ## 1.3.0 - Read-only Change Review Skill
 
 - Promote the owner-authorized, first-party `read-only-change-review` workflow to an approved Agent Skill with a canonical Codex path and byte-identical GitHub Copilot mirror.

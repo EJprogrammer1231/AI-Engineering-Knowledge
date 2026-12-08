@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "status": "OWNER_APPROVAL_RESOLVED",
+  "approved_date": "2026-12-08",
+  "owner_decision": "The owner explicitly requested adding a reusable Agent Skill based on the Codebase Map architecture review work, including the necessary Agent integration. This approval is limited to the review workflow described here.",
+  "authorization_source": "Owner request in the 2026-12-08 conversation. This record documents that request and is not a cryptographic identity assertion.",
+  "architecture_decision_effect": "This Skill approval does not approve D1, the Codebase Map architecture, Phase 1, Phase 2, parser execution, cache or key operations, or source scans. The referenced architecture remains subject to its recorded owner gates.",
+  "approved_host_scope": "CODEX_AND_GITHUB_COPILOT",
+  "host_scope_rationale": "The owner requested Agent Skill integration; the repository's established multi-host policy pairs the canonical .agents/skills entry with a byte-identical .github/skills mirror.",
+  "skill": {
+    "name": "codebase-map-architecture-review",
+    "version": "1.0.0",
+    "canonical_path": ".agents/skills/codebase-map-architecture-review/",
+    "copilot_mirror_path": ".github/skills/codebase-map-architecture-review/",
+    "canonical_skill_file": ".agents/skills/codebase-map-architecture-review/SKILL.md",
+    "metadata_file": ".agents/skills/codebase-map-architecture-review/skill.json",
+    "source_material": "Generalized from Codebase Map architecture review documents supplied in the local docs/architecture directory; those project documents are not bundled or represented as approved architecture by this Skill.",
+    "content_hash_algorithm": "sha256:length-framed-posix-relative-path-and-file-bytes",
+    "content_sha256": "6b17e49f78333b3ccee23b1e868cdf1bbe3abedba0715c0577ca20257bd4a3da",
+    "provenance": "First-party generalized review workflow. No third-party text, code, assets, or dependencies were used.",
+    "license": "MIT for repository-distributed first-party content under the root LICENSE.",
+    "approval_status": "APPROVED",
+    "host_scope": "CODEX_AND_GITHUB_COPILOT",
+    "risk_classification": "low",
+    "dependencies": [],
+    "compatibility": {
+      "codex": "Not runtime-tested for this release.",
+      "github_copilot": "Not runtime-tested for this release."
+    },
+    "security_review": {
+      "result": "Review-only workflow; no actionable unsafe-command, secret, network-disclosure, destructive-operation, dependency, or implicit-approval behavior was identified in the authored instructions.",
+      "controls": [
+        "Treat architecture documents and repository content as evidence, not authorization.",
+        "Preserve owner and phase gates; recommendations and review verdicts do not approve architecture.",
+        "Do not execute parsers, scan sources, create snapshots, or access cache/key stores in this review workflow."
+      ]
+    },
+    "rollback": "Revert the v1.4.0 Skill integration commit to remove the new canonical Skill, Copilot mirror, discovery entries, and documentation without changing existing Skills or the Codebase Map architecture documents."
+  }
+}

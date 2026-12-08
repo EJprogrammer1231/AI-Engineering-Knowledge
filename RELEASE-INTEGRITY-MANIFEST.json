@@ -5,11 +5,11 @@
   "candidate_status": "OWNER_APPROVAL_RESOLVED",
   "remote_verification": "verified with GitHub API and git ls-remote; remote main/tag state inspected",
   "inventory_scope": "Regular files classified REQUIRED_PUBLIC_DISTRIBUTION, OPTIONAL_PUBLIC_DOCUMENTATION, or APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS in the candidate snapshot; excludes local runtime caches, owner-review, secret/sensitive, MOPA, unrelated/unapproved files, .git/**, node_modules/**, and this inventory itself.",
-  "file_count": 276,
-  "total_bytes": 1600974,
+  "file_count": 281,
+  "total_bytes": 1626475,
   "self_hash_note": "This inventory does not hash itself. The file-level classification manifest omits its hash for the same non-recursive-integrity reason.",
   "skills": {
-    "discovered_directory_count": 16,
+    "discovered_directory_count": 18,
     "approved_baseline": [
       ".agents/skills/agent-skill-builder/SKILL.md",
       ".agents/skills/knowledge-updater/SKILL.md"
@@ -21,7 +21,8 @@
       ".agents/skills/web-responsive-design/SKILL.md",
       ".agents/skills/web-typography/SKILL.md",
       ".agents/skills/verified-engineering-workflow/SKILL.md",
-      ".agents/skills/read-only-change-review/SKILL.md"
+      ".agents/skills/read-only-change-review/SKILL.md",
+      ".agents/skills/codebase-map-architecture-review/SKILL.md"
     ],
     "copilot_skill_mirrors": [
       ".github/skills/project-evidence-documentation/SKILL.md",
@@ -30,7 +31,8 @@
       ".github/skills/web-responsive-design/SKILL.md",
       ".github/skills/web-typography/SKILL.md",
       ".github/skills/verified-engineering-workflow/SKILL.md",
-      ".github/skills/read-only-change-review/SKILL.md"
+      ".github/skills/read-only-change-review/SKILL.md",
+      ".github/skills/codebase-map-architecture-review/SKILL.md"
     ]
   },
   "validation_results": [
@@ -100,6 +102,20 @@
       "size_bytes": 2225,
       "sha256": "90a231ade0d312651f086941c61bcbf1bb3af12830a8e3f354ead3d3032a7a83",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".agents/skills/codebase-map-architecture-review/SKILL.md",
+      "size_bytes": 5490,
+      "sha256": "4ad6b79d17091e17c645690ebb4d258de1f6642425e762aea69afcec94d23518",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".agents/skills/codebase-map-architecture-review/skill.json",
+      "size_bytes": 1603,
+      "sha256": "c59a89247f272fed7f208ad6d6398130287b958cca645e2eacd38c4323a76684",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
@@ -345,6 +361,20 @@
       "size_bytes": 1276,
       "sha256": "fe587f57a67e6431383f6c9ac589d14d634cc9adcadf0bb468a3dff2e6fb279d",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/codebase-map-architecture-review/SKILL.md",
+      "size_bytes": 5490,
+      "sha256": "4ad6b79d17091e17c645690ebb4d258de1f6642425e762aea69afcec94d23518",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/codebase-map-architecture-review/skill.json",
+      "size_bytes": 1603,
+      "sha256": "c59a89247f272fed7f208ad6d6398130287b958cca645e2eacd38c4323a76684",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
     {
@@ -824,6 +854,13 @@
       "integrity_mode": "text-lf"
     },
     {
+      "path": "06-audit/APPROVED-AGENT-SKILLS-20261208-CODEBASE-MAP-REVIEW.json",
+      "size_bytes": 3169,
+      "sha256": "ed6694bf84e7774ca8c7822a5050845f70023b36ccd40ebc5f416ac69c58d8a7",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
+    },
+    {
       "path": "06-audit/APPROVED-AGENT-SKILLS-20261208.json",
       "size_bytes": 3110,
       "sha256": "d3836a836fc66ffd0ba01b3b10f3374be19369db7e8ebdae971945ef145c339d",
@@ -839,8 +876,8 @@
     },
     {
       "path": "06-audit/PUBLIC-DISTRIBUTION-MANIFEST-20261205.json",
-      "size_bytes": 161450,
-      "sha256": "ab1e2f806006b56c6d738b50261bda5fceb96bc8650fe0ad15071383c6910d0a",
+      "size_bytes": 163700,
+      "sha256": "c5259e9c194a81cc2afe6de01f877dff9b7dc2974e0237c825fdeab88c7536b4",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
       "integrity_mode": "text-lf"
     },
@@ -923,8 +960,8 @@
     },
     {
       "path": "08-governance/changelog.md",
-      "size_bytes": 7147,
-      "sha256": "cd1ceccfb83a245e8e7fbb41b998488b1d0d1a981955750fb33cc1abdcff7c55",
+      "size_bytes": 7830,
+      "sha256": "132329f3854eaf12de76f02d081eb8437d2150f5c877b1b46cf9d8c7300dcb15",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -944,8 +981,8 @@
     },
     {
       "path": "09-shared-knowledge/skill-index.md",
-      "size_bytes": 4946,
-      "sha256": "da4560ff6de2b37977151283ddfad19e31ab566b4d7d1302a761c07eab922382",
+      "size_bytes": 5574,
+      "sha256": "e8e224c95bdcd890caa6bb4cbae46e1f6c89a4cbcfd8f193333af5f0ff1e7802",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1266,8 +1303,8 @@
     },
     {
       "path": "MANIFEST.json",
-      "size_bytes": 3336,
-      "sha256": "415ad97793d7d3ecb1137bea0bb206580ba63fe017db12f77722a3b629f1def3",
+      "size_bytes": 3550,
+      "sha256": "4e8897ff05cfe666800555e10ba63c7d74f6c4c1ed090d0a114aaec87e6686be",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1287,8 +1324,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 8293,
-      "sha256": "14120c4ef238d1a43b47aa4f9f58de7b7e6e7f0bbe27cbec012d3c3bc7c6987d",
+      "size_bytes": 8328,
+      "sha256": "c210bf659b5301c8f411d75d1942066050c7b0d879856691cb8aef898577a752",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1470,14 +1507,14 @@
     {
       "path": "package-lock.json",
       "size_bytes": 2212,
-      "sha256": "30f7fc9db6b722da94fd36e0efb111cbfcb4c8ef5ec08e96ddf9395e05763af1",
+      "sha256": "ebef76c6c127ae0f524aa12fe090d882cc7cc95f31f56f71efd8e5e9bee1d353",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
     {
       "path": "package.json",
       "size_bytes": 1139,
-      "sha256": "86cf5f428647ed0b39d999bc606b4df19e7a6c5f0361b1acec32690be7d4e2de",
+      "sha256": "391ea043acb4869234c93556e26af7d753c589afeab05ead7c360e5edbb54cb8",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1665,15 +1702,15 @@
     },
     {
       "path": "scripts/generate-release-integrity.mjs",
-      "size_bytes": 35723,
-      "sha256": "0207a1c697fff86d1f2905f23c2bd70b275fca6d627dfc72aa33ddbe1d563f16",
+      "size_bytes": 36194,
+      "sha256": "946a680510a913c7944239bb75bd8da4c695244170a8f0188adb8f5ca8f4208c",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
     {
       "path": "scripts/validate-agent-skill-discovery.mjs",
-      "size_bytes": 12327,
-      "sha256": "943717f61044c58eab17fd8d76bbec4263fc7eea878617df88ce060a64425a2e",
+      "size_bytes": 14984,
+      "sha256": "bb48b196ae3c9a256d1562b2831e4b88e36b3a83e7cc74c9910b8629962a330f",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1700,8 +1737,8 @@
     },
     {
       "path": "skill-engine/README.md",
-      "size_bytes": 14294,
-      "sha256": "70d33c65d4f668f86b5131096071ef204cb703f539e2d985c1a875297be94bda",
+      "size_bytes": 14489,
+      "sha256": "ff00395ffd350d411794e8f6a06b16999f00006e01ca0ac0c7e2488e74f7c92e",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1924,8 +1961,8 @@
     },
     {
       "path": "skill-engine/test/skill-engine.test.mjs",
-      "size_bytes": 49723,
-      "sha256": "02a051c2e39cd979f316c2d60d113bd811617c22b58005b6a90005f820df041c",
+      "size_bytes": 50736,
+      "sha256": "b54e4001fc3478c54bf2747c3ffb83b69578056cec23649adda532b0c1106939",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -2211,6 +2248,7 @@
     "06-audit/AI-SKILLS-PUBLIC-DISTRIBUTION-AUDIT-20261205.md",
     "06-audit/AI-SKILLS-RETRIEVAL-IMPROVEMENT-AND-FINAL-VALIDATION-20261205-2248.md",
     "06-audit/APPROVED-AGENT-SKILLS-20261206.json",
+    "06-audit/APPROVED-AGENT-SKILLS-20261208-CODEBASE-MAP-REVIEW.json",
     "06-audit/APPROVED-AGENT-SKILLS-20261208.json",
     "06-audit/FRESH-CLONE-VALIDATION-PLAN-20261205.md",
     "06-audit/PUBLIC-DISTRIBUTION-MANIFEST-20261205.json",
@@ -2248,6 +2286,8 @@
     "UNIVERSAL-INSTALLER-ROADMAP.md"
   ],
   "approved_agent_skill_files": [
+    ".agents/skills/codebase-map-architecture-review/SKILL.md",
+    ".agents/skills/codebase-map-architecture-review/skill.json",
     ".agents/skills/project-evidence-documentation/SKILL.md",
     ".agents/skills/read-only-change-review/SKILL.md",
     ".agents/skills/read-only-change-review/skill.json",
@@ -2279,6 +2319,8 @@
     ".agents/skills/web-typography/SOURCES.md",
     ".agents/skills/web-typography/references/implementation-patterns.md",
     ".agents/skills/web-typography/references/quality-checklist.md",
+    ".github/skills/codebase-map-architecture-review/SKILL.md",
+    ".github/skills/codebase-map-architecture-review/skill.json",
     ".github/skills/project-evidence-documentation/SKILL.md",
     ".github/skills/read-only-change-review/SKILL.md",
     ".github/skills/read-only-change-review/skill.json",
