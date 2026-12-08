@@ -7,7 +7,7 @@ Status values: `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED`, `PASSED`, `PASSED_WITH_D
 - Objective: publish a verified, sanitized AI-SKILLS release.
 - Status: `PASSED_WITH_DOCUMENTED_LIMITATIONS`
 - Exit criteria: reconstructed candidate, excluded-material contamination checks, security and rights evidence, integrity verification, authenticated GitHub push, tag, and release verification.
-- Evidence: public repository, `main` branch, annotated `v1.3.0` tag, and verified GitHub Release; see M25 for release evidence and limitations.
+- Evidence: public repository, `main` branch, annotated `v1.4.0` tag, and verified GitHub Release; see M25 and M26 for release evidence and limitations.
 - Limitation: independent file-by-file legal rights review remains a documented publication limitation.
 
 ## Intelligence Expansion
@@ -131,3 +131,13 @@ Status values: `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED`, `PASSED`, `PASSED_WITH_D
 - Security review: no actionable prompt-injection, unsafe-command, secret, destructive-operation, network-disclosure, dependency, or implicit-approval issue was found in the Skill instructions. The Skill declares no runtime capabilities or dependencies and treats reviewed repository content as untrusted.
 - Limitations: live Codex and GitHub Copilot discovery/invocation were not tested; matching repository paths and validation do not establish host runtime compatibility. Thirteen existing platform tests skipped because symlink creation or unreadable-file permission behavior was unavailable. Independent legal rights clearance remains outside this release evidence.
 - Outcome: `v1.3.0` was published after the required release gates passed. The existing `v1.2.3` release and tag remain unchanged.
+
+## M26 v1.4.0 Codebase Map Architecture Review Skill Integration and Release
+
+- Objective: add and publish the owner-requested reusable Codebase Map architecture review workflow while preserving the architecture's separate owner and phase gates.
+- Status: `PASSED_WITH_DOCUMENTED_LIMITATIONS`
+- Scope: first-party `codebase-map-architecture-review` Skill v1.0.0, canonical `.agents/skills/` package, byte-identical `.github/skills/` mirror, separate approval/provenance record, discovery and release-integrity validation, documentation updates, and 1.4.0 package metadata. The Skill approval covers only the review workflow.
+- Evidence: release commit `bd6b2935d7467c2b19dce8fafc4ff1f0c903284b`, annotated `v1.4.0` tag, and verified [GitHub Release](https://github.com/EJprogrammer1231/agent-knowledge-engine/releases/tag/v1.4.0). `npm ci`, `npm run validate`, and `npm audit --audit-level=high` passed; dependency audit found zero vulnerabilities. The full suite reported 353 tests: 340 passed, 13 platform-limited skips, and 0 failures. GitHub checks confirmed both Skill files and metadata at the release tag, with matching canonical and Copilot mirror file SHAs.
+- Security and authority: the Skill is review-only, declares no runtime dependencies or required capabilities, and does not bundle the local Codebase Map architecture documents. It does not approve D1, the architecture, Phase 1, or Phase 2.
+- Limitations: live Codex and GitHub Copilot discovery/invocation were not tested; repository paths and validation do not establish host runtime compatibility. Thirteen platform tests skipped because symlink creation or unreadable-file permission behavior was unavailable. D1 remains pending formal owner approval, Phase 1 is not approved, and Phase 2 remains unauthorized. Independent legal rights clearance remains outside this release evidence.
+- Outcome: `v1.4.0` was published after the required release gates passed. The existing `v1.3.0` and `v1.2.3` releases and tags remain unchanged.

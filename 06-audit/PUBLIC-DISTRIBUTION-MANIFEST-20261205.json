@@ -2441,8 +2441,8 @@
       "path": "ROADMAP.md",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
       "rationale": "Contribution or planning documentation.",
-      "size_bytes": 14751,
-      "sha256": "7b3b177da2c9e38333a2f2c7c43f7f3f5c2eed410455d49b5ab335535279d89d",
+      "size_bytes": 16761,
+      "sha256": "275f469bd0b9d76847f29a63cedeaf8d8a32e873c92910bb075cafceb24526e7",
       "integrity_mode": "text-lf"
     },
     {
