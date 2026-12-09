@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Make newly generated agent instructions point to the sibling Agent Knowledge Engine checkout and require reading its operating guidance and knowledge-updater skill before nontrivial work.
+- Require task-focused knowledge retrieval before planning or implementation, with a local CLI fallback when MCP tools are unavailable; existing project-owned instruction files remain preserved.
+
 ## 1.4.1 - Project Setup Syntax Fix
 
 - Remove trailing literal `\n` characters from the shared project setup module and its regression test, which prevented both from parsing.

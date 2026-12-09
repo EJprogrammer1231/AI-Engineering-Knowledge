@@ -16,9 +16,11 @@ Copilot and Claude Code share one `.mcp.json` file when both are selected. Exist
 
 The MCP configuration points to the current local engine checkout. It sets `AI_SKILLS_ENABLE_MCP_WRITES=0`; only `search_knowledge`, `brain_search`, and `brain_status` are enabled in Codex. This creates local configuration, but it does not prove that an agent host recognized the server or loaded its tools. The host may ask you to trust the project or approve MCP access.
 
+Generated agent instructions point to the sibling engine checkout using a relative path. They require the agent to read the engine's `AGENTS.md`, master prompt, operating contract, skill index, and `knowledge-updater` skill before nontrivial work, then retrieve task-relevant guidance with `search_knowledge` or `brain_search`. If MCP is unavailable, the instructions give the local CLI search command. Existing instruction files are preserved and are not rewritten by setup.
+
 No engine repository or `AI-SKILLS` folder is copied into a project. The generated folder has agent setup files only; it does not choose an application framework or install project dependencies.
 
-The selected agent can search the shared knowledge through the MCP tools `search_knowledge`, `brain_search`, and `brain_status`. This exposes knowledge search; it does not install Skills into a host's native Skills directory or prove that the host loaded the MCP server.
+The selected agent can search the shared knowledge through the MCP tools `search_knowledge`, `brain_search`, and `brain_status`. The generated instructions explicitly direct the agent to the checkout's skill file; this does not install Skills into a host's native Skills directory or prove that the host loaded the MCP server.
 
 The npm child process cannot change the calling PowerShell session's current directory. The command prints a `Set-Location` command to run after setup.
 

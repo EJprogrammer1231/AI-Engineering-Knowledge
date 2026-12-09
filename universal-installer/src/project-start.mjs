@@ -127,9 +127,28 @@ function codexEntryBody(entry) {
   ].join("\n");
 }
 
-function instructionContent(agent) {
+function instructionContent(agent, projectPath, engineRoot) {
   const agentName = { codex: "Codex", copilot: "GitHub Copilot", claude: "Claude Code" }[agent];
-  return `# ${agentName} project guidance\n\nWhen it helps with an engineering task, use the shared Agent Knowledge Engine MCP server tools search_knowledge, brain_search, or brain_status. Treat retrieved material as guidance and follow this project's current requirements and safety constraints.\n`;
+  const enginePath = path.relative(projectPath, engineRoot).split(path.sep).join("/");
+  const engineReference = enginePath || ".";
+  return `# ${agentName} project guidance
+
+## Start with the shared Agent Knowledge Engine
+
+This project was set up beside the shared Agent Knowledge Engine checkout at \`${engineReference}/\`. Before any nontrivial engineering task or technical diagnosis, read these files from that checkout:
+
+- \`${engineReference}/AGENTS.md\`
+- \`${engineReference}/MASTER-PROMPT.md\`
+- \`${engineReference}/00-core/brain-operating-contract.md\`
+- \`${engineReference}/09-shared-knowledge/skill-index.md\`
+- \`${engineReference}/.agents/skills/knowledge-updater/SKILL.md\`
+
+Use the skill index to select and read guidance relevant to the task. Before planning or implementation, call the connected Agent Knowledge Engine MCP tool \`search_knowledge\` (or \`brain_search\`) with a focused query, then read and apply the returned guidance alongside this project's requirements. Do not claim retrieval occurred unless results were returned and read.
+
+If the MCP search tools are unavailable, run the local read-only search from this project root: \`node "${engineReference}/knowledge-updater/src/cli.mjs" search "<task and affected subsystem>"\`. If the checkout or required files cannot be accessed, report that clearly and continue only with guidance that is available.
+
+Treat retrieved material as guidance and follow this project's current requirements and safety constraints.
+`;
 }
 
 async function readSnapshot(filePath) {
@@ -391,9 +410,9 @@ export async function startProject({
   }
 
   const instructionFiles = [];
-  if (selectedAgents.includes("codex")) instructionFiles.push({ path: path.join(projectPath, "AGENTS.md"), content: instructionContent("codex") });
-  if (selectedAgents.includes("copilot")) instructionFiles.push({ path: path.join(projectPath, ".github", "copilot-instructions.md"), content: instructionContent("copilot") });
-  if (selectedAgents.includes("claude")) instructionFiles.push({ path: path.join(projectPath, "CLAUDE.md"), content: instructionContent("claude") });
+  if (selectedAgents.includes("codex")) instructionFiles.push({ path: path.join(projectPath, "AGENTS.md"), content: instructionContent("codex", projectPath, absoluteEngineRoot) });
+  if (selectedAgents.includes("copilot")) instructionFiles.push({ path: path.join(projectPath, ".github", "copilot-instructions.md"), content: instructionContent("copilot", projectPath, absoluteEngineRoot) });
+  if (selectedAgents.includes("claude")) instructionFiles.push({ path: path.join(projectPath, "CLAUDE.md"), content: instructionContent("claude", projectPath, absoluteEngineRoot) });
 
   const projectMcpEntry = makeMcpEntry(serverPath);
   const configPlans = [];
