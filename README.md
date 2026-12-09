@@ -76,6 +76,20 @@ Codex-compatible tools use canonical `.agents/skills/` folders. GitHub Copilot m
 
 `skill-library/` contains skill material, not a separate npm workspace. Experimental real-agent evaluation work is not part of these product packages.
 
+## AKE Universal Installer v1
+
+AKE Universal Installer is a separately versioned, dependency-free CLI in this repository; it is not one of the five root npm workspaces. Version 1.0.0 provides syntax-only project selection. It does not clone a checkout, inspect project or host files, install packages, modify configuration, start a server, or claim a functional host connection.
+
+It requires Node.js 22 or newer and has no runtime dependencies.
+
+From a full repository clone or the [v1.0.0 release archive](https://github.com/EJprogrammer1231/agent-knowledge-engine/releases/tag/ake-universal-installer-v1.0.0), run:
+
+```sh
+node ake-universal-installer/src/cli.mjs connect --source /absolute/path/to/agent-knowledge-engine --target /absolute/path/to/project
+```
+
+`--target` is optional. Connect validates absolute path syntax only and reports `CONNECT_SELECTED`; it does not verify that either path exists. Dependency preflight currently returns `PREFLIGHT_INCOMPLETE` with `DEPENDENCIES_UNKNOWN`, and host preview returns `HOST_CONFIG_UNSUPPORTED`, because their independent read boundaries and required evidence are not defined. See the [AKE Universal Installer guide](https://github.com/EJprogrammer1231/agent-knowledge-engine/blob/ake-universal-installer-v1.0.0/ake-universal-installer/README.md) for output, security limits, troubleshooting, and tests.
+
 ## Set up a project
 
 The installer can create a new project and local knowledge copy. It writes only after explicit confirmation and preserves existing files:
@@ -133,7 +147,7 @@ The repository does not silently enable production trust, automatic approval, un
 
 ## Release status
 
-The package metadata at this revision identifies version `1.4.0`. Check [GitHub Releases](https://github.com/EJprogrammer1231/agent-knowledge-engine/releases) for the published artifact corresponding to this source revision; changes on `main` may be newer than the latest release.
+The root package metadata identifies Agent Knowledge Engine version `1.4.0`, which remains the latest monorepo release. AKE Universal Installer is separately versioned at `1.0.0` in its [GitHub release](https://github.com/EJprogrammer1231/agent-knowledge-engine/releases/tag/ake-universal-installer-v1.0.0). See [all GitHub Releases](https://github.com/EJprogrammer1231/agent-knowledge-engine/releases) for the release history.
 
 ## Privacy and governance
 

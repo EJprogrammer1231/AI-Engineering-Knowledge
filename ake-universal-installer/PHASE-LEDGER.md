@@ -103,12 +103,12 @@ The current owner request authorizes implementation and release work. The suppli
 ## Phase 8 — Documentation and user experience
 
 - **Objective:** Explain install/use, output, inspection behavior, security boundaries, limitations, troubleshooting, development, contribution, license, and release status.
-- **Actual implementation:** Added package README, SECURITY, CHANGELOG, release notes, and this phase ledger.
-- **Files changed:** `README.md`, `SECURITY.md`, `CHANGELOG.md`, `PHASE-LEDGER.md`.
-- **Checks and evidence:** Documentation reviewed against the emitted JSON and CLI behavior; package dry-run lists the included package files.
+- **Actual implementation:** Added package README, SECURITY, CHANGELOG, release notes, and this phase ledger. After release, updated the repository-root README with AKE v1 commands, scope, status limitations, release links, and version relationship; synchronized its distribution and release-integrity hashes.
+- **Files changed:** Package `README.md`, `SECURITY.md`, `CHANGELOG.md`, `RELEASE_NOTES.md`, `PHASE-LEDGER.md`, root `README.md`, and its two integrity manifests.
+- **Checks and evidence:** Documentation reviewed against emitted JSON and CLI behavior; package dry-run lists included files; `node scripts/generate-release-integrity.mjs --check` passed for 281 entries.
 - **Security and architecture:** Docs do not claim unsupported host/dependency reads or runtime verification.
 - **References:** GitHub repository best practices and the engineering sources listed in the package README.
-- **Limitations:** Root README and live GitHub repository description were not changed; the root distribution/integrity tooling currently scopes a different public product payload.
+- **Limitations:** AKE remains a standalone package outside the five root npm workspaces and the AI-SKILLS public distribution payload. The repository description was updated during release publication.
 - **Acceptance:** Package docs cover v1 behavior, statuses, limitations, support, troubleshooting, development, contribution, MIT license, changelog, and release instructions.
 - **Status:** `PASSED_WITH_DOCUMENTED_LIMITATIONS`.
 
@@ -117,7 +117,7 @@ The current owner request authorizes implementation and release work. The suppli
 - **Objective:** Select package version and validate release content and compatibility.
 - **Actual implementation:** Package metadata is `1.0.0`; existing monorepo tags end at `v1.4.0`. Selected product tag `ake-universal-installer-v1.0.0` to keep the new package version distinct from the monorepo version stream. Remote tag history confirmed it was unused.
 - **Files changed:** Package metadata, changelog, package README.
-- **Checks and evidence:** `npm pack --dry-run --ignore-scripts --cache <temporary-directory>` succeeded and reported package contents; package scripts/tests passed. Remote tags could not be listed.
+- **Checks and evidence:** `npm pack --dry-run --ignore-scripts --cache <temporary-directory>` succeeded and reported package contents; package scripts/tests passed. Remote tags and existing releases were inspected; v1.4.0 remained the latest monorepo release and the namespaced AKE tag was unused.
 - **Security and architecture:** The package is dependency-free and has no release asset requiring generated binaries.
 - **References:** Git history/tags and GitHub release best practices.
 - **Limitations:** Full monorepo release-integrity generation was not run because it enumerates unrelated pre-existing user files. Root `npm run validate` fails before integrity checking due a broken Markdown link in the pre-existing untracked `research/D1-PRIV-design-clarification-revision-20261208.md`; the missing link target is also untracked. Full root `npm test` has an unrelated unchanged assertion expecting 18 skills while the repository inventory reports 19. Neither issue is in this package's scope.
