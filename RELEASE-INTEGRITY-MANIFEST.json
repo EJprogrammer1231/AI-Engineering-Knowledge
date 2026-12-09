@@ -6,7 +6,7 @@
   "remote_verification": "verified with GitHub API and git ls-remote; remote main/tag state inspected",
   "inventory_scope": "Regular files classified REQUIRED_PUBLIC_DISTRIBUTION, OPTIONAL_PUBLIC_DOCUMENTATION, or APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS in the candidate snapshot; excludes local runtime caches, owner-review, secret/sensitive, MOPA, unrelated/unapproved files, .git/**, node_modules/**, and this inventory itself.",
   "file_count": 281,
-  "total_bytes": 1631382,
+  "total_bytes": 1623563,
   "self_hash_note": "This inventory does not hash itself. The file-level classification manifest omits its hash for the same non-recursive-integrity reason.",
   "skills": {
     "discovered_directory_count": 18,
@@ -876,8 +876,8 @@
     },
     {
       "path": "06-audit/PUBLIC-DISTRIBUTION-MANIFEST-20261205.json",
-      "size_bytes": 163701,
-      "sha256": "b3d946dc2a9a3ce93bfe0004cc5ee8fc5e5310d4939e928ddfa939aa553b9376",
+      "size_bytes": 163700,
+      "sha256": "a4a68b93ceb339a3a4199b7a7a32b1c72f732ee916bd101d349d2de497be7a86",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
       "integrity_mode": "text-lf"
     },
@@ -1324,8 +1324,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 11224,
-      "sha256": "96e61825c50afb0a4f8167f93d835c2aa41a1b5a621898a5b0aa60f1021e00b5",
+      "size_bytes": 3406,
+      "sha256": "999da129650ac14a3cfb1eee2637ffd0b655605bdc616502b7605b775c09b5c3",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
