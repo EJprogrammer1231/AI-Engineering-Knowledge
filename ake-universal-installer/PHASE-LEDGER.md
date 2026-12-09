@@ -1,6 +1,6 @@
 # AKE Universal Installer v1 Phase Ledger
 
-Repository: `https://github.com/EJprogrammer1231/agent-knowledge-engine` (local `origin` verified; remote network was unreachable during this task).
+Repository: `https://github.com/EJprogrammer1231/agent-knowledge-engine` (local `origin` and remote main verified).
 
 The current owner request authorizes implementation and release work. The supplied Stage 1D files still label Stage 1D acceptance and Stage 2 authorization as pending, and specify no dependency inventory/predicate or read boundary. The implementation applies the updated owner authorization while keeping those missing read details fail-closed. The existing `universal-installer` package performs unrelated AI-SKILLS setup, synchronization, and local retrieval; it was preserved. A separate `ake-universal-installer/` package was added.
 
@@ -9,10 +9,10 @@ The current owner request authorizes implementation and release work. The suppli
 - **Objective:** Identify the production checkout, history, current package behavior, planning baseline, and pre-existing work.
 - **Actual implementation:** Confirmed this checkout's README identifies Agent Knowledge Engine and `origin` points to `EJprogrammer1231/agent-knowledge-engine`. Inspected branch/status, root scripts, tags/history, existing installer package, and the five isolated Stage 1D documents.
 - **Files changed:** None.
-- **Checks and evidence:** `git rev-parse --show-toplevel`, `git remote -v`, `git status --short --branch`, `git log -5`, `git tag --list`, package/README reads. `git ls-remote --tags origin` failed because `github.com:443` was unreachable through the configured proxy.
+- **Checks and evidence:** `git rev-parse --show-toplevel`, `git remote -v`, `git status --short --branch`, `git log -5`, `git tag --list`, package/README reads. After an escalated network call, `git ls-remote --tags origin` confirmed the remote release tags through `v1.4.0`; `gh release list` confirmed v1.4.0 is latest. The namespaced AKE v1.0.0 tag was absent.
 - **Security and architecture:** Existing repo includes extensive untracked user work. It was preserved. Existing installer behavior is distinct from the new selection-only AKE CLI.
 - **References:** Accepted Stage 1D documents listed in the user request.
-- **Limitations:** Remote tags/current GitHub release/description could not be verified.
+- **Limitations:** The first network attempt was blocked by the sandbox; remote metadata was subsequently verified through the approved escalation.
 - **Acceptance:** Project identity and local baseline established; pre-existing untracked work remains untouched.
 - **Status:** `PASSED_WITH_DOCUMENTED_LIMITATIONS`.
 
@@ -93,12 +93,12 @@ The current owner request authorizes implementation and release work. The suppli
 - **Objective:** Add maintainable Node-version validation with least privilege.
 - **Actual implementation:** Added `.github/workflows/ake-universal-installer.yml` for Node 22/24/26, package metadata, syntax checks, and tests; permissions are `contents: read`; actions are pinned to commit SHAs.
 - **Files changed:** `.github/workflows/ake-universal-installer.yml`.
-- **Checks and evidence:** YAML and commands reviewed locally; workflow has not run on GitHub.
+- **Checks and evidence:** GitHub Actions workflow run `48221292652` completed successfully for commit `6f79203a7e324115b9fb6c7a98657d9f41f9cd43`.
 - **Security and architecture:** No secrets, package installation, cache, or write permission is used.
 - **References:** GitHub Actions Node.js starter workflow and Node.js documentation.
-- **Limitations:** CI results remain unverified until a push/PR run is available.
+- **Limitations:** Node 24.21.0 was the only locally available runtime; Node 22/26 validation is evidenced by the successful GitHub matrix run.
 - **Acceptance:** Workflow definition covers the declared Node floor and maintained LTS versions with least privilege.
-- **Status:** `IN_PROGRESS`.
+- **Status:** `PASSED`.
 
 ## Phase 8 — Documentation and user experience
 
@@ -120,21 +120,21 @@ The current owner request authorizes implementation and release work. The suppli
 - **Checks and evidence:** `npm pack --dry-run --ignore-scripts --cache <temporary-directory>` succeeded and reported package contents; package scripts/tests passed. Remote tags could not be listed.
 - **Security and architecture:** The package is dependency-free and has no release asset requiring generated binaries.
 - **References:** Git history/tags and GitHub release best practices.
-- **Limitations:** The proposed tag convention and remote tag uniqueness remain unverified. Full monorepo release-integrity generation was not run because it enumerates unrelated pre-existing user files. Root `npm run validate` fails before integrity checking due a broken Markdown link in the pre-existing untracked `research/D1-PRIV-design-clarification-revision-20261208.md`; the missing link target is also untracked. Full root `npm test` has an unrelated unchanged assertion expecting 18 skills while the repository inventory reports 19. Neither issue is in this package's scope.
+- **Limitations:** Full monorepo release-integrity generation was not run because it enumerates unrelated pre-existing user files. Root `npm run validate` fails before integrity checking due a broken Markdown link in the pre-existing untracked `research/D1-PRIV-design-clarification-revision-20261208.md`; the missing link target is also untracked. Full root `npm test` has an unrelated unchanged assertion expecting 18 skills while the repository inventory reports 19. Neither issue is in this package's scope.
 - **Acceptance:** Local package metadata and dry-run packaging are valid; remote release state is still required.
-- **Status:** `BLOCKED`.
+- **Status:** `PASSED_WITH_DOCUMENTED_LIMITATIONS`.
 
 ## Phase 10 — Git and GitHub release
 
 - **Objective:** Commit, push, tag, publish, and verify the release and repository description.
-- **Actual implementation:** None yet; no commit, push, remote tag, release, asset upload, or repository-description update has been performed.
-- **Files changed:** None for release operations.
-- **Checks and evidence:** `git ls-remote --tags origin` failed with connection error to `github.com:443` via the configured proxy.
-- **Security and architecture:** No remote write was attempted; no force-push or external change occurred.
+- **Actual implementation:** Commit `6f79203a7e324115b9fb6c7a98657d9f41f9cd43` was created with only the nine AKE package/workflow files and pushed normally to `origin/main`; remote main and successful CI run were verified. Tag/release and repository-description update are still pending.
+- **Files changed:** The nine files listed by the commit.
+- **Checks and evidence:** Remote main points to `6f79203`; GitHub Actions run `48221292652` succeeded. Remote namespaced tag did not exist at baseline.
+- **Security and architecture:** Only the scoped AKE files were committed. Pre-existing untracked files remain unstaged. No force-push was used.
 - **References:** GitHub repository/release workflow documentation.
-- **Limitations:** Network is unavailable in this environment; remote publication and verification cannot be completed here.
-- **Acceptance:** Not met until remote branch, namespaced tag, GitHub release/assets, and description are verified.
-- **Status:** `BLOCKED`.
+- **Limitations:** Tag, release, and repository-description update remain to be completed and verified.
+- **Acceptance:** Partially met; finish the namespaced tag/release and verify repository description and release contents.
+- **Status:** `IN_PROGRESS`.
 
 ## Reference repositories consulted
 
