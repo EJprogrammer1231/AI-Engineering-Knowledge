@@ -9,7 +9,7 @@ The current owner request authorizes implementation and release work. The suppli
 - **Objective:** Identify the production checkout, history, current package behavior, planning baseline, and pre-existing work.
 - **Actual implementation:** Confirmed this checkout's README identifies Agent Knowledge Engine and `origin` points to `EJprogrammer1231/agent-knowledge-engine`. Inspected branch/status, root scripts, tags/history, existing installer package, and the five isolated Stage 1D documents.
 - **Files changed:** None.
-- **Checks and evidence:** `git rev-parse --show-toplevel`, `git remote -v`, `git status --short --branch`, `git log -5`, `git tag --list`, package/README reads. After an escalated network call, `git ls-remote --tags origin` confirmed the remote release tags through `v1.4.0`; `gh release list` confirmed v1.4.0 is latest. The namespaced AKE v1.0.0 tag was absent.
+- **Checks and evidence:** `git rev-parse --show-toplevel`, `git remote -v`, `git status --short --branch`, `git log -5`, `git tag --list`, package/README reads. `git ls-remote --tags origin` confirmed the existing version tags through `v1.4.0`; `gh release list` confirmed v1.4.0 was latest before this product release. The namespaced AKE v1.0.0 tag was absent before creation.
 - **Security and architecture:** Existing repo includes extensive untracked user work. It was preserved. Existing installer behavior is distinct from the new selection-only AKE CLI.
 - **References:** Accepted Stage 1D documents listed in the user request.
 - **Limitations:** The first network attempt was blocked by the sandbox; remote metadata was subsequently verified through the approved escalation.
@@ -93,7 +93,7 @@ The current owner request authorizes implementation and release work. The suppli
 - **Objective:** Add maintainable Node-version validation with least privilege.
 - **Actual implementation:** Added `.github/workflows/ake-universal-installer.yml` for Node 22/24/26, package metadata, syntax checks, and tests; permissions are `contents: read`; actions are pinned to commit SHAs.
 - **Files changed:** `.github/workflows/ake-universal-installer.yml`.
-- **Checks and evidence:** GitHub Actions workflow run `48221292652` completed successfully for commit `6f79203a7e324115b9fb6c7a98657d9f41f9cd43`.
+- **Checks and evidence:** GitHub Actions workflow runs `48221292652` and `48221651671` completed successfully for commits `6f79203a7e324115b9fb6c7a98657d9f41f9cd43` and `b5485c21b485da685e54383bffb8c881665e01ba`.
 - **Security and architecture:** No secrets, package installation, cache, or write permission is used.
 - **References:** GitHub Actions Node.js starter workflow and Node.js documentation.
 - **Limitations:** Node 24.21.0 was the only locally available runtime; Node 22/26 validation is evidenced by the successful GitHub matrix run.
@@ -115,26 +115,26 @@ The current owner request authorizes implementation and release work. The suppli
 ## Phase 9 — Release readiness
 
 - **Objective:** Select package version and validate release content and compatibility.
-- **Actual implementation:** Package metadata is `1.0.0`; repo tags observed locally end at `v1.4.0`. Proposed product release tag: `ake-universal-installer-v1.0.0` to avoid conflating the new package with the monorepo's version stream.
+- **Actual implementation:** Package metadata is `1.0.0`; existing monorepo tags end at `v1.4.0`. Selected product tag `ake-universal-installer-v1.0.0` to keep the new package version distinct from the monorepo version stream. Remote tag history confirmed it was unused.
 - **Files changed:** Package metadata, changelog, package README.
 - **Checks and evidence:** `npm pack --dry-run --ignore-scripts --cache <temporary-directory>` succeeded and reported package contents; package scripts/tests passed. Remote tags could not be listed.
 - **Security and architecture:** The package is dependency-free and has no release asset requiring generated binaries.
 - **References:** Git history/tags and GitHub release best practices.
 - **Limitations:** Full monorepo release-integrity generation was not run because it enumerates unrelated pre-existing user files. Root `npm run validate` fails before integrity checking due a broken Markdown link in the pre-existing untracked `research/D1-PRIV-design-clarification-revision-20261208.md`; the missing link target is also untracked. Full root `npm test` has an unrelated unchanged assertion expecting 18 skills while the repository inventory reports 19. Neither issue is in this package's scope.
-- **Acceptance:** Local package metadata and dry-run packaging are valid; remote release state is still required.
+- **Acceptance:** Package metadata, dry-run packaging, remote tag uniqueness, and product-specific CI are verified; unrelated root test/validation failures are recorded and scoped out.
 - **Status:** `PASSED_WITH_DOCUMENTED_LIMITATIONS`.
 
 ## Phase 10 — Git and GitHub release
 
 - **Objective:** Commit, push, tag, publish, and verify the release and repository description.
-- **Actual implementation:** Commit `6f79203a7e324115b9fb6c7a98657d9f41f9cd43` was created with only the nine AKE package/workflow files and pushed normally to `origin/main`; remote main and successful CI run were verified. Tag/release and repository-description update are still pending.
-- **Files changed:** The nine files listed by the commit.
-- **Checks and evidence:** Remote main points to `6f79203`; GitHub Actions run `48221292652` succeeded. Remote namespaced tag did not exist at baseline.
-- **Security and architecture:** Only the scoped AKE files were committed. Pre-existing untracked files remain unstaged. No force-push was used.
+- **Actual implementation:** Commit `6f79203a7e324115b9fb6c7a98657d9f41f9cd43` added the nine AKE implementation/workflow files; commit `b5485c21b485da685e54383bffb8c881665e01ba` recorded CI/push evidence. Both were pushed normally to `origin/main`. Created and pushed annotated tag `ake-universal-installer-v1.0.0`; published [AKE Universal Installer v1.0.0](https://github.com/EJprogrammer1231/agent-knowledge-engine/releases/tag/ake-universal-installer-v1.0.0). Updated the repository description to `Agent Knowledge Engine: reusable engineering knowledge and local setup tools for coding agents.`
+- **Files changed:** The nine files listed by the implementation commit; this ledger received a final post-release evidence update.
+- **Checks and evidence:** Remote `main` and peeled release tag pointed to `b5485c21b485da685e54383bffb8c881665e01ba`. GitHub Actions runs `48221292652` and `48221651671` succeeded. `gh release view` confirmed published, not draft/prerelease, source `tarballUrl` and `zipballUrl`, and no separately attached assets. `gh release list` kept monorepo `v1.4.0` marked Latest. `gh repo view` confirmed the updated description.
+- **Security and architecture:** Only the scoped AKE files were committed. Pre-existing untracked files remain unstaged. No force-push was used. The release uses GitHub-generated source archives; no binary asset was needed.
 - **References:** GitHub repository/release workflow documentation.
-- **Limitations:** Tag, release, and repository-description update remain to be completed and verified.
-- **Acceptance:** Partially met; finish the namespaced tag/release and verify repository description and release contents.
-- **Status:** `IN_PROGRESS`.
+- **Limitations:** Full root `npm test` has the unrelated inventory-count failure and `npm run validate` stops on the unrelated broken research link recorded in Phase 9. The product-specific CI succeeded.
+- **Acceptance:** Remote branch, namespaced tag, GitHub release, source archives, CI results, and repository description have been verified.
+- **Status:** `PASSED_WITH_DOCUMENTED_LIMITATIONS`.
 
 ## Reference repositories consulted
 
@@ -157,4 +157,8 @@ The current owner request authorizes implementation and release work. The suppli
 - `npm run check` at repository root — passed.
 - `npm run validate` at repository root — failed in knowledge validation on broken link `D1-PRIV-privileged-test-authorization-plan-20261208.md` from the pre-existing untracked research note; release-integrity check did not run.
 - `npm test --workspace universal-installer` — 77 passed, 2 skipped, 0 failed.
-- `git ls-remote --tags origin` — failed because the configured network proxy could not connect to `github.com:443`.
+- Initial `git ls-remote --tags origin` attempt was blocked by the sandbox network proxy; the later escalated query succeeded and verified the full remote tag history.
+- GitHub Actions runs `48221292652` and `48221651671` — both succeeded.
+- `git ls-remote origin refs/heads/main refs/tags/ake-universal-installer-v1.0.0` — main and peeled tag resolve to release commit `b5485c21b485da685e54383bffb8c881665e01ba`.
+- `gh release view ake-universal-installer-v1.0.0` — published, no separately attached assets, source archives available.
+- `gh repo view EJprogrammer1231/agent-knowledge-engine --json url,description` — confirmed repository URL and updated description.
