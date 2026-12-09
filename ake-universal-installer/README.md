@@ -1,5 +1,7 @@
 # AKE Universal Installer
 
+> Legacy utility: this package only installs instruction files into an existing project. It does not create a sibling project or connect it to the shared Agent Knowledge Engine. For the current workflow, use the repository-root commands in [README.md](../README.md): `npm ci`, then `npm run project:start`.
+
 AKE Universal Installer v1.1.0 provides an interactive, one-time project setup for project-local AI agent instruction files, plus a separate selection-only Connect command. It does not install AI agent applications, copy AKE knowledge files, or change global/user settings.
 
 ## What setup does

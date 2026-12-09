@@ -86,6 +86,7 @@ const updates = new Map([
 ]);
 const additions = new Map([
   ["V1.2.1-RELEASE-NOTES-DRAFT.md", ["NEEDS_OWNER_REVIEW", "Internal v1.2.1 release-notes draft is excluded from the public payload."]],
+  [".github/workflows/ake-universal-installer.yml", ["REQUIRED_PUBLIC_DISTRIBUTION", "Pinned GitHub Actions workflow validates the separately versioned legacy installer package."]],
   ["scripts/validate-agent-skill-discovery.mjs", ["REQUIRED_PUBLIC_DISTRIBUTION", "Automated validation for approved Codex and GitHub Copilot skill metadata, discovery paths, and byte-identical mirrors."]],
   ["06-audit/APPROVED-AGENT-SKILLS-20261206.json", ["OPTIONAL_PUBLIC_DOCUMENTATION", "Owner approval, provenance, license, dependency, and host-scope record for the original six approved Agent Skills."]],
   ["06-audit/APPROVED-AGENT-SKILLS-20261208.json", ["OPTIONAL_PUBLIC_DOCUMENTATION", "Owner authorization, provenance, security review, host scope, compatibility limits, and rollback record for read-only-change-review."]],
@@ -96,6 +97,8 @@ const additions = new Map([
   ["knowledge-updater/README.md", ["REQUIRED_PUBLIC_DISTRIBUTION", "Required package documentation for Knowledge Updater setup, retrieval, MCP, and privacy boundaries."]],
   ["intelligence-engine/README.md", ["REQUIRED_PUBLIC_DISTRIBUTION", "Required package documentation for the experimental Intelligence Engine library and its approval boundaries."]],
   ["scripts/generate-release-integrity.mjs", ["REQUIRED_PUBLIC_DISTRIBUTION", "Reproducibly generates and checks file-level distribution hashes and the release integrity inventory."]],
+  ["universal-installer/src/project-start.mjs", ["REQUIRED_PUBLIC_DISTRIBUTION", "Interactive sibling-project setup and shared Agent Knowledge Engine MCP connection workflow."]],
+  ["universal-installer/test/project-start.test.mjs", ["REQUIRED_PUBLIC_DISTRIBUTION", "Regression coverage for project creation, agent configuration, safe merges, reruns, and failure handling."]],
   ["06-audit/AI-SKILLS-DISTRIBUTION-VALIDATION-20261205.md", ["OPTIONAL_PUBLIC_DOCUMENTATION", "Sanitized observed fresh-copy validation report for the unreleased candidate distribution."]],
   ["07-evaluation/retrieval-benchmark-v1/results-20261205-final-snapshot.json", ["REQUIRED_PUBLIC_DISTRIBUTION", "Reproduced v1 benchmark results for the current candidate corpus snapshot, including source hashes and per-category metrics."]]
 ]);
@@ -261,6 +264,7 @@ async function updateInventory() {
     const ownerTrustArchitecture = file === "OWNER-TRUST-ARCHITECTURE.md";
     const publicMilestone = /^(?:M14|M15|M16|M17)-.+\.md$/.test(file);
     const requiredEngine = file.startsWith("skill-engine/") || file.startsWith("skill-library/");
+    const legacyInstaller = file.startsWith("ake-universal-installer/");
     const architectureDocumentation = file === "UNIVERSAL-SKILLS-ENGINE-ARCHITECTURE.md";
     const candidateSkill = /^(?:\.agents|\.github)\/skills\/(?:project-evidence-documentation|web-color-system|web-content-clarity|web-responsive-design|web-typography|verified-engineering-workflow|read-only-change-review|codebase-map-architecture-review)\//.test(file);
     if (archivedReleaseEvidence) {
@@ -297,11 +301,13 @@ async function updateInventory() {
         classification: "OPTIONAL_PUBLIC_DOCUMENTATION",
         rationale: "Sanitized milestone evidence documenting implementation status, limitations, and validation results."
       };
-    } else if (requiredEngine || architectureDocumentation) {
+    } else if (legacyInstaller || requiredEngine || architectureDocumentation) {
       entry = {
         path: file,
         classification: "REQUIRED_PUBLIC_DISTRIBUTION",
-        rationale: "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine."
+        rationale: legacyInstaller
+          ? "Separately versioned legacy installer package retained in the source repository with its own documented limits."
+          : "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine."
       };
     } else if (runtime) {
       entry = { path: file, classification: "EXCLUDE_PRIVATE_OR_RUNTIME", rationale: "Ignored local index, cache, or retrieval runtime state; never part of the public distribution." };
@@ -367,8 +373,8 @@ async function writeReleaseInventory(manifest, rootManifest) {
   }
   files.sort((left, right) => left.path < right.path ? -1 : left.path > right.path ? 1 : 0);
   release.generated_date = new Date().toISOString().slice(0, 10);
-  release.remote_verification = "verified with GitHub API and git ls-remote; remote main/tag state inspected";
-  release.candidate_status = "OWNER_APPROVAL_RESOLVED";
+  release.remote_verification = "NOT_VERIFIED_BY_LOCAL_INTEGRITY_CHECK";
+  release.candidate_status = "RELEASE_GATES_PENDING";
   release.inventory_scope = "Regular files classified REQUIRED_PUBLIC_DISTRIBUTION, OPTIONAL_PUBLIC_DOCUMENTATION, or APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS in the candidate snapshot; excludes local runtime caches, owner-review, secret/sensitive, MOPA, unrelated/unapproved files, .git/**, node_modules/**, and this inventory itself.";
   release.self_hash_note = "This inventory does not hash itself. The file-level classification manifest omits its hash for the same non-recursive-integrity reason.";
   release.file_count = files.length;

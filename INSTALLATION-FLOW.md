@@ -1,5 +1,7 @@
 # Installation Flow
 
+> Historical proposal, superseded for current setup. The supported user flow is in the repository [README](README.md): clone the engine once, run `npm ci`, then run `npm run project:start`. This document's global installer, project-local knowledge copy, registry, backup, and rollback steps are not implemented by that command.
+
 ## Global Installation
 
 1. Verify Windows and supported PowerShell.

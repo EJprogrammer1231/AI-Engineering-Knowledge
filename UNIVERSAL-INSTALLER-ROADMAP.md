@@ -1,5 +1,7 @@
 # Universal Installer Roadmap
 
+> Historical roadmap, superseded for current setup. The current implementation and observed limitations are recorded in [UNIVERSAL-INSTALLER-AUDIT-REPORT.md](UNIVERSAL-INSTALLER-AUDIT-REPORT.md). Use the repository [README](README.md) for supported commands.
+
 Status values: `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED`, `PASSED`, `PASSED_WITH_DOCUMENTED_LIMITATIONS`.
 
 ## Phase 0 - Requirements and Architecture

@@ -1,5 +1,7 @@
 # Universal Installer Architecture
 
+> Historical proposal, superseded for current setup. The supported shared-checkout workflow is documented in the repository [README](README.md) and implemented in `universal-installer/src/project-start.mjs`. The global runtime, project-local `AI-SKILLS/` copy, registry, and global configuration described below are not part of `npm run project:start`.
+
 ## Layer 1 - Global PC Installation
 
 The PC-level install should own:

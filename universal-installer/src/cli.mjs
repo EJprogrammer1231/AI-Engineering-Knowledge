@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { createInterface } from "node:readline/promises";
 import { discoverAgents } from "./discover-agents.mjs";
-import { setupWorkspace, connectProject } from "./setup.mjs";
+import { startProject } from "./project-start.mjs";
 import { verifyAgents } from "./verify-agents.mjs";
 import { applySync, planSync, rollbackSync, pushSync, verifySync } from "./sync.mjs";
 import { detect as detectOllama, healthCheck as ollamaHealthCheck, generate as ollamaGenerateRequest, embed as ollamaEmbedRequest, testConnection as testOllamaConnection } from "./ollama-adapter.mjs";
 import { createKnowledgeBrain } from "./knowledge-brain.mjs";
 
 const USAGE = `Usage:
-  node src/cli.mjs setup --workspace <absolute-path> --project-name <name> --knowledge-source <absolute-path> --confirm [--agents codex,copilot,claude]
-  node src/cli.mjs connect --target <absolute-project-path> --knowledge-source <absolute-path> --confirm
+  npm run project:start
   node src/cli.mjs discover
   node src/cli.mjs verify [codex,copilot,claude]
   node src/cli.mjs sync-plan --source <absolute-source> --target <absolute-repository> --candidates <comma-separated-relative-paths>
@@ -37,6 +37,10 @@ function parse(argv) {
   if (argv[0] === "--help") return { help: true };
   const command = argv[0];
   if (!command) throw new Error("A supported command is required.");
+  if (command === "project:start") {
+    if (argv.length !== 1) throw new Error("project:start is interactive and does not accept arguments.");
+    return { command, options: {} };
+  }
   if (command === "ollama") {
     const subcommand = argv[1];
     if (!subcommand) throw new Error("An Ollama subcommand is required.");
@@ -110,6 +114,21 @@ export async function runCli(argv = process.argv.slice(2), io = {
     if (parsed.help) {
       io.stdout(`${USAGE}\n`);
       return 0;
+    }
+    if (parsed.command === "project:start") {
+      let terminal;
+      try {
+        const ask = io.prompt || (() => {
+          if (!process.stdin.isTTY) throw new Error("project:start requires an interactive terminal.");
+          terminal = createInterface({ input: process.stdin, output: process.stdout });
+          return (question) => terminal.question(question);
+        })();
+        const result = await startProject({ engineRoot: io.engineRoot, ask, output: io.stdout });
+        if (result.status === "CANCELLED") io.stdout("Installation cancelled. No project files were written.\n");
+        return 0;
+      } finally {
+        terminal?.close();
+      }
     }
     if (parsed.command === "discover") {
       io.stdout(`${JSON.stringify(discoverAgents(), null, 2)}\n`);
@@ -253,31 +272,6 @@ export async function runCli(argv = process.argv.slice(2), io = {
         return 0;
       }
       throw new Error("Supported Ollama subcommands: status, models, doctor, test, connect, disconnect.");
-    }
-    if (parsed.command === "setup") {
-      if (!parsed.options.confirm) throw new Error("--confirm is required.");
-      const requested = parsed.options.agents ? new Set(parsed.options.agents.split(",").map((item) => item.trim()).filter(Boolean)) : null;
-      const discovered = discoverAgents();
-      const selected = {};
-      for (const [name, status] of Object.entries(discovered)) selected[name] = status.detected && (!requested || requested.has(name)) ? status : { ...status, detected: false };
-      const ollama = await ollamaHealthCheck();
-      const result = await setupWorkspace({
-        workspace: parsed.options.workspace,
-        projectName: parsed.options["project-name"],
-        knowledgeSource: parsed.options["knowledge-source"]
-      }, { confirm: true, agents: selected, providers: { ollama } });
-      result.ollama = ollama;
-      io.stdout(`${JSON.stringify(result, null, 2)}\n`);
-      return 0;
-    }
-    if (parsed.command === "connect") {
-      if (!parsed.options.confirm) throw new Error("--confirm is required.");
-      const result = await connectProject({
-        target: parsed.options.target,
-        knowledgeSource: parsed.options["knowledge-source"]
-      }, { confirm: true });
-      io.stdout(`${JSON.stringify(result, null, 2)}\n`);
-      return 0;
     }
     throw new Error("A supported command is required.");
   } catch (error) {

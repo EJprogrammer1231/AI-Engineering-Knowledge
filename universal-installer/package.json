@@ -3,12 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Set up project-local AI-SKILLS copies, discover coding agents, and sync reusable knowledge with explicit privacy and authorization safeguards",
+  "description": "Create project workspaces connected to one shared Agent Knowledge Engine checkout",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "test": "node --test",
-    "check": "node --check src/discover-agents.mjs && node --check src/verify-agents.mjs && node --check src/ollama-adapter.mjs && node --check src/knowledge-brain.mjs && node --check src/setup.mjs && node --check src/sync.mjs && node --check src/cli.mjs"
+    "check": "node --check src/discover-agents.mjs && node --check src/verify-agents.mjs && node --check src/ollama-adapter.mjs && node --check src/knowledge-brain.mjs && node --check src/project-start.mjs && node --check src/setup.mjs && node --check src/sync.mjs && node --check src/cli.mjs"
+  },
+  "dependencies": {
+    "@diaryx/fig": "7.0.0",
+    "@diaryx/fig-toml": "7.0.0"
   }
 }

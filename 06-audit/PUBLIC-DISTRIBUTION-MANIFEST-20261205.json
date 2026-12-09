@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "generated_date": "2026-12-08",
+  "generated_date": "2026-12-09",
   "repository": "EJprogrammer1231/agent-knowledge-engine",
   "purpose": "File-level classification of the current candidate snapshot for public developer distribution and approved Codex and GitHub Copilot Agent Skills.",
   "scope": "Regular candidate files present in this snapshot, plus retained explicit records for excluded or owner-review paths absent from the clone; excludes .git internals, node_modules, and local .knowledge-updater/.ai-skills-brain runtime caches.",
   "snapshot_warning": "This inventory records the current candidate snapshot. Explicit excluded or owner-review entries may be retained even when their source files are absent; such records are not proof that the files exist in a remote clone or are approved for publication.",
   "self_hash_note": "The file-level manifest and RELEASE-INTEGRITY-MANIFEST.json are not self-hashed here; the release inventory separately hashes this manifest.",
   "hash_policy": "Known UTF-8 text files use CRLF-to-LF canonical bytes; binary and unrecognized file types use exact raw bytes. SHA-256 and size are recorded for required, optional, and approved Codex/Copilot public files, except the two inventory files to avoid self-reference. Owner-review and excluded files have null SHA-256.",
-  "file_count": 411,
+  "file_count": 428,
   "classification_counts": {
-    "REQUIRED_PUBLIC_DISTRIBUTION": 174,
+    "REQUIRED_PUBLIC_DISTRIBUTION": 191,
     "OPTIONAL_PUBLIC_DOCUMENTATION": 42,
     "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS": 66,
     "EXCLUDE_PRIVATE_OR_RUNTIME": 54,
@@ -628,6 +628,14 @@
       "integrity_mode": "text-lf",
       "size_bytes": 2973,
       "sha256": "cd0715c16b48d0b31d952168677641f0a211dfe18ef84c7b9259dbe26799aac4"
+    },
+    {
+      "path": ".github/workflows/ake-universal-installer.yml",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Pinned GitHub Actions workflow validates the separately versioned legacy installer package.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1165,
+      "sha256": "6b2b1ccdc1dde93fbc0b6b49630dc77e914217583e1e212dc475eb6fdc28b6a1"
     },
     {
       "path": ".gitignore",
@@ -1945,16 +1953,16 @@
       "path": "INSTALLATION-FLOW.md",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
       "rationale": "Related repository documentation or evidence; not required to run the core packages.",
-      "size_bytes": 1670,
-      "sha256": "31fae397e913692e224513b4a18c5b92e5b5fc64957816944d4d7ae8e9268272",
+      "size_bytes": 1999,
+      "sha256": "a41dea926232e6c48fcaadd7cbd69e35cbbe949f3eb171e836a781303a482559",
       "integrity_mode": "text-lf"
     },
     {
       "path": "INSTALLER-ARCHITECTURE.md",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
       "rationale": "Related repository documentation or evidence; not required to run the core packages.",
-      "size_bytes": 2184,
-      "sha256": "c49f706b75a1edeb746c1ad400d6b1d439ac8ac185fd32e2f5ebc2bb069e1b03",
+      "size_bytes": 2538,
+      "sha256": "f6f796dafebf73603add8964aa705fa2e9de80186d6a5df466244e6e84f7c86d",
       "integrity_mode": "text-lf"
     },
     {
@@ -2418,8 +2426,8 @@
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Root developer documentation explains the product, setup, packages, Agent Skills, and support boundaries.",
       "integrity_mode": "text-lf",
-      "size_bytes": 3406,
-      "sha256": "999da129650ac14a3cfb1eee2637ffd0b655605bdc616502b7605b775c09b5c3"
+      "size_bytes": 5794,
+      "sha256": "0512ba2b3e75ccf2113e4f7ee6436cc3f3343fca1787d8cc597287423d333e29"
     },
     {
       "path": "REAL-AGENT-KNOWLEDGE-DELIVERY-REPORT.md",
@@ -2473,16 +2481,16 @@
       "path": "UNIVERSAL-INSTALLER-AUDIT-REPORT.md",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
       "rationale": "Related repository documentation or evidence; not required to run the core packages.",
-      "size_bytes": 9531,
-      "sha256": "29b436fe3318ab7537cacd3a6f964725913e3587d546d7c779a406a93819876f",
+      "size_bytes": 5453,
+      "sha256": "af5cf08800232fe5d070696024cd28eff7f80176e03069ccb96d340e926ec8e3",
       "integrity_mode": "text-lf"
     },
     {
       "path": "UNIVERSAL-INSTALLER-ROADMAP.md",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
       "rationale": "Related repository documentation or evidence; not required to run the core packages.",
-      "size_bytes": 3389,
-      "sha256": "d8243620a5d2365cebd5c41030c566940a757803634cf29893761b7ec43c735f",
+      "size_bytes": 3649,
+      "sha256": "d9aa3a5673fd686ee613d3bd6d286a26940261d703525efb7476c67dec78e77d",
       "integrity_mode": "text-lf"
     },
     {
@@ -2492,6 +2500,118 @@
       "integrity_mode": "text-lf",
       "size_bytes": 34946,
       "sha256": "df6529264be14429c0d00b4c254cc96d88ebf86bbca1d4817a5e7f8b58f1f59c"
+    },
+    {
+      "path": "ake-universal-installer/CHANGELOG.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Separately versioned legacy installer package retained in the source repository with its own documented limits.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 777,
+      "sha256": "51dbbfde113a0338cc1c51d6c4e9e0e116e5725efd3a8c0ff29e98eb0db8fb10"
+    },
+    {
+      "path": "ake-universal-installer/INSTALL-WIZARD-DECISION-20261209.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Separately versioned legacy installer package retained in the source repository with its own documented limits.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 2368,
+      "sha256": "7413a503d286a83eee05cae94de18afca8dfc3504d27aa3124a82a58954f7494"
+    },
+    {
+      "path": "ake-universal-installer/INSTALL-WIZARD-OWNER-APPROVAL-20261209.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Separately versioned legacy installer package retained in the source repository with its own documented limits.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1780,
+      "sha256": "9b2f1642012e77245c040db1e28dfdb7e712c338a2e97572b890c117c067ffa3"
+    },
+    {
+      "path": "ake-universal-installer/PHASE-LEDGER.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Separately versioned legacy installer package retained in the source repository with its own documented limits.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 24139,
+      "sha256": "866960e3c639f505bf3643ee5934a99177a55433f9d3737b1c82c1a5769f1432"
+    },
+    {
+      "path": "ake-universal-installer/README.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Separately versioned legacy installer package retained in the source repository with its own documented limits.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 6791,
+      "sha256": "395af89a9b8b80ba6801416d943d485b8a1bfedaba6e03800c53979220b91dcd"
+    },
+    {
+      "path": "ake-universal-installer/RELEASE_NOTES.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Separately versioned legacy installer package retained in the source repository with its own documented limits.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 2383,
+      "sha256": "f6d65d82e9fc5b7d6738ccd7659f2406c4bfda8b31d1b2f6cac200b0940042be"
+    },
+    {
+      "path": "ake-universal-installer/SECURITY.md",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Separately versioned legacy installer package retained in the source repository with its own documented limits.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 1411,
+      "sha256": "7624f930ecdbd61037a3ab38c05a46a25bb6b85d6e0137a102e42eb033e42a5c"
+    },
+    {
+      "path": "ake-universal-installer/package.json",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Separately versioned legacy installer package retained in the source repository with its own documented limits.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 521,
+      "sha256": "c7d688689fd2c61f42e3cd5d48c33bf5cb9f1fcf8dd3d44fec71b151caadcf26"
+    },
+    {
+      "path": "ake-universal-installer/src/cli.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Separately versioned legacy installer package retained in the source repository with its own documented limits.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 5301,
+      "sha256": "83ddef630b78f0ceb4179aa32b5f83772c66fe5953555a69ca5aec105bcb5c80"
+    },
+    {
+      "path": "ake-universal-installer/src/install-wizard.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Separately versioned legacy installer package retained in the source repository with its own documented limits.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 3247,
+      "sha256": "8f5dacc89d28212867761dc1a444b1b13ff894fcbf8c3887560e64d65e5652d0"
+    },
+    {
+      "path": "ake-universal-installer/src/install.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Separately versioned legacy installer package retained in the source repository with its own documented limits.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 7848,
+      "sha256": "12fb96a815df9740d2eef455578b515f0daa50392ba2fff90cf6b24dfc83092a"
+    },
+    {
+      "path": "ake-universal-installer/test/cli.test.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Separately versioned legacy installer package retained in the source repository with its own documented limits.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 4742,
+      "sha256": "2c8f015e7d1ea72c2c64281a169f7a96203171a269bd6ad4eb793f2e89aa8469"
+    },
+    {
+      "path": "ake-universal-installer/test/install-wizard.test.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Separately versioned legacy installer package retained in the source repository with its own documented limits.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 2034,
+      "sha256": "cf6d17174473905e51c65b14d43b1d2fb87f87468471fe5c37a562c3231e5642"
+    },
+    {
+      "path": "ake-universal-installer/test/install.test.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Separately versioned legacy installer package retained in the source repository with its own documented limits.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 5879,
+      "sha256": "318a0e9506e59fd25368b6ad42f1c57e5cb02e096bc51dc9b111b23419025ada"
     },
     {
       "path": "docs/PRIVACY.md",
@@ -2634,16 +2754,16 @@
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Root npm lockfile for reproducible workspace installation.",
       "integrity_mode": "text-lf",
-      "size_bytes": 2212,
-      "sha256": "ebef76c6c127ae0f524aa12fe090d882cc7cc95f31f56f71efd8e5e9bee1d353"
+      "size_bytes": 3043,
+      "sha256": "1be269ee9941ceab208c9aace928a4a0468eee541592648ae7113c408b1f8aae"
     },
     {
       "path": "package.json",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Root npm workspace manifest for centralized installation and aggregate developer commands.",
       "integrity_mode": "text-lf",
-      "size_bytes": 1139,
-      "sha256": "391ea043acb4869234c93556e26af7d753c589afeab05ead7c360e5edbb54cb8"
+      "size_bytes": 1119,
+      "sha256": "e7e021bf1bed5d6d721e9b0448486515c0a6e05e898d99c43c663b1ddebce489"
     },
     {
       "path": "project-bootstrap/README.md",
@@ -2858,8 +2978,8 @@
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Reproducibly generates and checks file-level distribution hashes and the release integrity inventory.",
       "integrity_mode": "text-lf",
-      "size_bytes": 36194,
-      "sha256": "946a680510a913c7944239bb75bd8da4c695244170a8f0188adb8f5ca8f4208c"
+      "size_bytes": 36959,
+      "sha256": "d2e7260aa18bc71c1a4aa619ad4f9254f8dc6fe7f6f4e82685efe8e872acddaf"
     },
     {
       "path": "scripts/validate-agent-skill-discovery.mjs",
@@ -3225,24 +3345,24 @@
       "path": "universal-installer/README.md",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
-      "size_bytes": 6210,
-      "sha256": "17dd1006524a71304a56e308ef6ad2f09a07aa694efaf02e73ef4cf54c4a86ec",
+      "size_bytes": 2898,
+      "sha256": "8a348fbc362db10781b8d07835925d755adb089a13daddbfdda4bc80a2b83c7d",
       "integrity_mode": "text-lf"
     },
     {
       "path": "universal-installer/package.json",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
-      "size_bytes": 611,
-      "sha256": "f17eaab8c096c25677d1500350906f57c2b02486a73528e2468c4239ccb72938",
+      "size_bytes": 674,
+      "sha256": "7ae110784059685c38482a2b16a7b29d1cf2573ab4d77f2cfe710fd3cc99d159",
       "integrity_mode": "text-lf"
     },
     {
       "path": "universal-installer/src/cli.mjs",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Package source, manifest, tests, documentation, or templates required by the repository-local developer tool.",
-      "size_bytes": 14275,
-      "sha256": "77d9c054cafbb6c17c2365668cffe92d4b2989e57c942bc7ee1747617f173169",
+      "size_bytes": 13647,
+      "sha256": "14a6ce011571460b3fedb38fbc9698b26fe80ab6360c0383f0128d54830af56b",
       "integrity_mode": "text-lf"
     },
     {
@@ -3268,6 +3388,14 @@
       "size_bytes": 9142,
       "sha256": "a377d3edbe8dff09c9c48b159403a2ec2d54c5192321a593faa790c901362de7",
       "integrity_mode": "text-lf"
+    },
+    {
+      "path": "universal-installer/src/project-start.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Interactive sibling-project setup and shared Agent Knowledge Engine MCP connection workflow.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 19243,
+      "sha256": "71470a86ee68d0eb3c50dabe1dd716b4669810cc7b25dd56c49eaac14692535a"
     },
     {
       "path": "universal-installer/src/setup.mjs",
@@ -3308,6 +3436,14 @@
       "size_bytes": 9998,
       "sha256": "b04f5ed63efd1b4c302f0f9122e89e928eb36189b53a882e30f1ba25aafd4a1d",
       "integrity_mode": "text-lf"
+    },
+    {
+      "path": "universal-installer/test/project-start.test.mjs",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "rationale": "Regression coverage for project creation, agent configuration, safe merges, reruns, and failure handling.",
+      "integrity_mode": "text-lf",
+      "size_bytes": 16378,
+      "sha256": "921dacd41b32d1f62b891274bdd9dfb45252c2f53e33c6ca3a08f303c0f720a6"
     },
     {
       "path": "universal-installer/test/setup.test.mjs",

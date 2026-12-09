@@ -5,7 +5,7 @@
   "type": "module",
   "description": "A provider-agnostic engineering knowledge platform for AI coding agents.",
   "engines": {
-    "node": ">=20",
+    "node": ">=22",
     "npm": ">=9"
   },
   "workspaces": [
@@ -16,7 +16,6 @@
     "skill-engine"
   ],
   "scripts": {
-    "setup": "npm install",
     "test": "npm run test --workspaces --if-present",
     "check": "npm run check --workspaces --if-present",
     "validate": "node scripts/validate-knowledge.mjs && node scripts/validate-agent-skill-discovery.mjs && npm run check && node scripts/generate-release-integrity.mjs --check",
@@ -26,6 +25,6 @@
     "brain": "node universal-installer/src/cli.mjs brain",
     "ollama": "node universal-installer/src/cli.mjs ollama",
     "bootstrap": "node project-bootstrap/src/cli.mjs",
-    "setup:project": "node universal-installer/src/cli.mjs setup"
+    "project:start": "node universal-installer/src/cli.mjs project:start"
   }
 }

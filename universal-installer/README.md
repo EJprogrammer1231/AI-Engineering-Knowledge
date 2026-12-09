@@ -1,87 +1,38 @@
 # Universal Installer
 
-The installer creates a project and a project-local `AI-SKILLS/` knowledge copy without overwriting existing project files.
+The installer creates a project folder beside the shared Agent Knowledge Engine checkout and connects the AI agents you select. The beginner setup is in the repository [README](../README.md): clone once, run `npm ci` once, then use `npm run project:start` for each project.
 
-## Repository installation
+## Project setup behavior
 
-Install the five workspace packages once from the repository root with `npm ci` (or `npm install` while developing). The installer is an npm workspace; do not install dependencies separately in this directory. From the root, run `npm run setup:project -- --workspace <absolute-path> --project-name <name> --knowledge-source <absolute-path> --confirm`.
+`npm run project:start` asks for a project name and agent selection. It creates or configures that sibling folder and writes only the selected project-level files:
 
-## First-time setup
+| Agent | Project files |
+|---|---|
+| GitHub Copilot | `.mcp.json`, `.github/copilot-instructions.md` |
+| Codex | `.codex/config.toml`, `AGENTS.md` |
+| Claude Code | `.mcp.json`, `CLAUDE.md` |
 
-```powershell
-node src/cli.mjs setup --workspace C:\work --project-name demo --knowledge-source C:\AI-SKILLS-PUBLIC-CANDIDATE --confirm
-```
+Copilot and Claude Code share one `.mcp.json` file when both are selected. Existing unrelated configuration and project files are preserved. Existing agent instruction files are left unchanged. If the `agentKnowledgeEngine` MCP entry already exists with different settings, the installer asks for the exact response `REPLACE` before changing only that entry.
 
-The command creates:
+The MCP configuration points to the current local engine checkout. It sets `AI_SKILLS_ENABLE_MCP_WRITES=0`; only `search_knowledge`, `brain_search`, and `brain_status` are enabled in Codex. This creates local configuration, but it does not prove that an agent host recognized the server or loaded its tools. The host may ask you to trust the project or approve MCP access.
 
-- `<workspace>\<project-name>\`
-- `<workspace>\<project-name>\AI-SKILLS\`
-- Project guidance only when the target files do not already exist.
-- Optional adapter guidance for agents detected on the machine.
+No engine repository or `AI-SKILLS` folder is copied into a project. The generated folder has agent setup files only; it does not choose an application framework or install project dependencies.
 
-## Subsequent-project setup
+The selected agent can search the shared knowledge through the MCP tools `search_knowledge`, `brain_search`, and `brain_status`. This exposes knowledge search; it does not install Skills into a host's native Skills directory or prove that the host loaded the MCP server.
 
-```powershell
-node src/cli.mjs connect --target C:\work\demo --knowledge-source C:\AI-SKILLS-PUBLIC-CANDIDATE --confirm
-```
+The npm child process cannot change the calling PowerShell session's current directory. The command prints a `Set-Location` command to run after setup.
 
-Existing sibling knowledge files are preserved.
+## Additional installer tools
 
-When the knowledge source is this AI-SKILLS repository, the installer validates each required/optional file against the public distribution manifest and copies only those files. Candidate Agent Skills, owner-review items, private audit artifacts, and local runtime state are excluded. Generic sources without AI-SKILLS release metadata retain the generic copy behavior, with runtime/cache directories always excluded.
+The workspace also contains guarded knowledge synchronization and local knowledge-brain commands. Their flags and operational limits are documented here for repository maintainers; they are not required for project setup.
 
-Distribution entries declare an `integrity_mode`. The generator classifies `.md`, `.json`, `.mjs`, and `.yml` files, `LICENSE`, `.gitignore`, and extensionless files under `project-bootstrap/templates/gitignore/` as UTF-8 text. Text is hashed and sized after CRLF-to-LF canonicalization, so Git checkouts using LF or Windows `core.autocrlf=true` validate identically. Every other file type is classified as binary and checked against exact raw bytes. The installer requires a recognized mode from each distributed manifest entry; missing modes, missing files, size mismatches, and hash mismatches fail installation. Text validation does not ignore content changes.
-
-## Agent discovery and verification
-
-```powershell
-node src/cli.mjs discover
-node src/cli.mjs verify
-```
-
-Discovery is evidence of command/configuration presence. Verification only reports that a resolved command passed a harmless version probe. Repository guidance files do not prove live agent behavior.
-
-## Persistent local engineering brain
-
-Use the status command as a read-only first-run check; it reports index availability without creating brain state:
+From the engine root:
 
 ```powershell
 npm run brain -- status
-```
-
-```powershell
-node src/cli.mjs brain status --knowledge-root C:\AI-SKILLS-PUBLIC-CANDIDATE
-node src/cli.mjs brain rebuild --knowledge-root C:\AI-SKILLS-PUBLIC-CANDIDATE
-node src/cli.mjs brain index --knowledge-root C:\AI-SKILLS-PUBLIC-CANDIDATE --embedding-model nomic-embed-text:latest
-node src/cli.mjs brain search "authentication security testing" --knowledge-root C:\AI-SKILLS-PUBLIC-CANDIDATE --limit 3 --embedding-model nomic-embed-text:latest
-node src/cli.mjs brain benchmark "authentication security testing" --knowledge-root C:\AI-SKILLS-PUBLIC-CANDIDATE
-node src/cli.mjs brain index --knowledge-root C:\AI-SKILLS-PUBLIC-CANDIDATE --ollama-model qwen3:4b
-```
-
-The brain stores the node index, graph, source-bound chunk embeddings, and retrieval provenance under `.ai-skills-brain/`. Embedding and summary models must already be installed in Ollama; no command downloads a model. If the embedding model is unavailable, indexing records that outcome and search falls back to lexical/graph retrieval. The MCP `brain_search` flow performs local task analysis, hybrid retrieval, bounded context summarization, and source-hash validation. Generated summaries are labeled unverified and always returned with canonical source paths and hashes. Project context is used only as a local query signal and is not copied into the shared knowledge index or raw retrieval logs.
-
-Setup may also write `.ai-skills/ollama-status.json` in the target project when Ollama is detected and the file does not exist. It can contain the local executable path, endpoint, version, and installed model names. Review it before sharing or committing the target project.
-
-### Ollama commands
-
-```powershell
 npm run ollama -- status
-npm run ollama -- models
-npm run ollama -- doctor
-npm run ollama -- test --model <installed-model>
 ```
 
-The adapter defaults to `http://127.0.0.1:11434`, rejects non-loopback HTTP endpoints, disables redirects, bounds response bodies to 8 MiB, and applies request timeouts. These commands contact an already-running local API; they do not install Ollama, download models, or change global Ollama configuration. `test` sends a fixed prompt to the named installed model. Model output is untrusted and should not be treated as verified content.
+The brain status command reports local index state. Ollama is optional and must already be installed and running for Ollama-backed features. The installer does not download models or change global Ollama settings.
 
-## Guarded synchronization
-
-```powershell
-node src/cli.mjs sync-plan --source C:\project\AI-SKILLS --target C:\central-ai-skills --candidates 01-universal-skills/example.md
-node src/cli.mjs sync-apply --source C:\project\AI-SKILLS --target C:\central-ai-skills --candidates 01-universal-skills/example.md --authorize
-node src/cli.mjs sync-rollback --target C:\central-ai-skills --commit <sha> --authorize
-node src/cli.mjs sync-push --target C:\central-ai-skills --remote origin --branch main --authorize
-node src/cli.mjs sync-verify --target C:\central-ai-skills --commit <sha>
-```
-
-Synchronization is disabled without `--authorize`, accepts only canonical Markdown paths, rejects credential/private-data patterns, preserves existing files until approval, and supports Git commit and rollback operations as explicit actions.
-
-`sync-plan` is review-only. `sync-apply --authorize` writes selected files; adding `--commit` also creates a local Git commit. `sync-rollback --authorize` creates a revert for the selected commit. `sync-push --authorize` pushes a selected branch to the named remote. Inspect the target, staged paths, commit, remote, and branch before approving each operation. `sync-verify` checks the requested commit without pushing.
+Guarded synchronization entry points remain available through `node universal-installer/src/cli.mjs sync-plan`, `sync-apply`, `sync-rollback`, `sync-push`, and `sync-verify`. They are not part of project creation. Review the CLI usage and synchronization code before using write or push operations.

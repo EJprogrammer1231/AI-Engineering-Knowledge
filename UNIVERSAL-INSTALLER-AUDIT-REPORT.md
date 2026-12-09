@@ -1,181 +1,55 @@
 # Universal Installer Audit Report
 
-## Executive Summary
+## Scope and repository state
 
-The candidate repository contains a reusable but not yet global Universal Installer. It provides project setup, project connection, agent evidence discovery, command verification, guarded synchronization, and a test baseline. It does not provide a global `ai-skills` command, a PowerShell bootstrap installer, a persistent project registry, a complete agent MCP registration contract, or live agent knowledge-access verification.
+This report records the repository-root interactive project creation workflow implemented for the Agent Knowledge Engine. It supersedes the earlier proposal for a global `ai-skills` installer, per-project knowledge copies, and explicit `--knowledge-source` paths.
 
-The audit found no uncommitted changes. Repository HEAD is `4aabad7`, on `main`, tracking `origin/main`.
+- Repository: `agent-knowledge-engine`, branch `main`.
+- Initial HEAD inspected: `4fd960f`.
+- The initial worktree contained unrelated untracked project, research, and Codebase Map material. Those files were not edited or staged.
+- The new project command is `npm run project:start`, launched from the shared engine checkout after one `npm ci`.
+- Node.js 22 or newer is required because the accepted TOML editor dependency requires it.
 
-## Repository Baseline
+## Implemented user flow
 
-- Universal Installer: 5 source modules and 1 test file.
-- Project Bootstrap: separate reviewed planning and explicit Git initialization CLI.
-- Knowledge Updater: evidence-gated Markdown search and provider-neutral capture lifecycle.
-- Current release metadata identifies v1.2.0.
+The installer derives the workspace from its own checkout, asks for a project name and selected agents, and creates or configures a sibling project folder. It does not copy the engine or create an `AI-SKILLS` folder in the generated project.
 
-## Existing Functionality
+| Agent | Project configuration | Guidance file |
+|---|---|---|
+| GitHub Copilot | `.mcp.json` | `.github/copilot-instructions.md` |
+| Codex | `.codex/config.toml` | `AGENTS.md` |
+| Claude Code | `.mcp.json` | `CLAUDE.md` |
 
-### Universal Installer
+Copilot and Claude share one physical `.mcp.json`. Generated MCP entries invoke the shared checkout's local Knowledge Updater server. The MCP server itself exposes only read tools by default; Codex also receives an explicit read-tool allowlist. Existing unrelated project files and MCP entries are preserved. Existing agent instruction files are preserved. A conflicting `agentKnowledgeEngine` entry requires the exact response `REPLACE` before that named entry is changed.
 
-- `setupWorkspace` creates a project directory and project-local knowledge copy.
-- `connectProject` connects an existing project.
-- Existing README, AGENTS, knowledge, and adapter files are preserved.
-- Setup requires explicit confirmation.
-- Setup rejects invalid project names and unsafe setup inputs.
-- Agent discovery distinguishes command and config evidence.
-- Verification performs harmless command probes.
-- Synchronization has canonical path, sensitive-pattern, personal-data, authorization, commit, rollback, push, and verification controls.
+The command prints a PowerShell `Set-Location` command. The npm child process cannot change its parent PowerShell session directory.
 
-### Project Bootstrap
+## Safety and compatibility findings
 
-- Detects JavaScript, TypeScript, React/Vite, Express, and MERN evidence.
-- Produces reviewed artifacts and preserves existing files.
-- Implements explicit Git initialization with repository-boundary checks.
+- Project names are restricted to Windows-safe ASCII letters, digits, dots, underscores, and hyphens, reject traversal, reject reserved device names, and cannot end in a dot.
+- The installer verifies the shared MCP server file and the pinned TOML editor packages before project writes. Missing dependencies direct the user to run `npm ci` in the engine checkout.
+- Existing `.mcp.json` must be valid UTF-8 JSON without comments and without duplicate object keys. Ambiguous or malformed files fail closed.
+- Codex TOML is parsed and edited with the accepted `@diaryx/fig@7.0.0` and `@diaryx/fig-toml@7.0.0` packages to preserve unrelated TOML content and comments.
+- The installer rejects symbolic links/junctions and non-regular file paths in the inspected engine, project, and configuration paths. Platform-specific junction tests passed in this Windows run; a separate symlink-creation case remains subject to OS permissions.
+- New files use exclusive creation. Before a config update, the installer rechecks the file snapshot and reports files already written if a later operation fails. It does not promise rollback, crash safety, cross-account write isolation, or safety from concurrent path replacement.
+- A direct npm command cannot change the calling shell directory; no shell profile or global host configuration is modified.
+- Configuration output is evidence only that local files were written. Codex, Copilot, and Claude Code host recognition, process startup, tool visibility, and tool invocation were not exercised in live host sessions.
+- Stage 1B remains blocked. Cross-account ACL/write exclusion, arbitrary shared-path race safety, universal npm descendant termination, and reversible `node_modules` recovery were not established under the accepted constraints. Unknown or reparse paths fail closed.
 
-### Knowledge Updater
+## Verification evidence
 
-- Searches canonical knowledge and Agent Skills.
-- Requires evidence and scope classification.
-- Blocks credentials and private customer/project rules.
-- Supports provider-neutral capture, conflict, supersession, provenance, and rollback.
+| Check | Result |
+|---|---|
+| `npm ci` | Passed; 8 packages added, 14 audited, 0 vulnerabilities reported. |
+| `npm run check` | Passed for all five npm workspaces. |
+| `node scripts/generate-release-integrity.mjs --check` | Passed; 298 required/optional files verified by SHA-256 and size. |
+| `node --test-isolation=none universal-installer/test/project-start.test.mjs` | 15 passed, 0 failed, 0 skipped. |
+| Live `npm run project:start` terminal smoke check | Prompt appeared; entering `q` exited successfully without project writes. |
+| `npm test` | Failed only in `skill-engine`: inventory expected 18 entries but found 19. The same baseline mismatch was recorded before this implementation. Other workspaces passed; platform-dependent symlink/permission cases were skipped. |
+| `npm run validate` | Blocked by a broken Markdown link in the pre-existing untracked `research/D1-PRIV-design-clarification-revision-20261208.md`; that unrelated file was not changed. |
 
-## Verified Test Baseline
+The current full suite reported: Knowledge Updater 34/34; Universal Installer 92 passed and 2 platform skips; Project Bootstrap 129 passed and 11 platform skips; Intelligence Engine 11/11; Skill Engine 88 passed and 1 failed. This report does not count the unrelated Skill Engine baseline mismatch as an installer regression.
 
-| Area | Pass | Fail | Skipped | Status |
-|---|---:|---:|---:|---|
-| Universal Installer | 8 | 0 | 0 | PASS |
-| Knowledge Updater | 34 | 0 | 0 | PASS |
-| Project Bootstrap | 123 | 2 | 15 | FAIL_WITH_REMAINING_WINDOWS_LIMITATIONS |
-| Root knowledge validation | PASS | 0 | 0 | PASS |
-| Universal Installer syntax checks | PASS | 0 | 0 | PASS |
+## Release status
 
-The two Project Bootstrap failures were confirmed as `init-git` CLI exits with status 2 where the tests expected status 0. Both failures affect clean Git initialization in temporary targets and require source-level investigation before implementation proceeds.
-
-The 15 skips include symlink, junction, and permission cases unsupported or denied by this Windows account. One README/manifest item also states 11 skips for an older baseline, so current run output supersedes that count.
-
-## Windows Environment Evidence
-
-- Git: available.
-- Node.js: available.
-- PowerShell: available.
-- Codex command: unavailable on PATH; `.codex` config directory detected.
-- Claude command: unavailable on PATH; `.claude` config directory detected.
-- Copilot command shim and `.copilot` config directory detected.
-- Copilot version probe did not succeed.
-- PowerShell's `npm.ps1` shim was blocked by the process execution policy. `npm.cmd` with a process-scoped execution-policy bypass passed the Universal Installer suite.
-
-## Gaps and Risks
-
-1. No official PowerShell bootstrap installer exists.
-2. No global runtime layout or persistent installation manifest exists.
-3. `ai-skills` is not registered globally.
-4. Setup requires repository-local Node invocation and explicit knowledge-source paths.
-5. Setup does not prompt for project location or detect current-directory existing projects.
-6. Universal setup does not integrate Project Bootstrap's detector.
-7. Agent discovery is evidence-only; no MCP tool registration or live search exists.
-8. Codex adapter behavior is not functionally verified.
-9. Project setup status is returned without a persistent registry or connection manifest.
-10. Modified-file protection is incomplete for project setup and update operations.
-11. Release bootstrap integrity and release-pinned download are not implemented.
-12. README behavior and command interface differ from the final user experience.
-13. The two Git initialization baseline failures are unresolved.
-
-## Critical Security Findings
-
-- Existing configuration preservation is evidence for setup files but not yet an adapter-level backup contract.
-- Synchronization secret filters are useful but regex-based and must not be the only security boundary.
-- No private project context is copied into reusable knowledge by the audited modules.
-- No publishing or push was performed.
-- No MOPA material was inspected or reintroduced.
-
-## Prioritized Implementation Backlog
-
-### Priority 0 - Blockers
-
-1. Fix and isolate the two Project Bootstrap `init-git` Windows failures.
-2. Add a complete global CLI entry and PowerShell bootstrap.
-3. Introduce a pinned release integrity manifest.
-4. Add transaction, registry, manifest, and rollback state.
-
-### Priority 1 - Core User Workflow
-
-1. Implement `ai-skills setup`, `connect`, `status`, and `doctor`.
-2. Integrate Project Bootstrap detector into Universal setup.
-3. Add interactive and non-interactive project-location handling.
-4. Create project `.ai-skills/` manifests and connection status.
-
-### Priority 2 - Agent Integration
-
-1. Implement an adapter contract in the installer core.
-2. Implement Codex MCP discovery, registration, backup, tool discovery, and live knowledge search.
-3. Add explicit `DETECTED`/`CONFIGURED`/`CONNECTED`/`FUNCTIONALLY_VERIFIED` reporting.
-4. Keep Claude modular and Copilot deferred.
-
-### Priority 3 - Lifecycle and Hardening
-
-1. Implement update, repair, disconnect, uninstall, and global registry commands.
-2. Extend atomic transactions and interrupted-operation recovery.
-3. Add Windows end-to-end and security failure-injection tests.
-
-## Recommended Phase 2 Plan
-
-Before implementation:
-
-1. Owner selects the release artifact trust model and pinned release process.
-2. Owner confirms whether global installation may modify PATH and global agent configuration.
-3. Investigate and fix the two baseline `init-git` failures.
-
-Implementation sequence:
-
-1. Add a stable global CLI module with consistent exit codes and JSON diagnostics.
-2. Add installation state and transaction manifests.
-3. Add a PowerShell bootstrap that validates OS, PowerShell, Git, Node, archive hash, and destination.
-4. Add safe global bin/PATH registration and `ai-skills --version`.
-5. Add repeat-install, repair, rollback, and uninstall tests.
-6. Perform clean and repeated Windows validation before any release claim.
-
-Protected actions remain outside this audit: no push, force-push, branch overwrite, release publication, tag, or global agent configuration change.
-
-## Phase 0 Report
-
-PHASE: 0
-STATUS: PASSED_WITH_DOCUMENTED_LIMITATIONS
-OBJECTIVE: Finalize requirements and architecture.
-IMPLEMENTED: Requirements, architecture, flow, adapter, security, acceptance, and roadmap documents.
-FILES_CREATED: Universal Installer architecture and specification documents.
-FILES_MODIFIED: None.
-FILES_REMOVED: None.
-TESTS_RUN: No implementation tests added; baseline evidence collected.
-TEST_RESULTS: Documentation and source review complete.
-REGRESSION_RESULTS: Not applicable.
-SECURITY_REVIEW: Authorization boundaries and protected actions documented.
-WINDOWS_VALIDATION: Environment command and agent evidence recorded.
-AGENT_VALIDATION: Detection recorded; no live integration verified.
-KNOWN_LIMITATIONS: Owner approval remains required for implementation and releases.
-UNRESOLVED_ISSUES: Global trust policy, release signing, and protected configuration policy.
-ROLLBACK_STATUS: Documentation-only changes are reversible.
-EXIT_CRITERIA: Critical architectural decisions and safety boundaries are documented.
-RECOMMENDATION: Proceed to Phase 1 completion evidence review, then gate Phase 2 on owner approval.
-OWNER_ACCEPTANCE: PENDING
-
-## Phase 1 Report
-
-PHASE: 1
-STATUS: PASSED_WITH_DOCUMENTED_LIMITATIONS
-OBJECTIVE: Establish an audited implementation baseline.
-IMPLEMENTED: Repository and source inspection, test execution, CLI verification, and backlog creation.
-FILES_CREATED: Audit report and specifications.
-FILES_MODIFIED: None.
-FILES_REMOVED: None.
-TESTS_RUN: Universal Installer tests; Knowledge Updater tests; Project Bootstrap tests; knowledge validation; syntax and live CLI discovery.
-TEST_RESULTS: 8/8 installer tests pass; 34/34 updater tests pass; 123/140 Project Bootstrap tests pass, 2 fail, 15 skip; root validation passes.
-REGRESSION_RESULTS: Universal Installer and updater show no baseline failures.
-SECURITY_REVIEW: Existing file preservation, sync filters, and authorization boundaries were mapped. Symlink limitations are documented.
-WINDOWS_VALIDATION: Actual Windows commands and agent config evidence were collected.
-AGENT_VALIDATION: Codex unavailable, Claude unavailable, Copilot probe not functional. No live knowledge access verified.
-KNOWN_LIMITATIONS: Project Bootstrap Windows Git failures; symlink policy; no live agent environment.
-UNRESOLVED_ISSUES: Two `init-git` failures and missing global installer components.
-ROLLBACK_STATUS: No runtime changes or data operations were performed.
-EXIT_CRITERIA: Baseline, gaps, risks, and prioritized Phase 2 plan are documented.
-RECOMMENDATION: Resolve baseline blockers and obtain owner approval before Phase 2.
-OWNER_ACCEPTANCE: PENDING
+No host integration was claimed as verified. The full repository test and validation gates remain blocked by the existing Skill Engine count mismatch and the unrelated broken link in untracked research material. Do not publish a release until those repository-wide gates are resolved or explicitly dispositioned by the owner. The scoped project-start tests and syntax checks pass.
