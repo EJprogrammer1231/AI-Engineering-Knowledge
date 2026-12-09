@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { mkdtemp, rm } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
 import { connect, main } from '../src/cli.mjs';
 
 test('connect accepts an absolute source without checking whether it exists', () => {
@@ -65,10 +68,10 @@ test('unrecognized input is rejected', () => {
   assert.throws(() => connect({ source: '/any/checkout', host: 'unknown' }), { name: 'InputError' });
 });
 
-test('CLI prints a selection result and succeeds without preflight', () => {
+test('CLI prints a selection result and succeeds without preflight', async () => {
   let output = '';
   let errors = '';
-  const code = main(['connect', '--source', '/missing/checkout'], {
+  const code = await main(['connect', '--source', '/missing/checkout'], {
     stdout: { write: (value) => { output += value; } },
     stderr: { write: (value) => { errors += value; } }
   });
@@ -78,9 +81,9 @@ test('CLI prints a selection result and succeeds without preflight', () => {
   assert.equal(JSON.parse(output).selectionStatus, 'CONNECT_SELECTED');
 });
 
-test('CLI reports an unavailable preflight with a non-zero exit code', () => {
+test('CLI reports an unavailable preflight with a non-zero exit code', async () => {
   let output = '';
-  const code = main(['connect', '--source', '/missing/checkout', '--preflight'], {
+  const code = await main(['connect', '--source', '/missing/checkout', '--preflight'], {
     stdout: { write: (value) => { output += value; } },
     stderr: { write: () => {} }
   });
@@ -89,14 +92,35 @@ test('CLI reports an unavailable preflight with a non-zero exit code', () => {
   assert.equal(JSON.parse(output).preflightStatus, 'PREFLIGHT_INCOMPLETE');
 });
 
-test('CLI requires the connect command and rejects other subcommands', () => {
-  for (const args of [[], ['install'], ['vendor']]) {
+test('CLI requires the connect command and rejects other subcommands', async () => {
+  for (const args of [[], ['unsupported'], ['vendor']]) {
     let errors = '';
-    const code = main(args, {
+    const code = await main(args, {
       stdout: { write: () => {} },
       stderr: { write: (value) => { errors += value; } }
     });
     assert.equal(code, 2);
     assert.notEqual(errors, '');
+  }
+});
+
+test('CLI starts the interactive installer wizard', async () => {
+  const targetPath = await mkdtemp(path.join(os.tmpdir(), 'ake-cli-test-'));
+  try {
+    let output = '';
+    let errors = '';
+    const answers = ['CLI Test', targetPath, '1', 'n'];
+    const code = await main(['install'], {
+      stdout: { write: (value) => { output += value; } },
+      stderr: { write: (value) => { errors += value; } },
+      ask: async () => answers.shift()
+    });
+
+    assert.equal(code, 0);
+    assert.equal(errors, '');
+    assert.match(output, /AKE installation preview/);
+    assert.match(output, /Installation cancelled/);
+  } finally {
+    await rm(targetPath, { recursive: true, force: true });
   }
 });

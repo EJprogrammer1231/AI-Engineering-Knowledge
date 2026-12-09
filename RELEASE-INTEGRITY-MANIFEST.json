@@ -1,12 +1,12 @@
 {
   "format": "AI-SKILLS release integrity inventory v1",
-  "generated_date": "2026-12-08",
+  "generated_date": "2026-12-09",
   "intended_repository": "EJprogrammer1231/agent-knowledge-engine",
   "candidate_status": "OWNER_APPROVAL_RESOLVED",
   "remote_verification": "verified with GitHub API and git ls-remote; remote main/tag state inspected",
   "inventory_scope": "Regular files classified REQUIRED_PUBLIC_DISTRIBUTION, OPTIONAL_PUBLIC_DOCUMENTATION, or APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS in the candidate snapshot; excludes local runtime caches, owner-review, secret/sensitive, MOPA, unrelated/unapproved files, .git/**, node_modules/**, and this inventory itself.",
   "file_count": 281,
-  "total_bytes": 1630652,
+  "total_bytes": 1631382,
   "self_hash_note": "This inventory does not hash itself. The file-level classification manifest omits its hash for the same non-recursive-integrity reason.",
   "skills": {
     "discovered_directory_count": 18,
@@ -877,7 +877,7 @@
     {
       "path": "06-audit/PUBLIC-DISTRIBUTION-MANIFEST-20261205.json",
       "size_bytes": 163701,
-      "sha256": "c7deaef3f59602486ab9061b3a4ba2d48fdf19266d4f4a4cbe4443119c8a82bf",
+      "sha256": "b3d946dc2a9a3ce93bfe0004cc5ee8fc5e5310d4939e928ddfa939aa553b9376",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
       "integrity_mode": "text-lf"
     },
@@ -1324,8 +1324,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 10494,
-      "sha256": "d642ba7ee87890df2e7a854d15e60b442af34e489257770eea410d121ddf0078",
+      "size_bytes": 11224,
+      "sha256": "96e61825c50afb0a4f8167f93d835c2aa41a1b5a621898a5b0aa60f1021e00b5",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },

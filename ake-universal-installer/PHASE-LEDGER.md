@@ -4,6 +4,8 @@ Repository: `https://github.com/EJprogrammer1231/agent-knowledge-engine` (local 
 
 The current owner request authorizes implementation and release work. The supplied Stage 1D files still label Stage 1D acceptance and Stage 2 authorization as pending, and specify no dependency inventory/predicate or read boundary. The implementation applies the updated owner authorization while keeping those missing read details fail-closed. The existing `universal-installer` package performs unrelated AI-SKILLS setup, synchronization, and local retrieval; it was preserved. A separate `ake-universal-installer/` package was added.
 
+On 2026-12-09, the owner approved a separate interactive `install` command for v1.1.0: ask for project name, existing project folder, and selected agents; preview selected local instruction files; create only after confirmation. The v1.0 `connect` command remains syntax-only. The approved scope and conditions are recorded in `INSTALL-WIZARD-OWNER-APPROVAL-20261209.md` and `INSTALL-WIZARD-DECISION-20261209.md`.
+
 ## Phase 0 — Baseline reconstruction
 
 - **Objective:** Identify the production checkout, history, current package behavior, planning baseline, and pre-existing work.
@@ -136,6 +138,18 @@ The current owner request authorizes implementation and release work. The suppli
 - **Acceptance:** Remote branch, namespaced tag, GitHub release, source archives, CI results, and repository description have been verified.
 - **Status:** `PASSED_WITH_DOCUMENTED_LIMITATIONS`.
 
+## Phase 11 — Owner-approved interactive setup expansion
+
+- **Objective:** Add the one-time interactive installation flow the owner expected while keeping Connect behavior separate.
+- **Actual implementation:** Added `install`, which prompts for project name, an existing project folder, and one or more of Codex, GitHub Copilot, and Claude Code. It displays exact project-local instruction file paths and contents, asks for confirmation, and creates only the selected files. Existing selected files stop the operation before writes. The supported files are `AGENTS.md`, `.github/copilot-instructions.md`, and `CLAUDE.md`.
+- **Files changed:** `src/install.mjs`, `src/install-wizard.mjs`, `src/cli.mjs`, corresponding tests, package metadata, package/root README, security and release docs, and owner approval/decision records.
+- **Checks and evidence:** `node --test --test-isolation=none ake-universal-installer/test/cli.test.mjs ake-universal-installer/test/install.test.mjs ake-universal-installer/test/install-wizard.test.mjs` — 20 passed, 0 failed, 0 skipped. `npm run check` in the package passed. An actual PowerShell piped-input smoke check created all three selected files in a temporary project and removed the temporary output afterward.
+- **References:** Current official file guidance was checked in [OpenAI Codex's guide](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide), [GitHub Copilot custom instructions](https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions), and [Claude Code docs](https://code.claude.com/docs/en/overview).
+- **Security and architecture:** The command rejects Windows UNC/device paths, symlink/junction directories in the selected project path or `.github` directory, and existing selected files; output files use exclusive create-only opens. It does not write global settings, MCP configuration, dependencies, or AKE knowledge files. It does not install agent applications or verify that an agent loads generated instructions.
+- **Limitations:** These checks do not establish race safety, cross-account isolation, atomic multi-file installation, or crash safety. If a later write fails, prior created files/directories are preserved and reported. Use a trusted local project folder. The project directory must already exist. Windows tests created the junction fixtures successfully, so the symlink refusal assertions ran rather than skipped.
+- **Acceptance:** Preview, cancellation, confirmation, agent selection, conflict preservation, project-local outputs, symlink/junction refusal, and terminal CLI flow are covered. The existing Connect tests continue to pass.
+- **Status:** `PASSED_WITH_DOCUMENTED_LIMITATIONS`.
+
 ## Reference repositories consulted
 
 - **Superpowers:** Applied requirements-first, test-first, systematic debugging, review, and verification practices.
@@ -162,3 +176,6 @@ The current owner request authorizes implementation and release work. The suppli
 - `git ls-remote origin refs/heads/main refs/tags/ake-universal-installer-v1.0.0` — main and peeled tag resolve to release commit `b5485c21b485da685e54383bffb8c881665e01ba`.
 - `gh release view ake-universal-installer-v1.0.0` — published, no separately attached assets, source archives available.
 - `gh repo view EJprogrammer1231/agent-knowledge-engine --json url,description` — confirmed repository URL and updated description.
+- `node --test --test-isolation=none ake-universal-installer/test/cli.test.mjs ake-universal-installer/test/install.test.mjs ake-universal-installer/test/install-wizard.test.mjs` — 20 passed, 0 failed.
+- `npm run check` in `ake-universal-installer/` — passed for CLI and installer modules.
+- Actual `install` CLI smoke check with all three agents — created the previewed files in a temporary directory, then removed that temporary directory.

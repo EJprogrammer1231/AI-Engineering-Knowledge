@@ -1,10 +1,19 @@
 #!/usr/bin/env node
 
 import path from 'node:path';
+import { createInterface } from 'node:readline';
 import { pathToFileURL } from 'node:url';
+import { runInstallWizard } from './install-wizard.mjs';
 
 const HOSTS = new Set(['codex', 'copilot', 'claude', 'all']);
 const INPUT_KEYS = new Set(['source', 'target', 'preflight', 'host']);
+const USAGE = [
+  'Usage:',
+  '  ake install',
+  '  ake connect --source <absolute-checkout-path> [--target <absolute-project-path>] [--preflight] [--host codex|copilot|claude|all]',
+  '',
+  'install starts the interactive project setup wizard. connect remains selection-only.'
+].join('\n');
 
 export class InputError extends Error {
   constructor(message) {
@@ -79,7 +88,7 @@ export function connect(input) {
 
 function parseArguments(args) {
   if (args[0] !== 'connect') {
-    throw new InputError('Usage: ake connect --source <absolute-checkout-path> [--target <absolute-project-path>] [--preflight] [--host codex|copilot|claude|all].');
+    throw new InputError('The connect command is required.');
   }
 
   const options = {};
@@ -112,18 +121,42 @@ function parseArguments(args) {
   return options;
 }
 
-export function main(args, { stdout = process.stdout, stderr = process.stderr } = {}) {
+export async function main(args, { stdout = process.stdout, stderr = process.stderr, ask } = {}) {
+  let terminal;
   try {
+    if (args[0] === '--help' || args[0] === '-h') {
+      stdout.write(`${USAGE}\n`);
+      return 0;
+    }
+
+    if (args[0] === 'install') {
+      if (args.length !== 1) throw new InputError('The install wizard does not accept command-line options.');
+      let prompt = ask;
+      if (!prompt) {
+        terminal = createInterface({ input: process.stdin, output: stdout });
+        const inputLines = terminal[Symbol.asyncIterator]();
+        prompt = async (question) => {
+          stdout.write(question);
+          const line = await inputLines.next();
+          return line.done ? '' : line.value;
+        };
+      }
+      await runInstallWizard({ ask: prompt, write: (text) => stdout.write(text) });
+      return 0;
+    }
+
     const result = connect(parseArguments(args));
     stdout.write(`${JSON.stringify(result, null, 2)}\n`);
     return result.preflightStatus === 'PREFLIGHT_INCOMPLETE' ? 2 : 0;
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Invalid input.';
-    stderr.write(`${message}\n`);
+    stderr.write(`${message}\n${USAGE}\n`);
     return 2;
+  } finally {
+    terminal?.close();
   }
 }
 
 if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
-  process.exitCode = main(process.argv.slice(2));
+  process.exitCode = await main(process.argv.slice(2));
 }

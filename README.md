@@ -78,44 +78,50 @@ Codex-compatible tools use canonical `.agents/skills/` folders. GitHub Copilot m
 
 ## AKE Universal Installer v1
 
-AKE Universal Installer is a separately versioned, dependency-free CLI in this repository; it is not one of the five root npm workspaces. Version 1.0.0 provides syntax-only project selection. It does not clone a checkout, inspect project or host files, install packages, modify configuration, start a server, or claim a functional host connection.
+AKE Universal Installer is a separately versioned, dependency-free CLI in this repository; it is not one of the five root npm workspaces. Version 1.1.0 adds a one-time project setup wizard. It asks for the project name, an existing project folder, and which AI agents to support, then previews the project-local instruction files before asking for confirmation.
 
-It requires Node.js 22 or newer and has no runtime dependencies.
+It requires Node.js 22 or newer. No `npm install` or `npm ci` is needed to run it; it uses Node.js built-ins only. The package is available in the full clone or the [v1.1.0 release archive](https://github.com/EJprogrammer1231/agent-knowledge-engine/releases/tag/ake-universal-installer-v1.1.0).
 
-### Set up from a fresh clone
+### Set up a project once
 
 ```sh
 git clone https://github.com/EJprogrammer1231/agent-knowledge-engine.git
 cd agent-knowledge-engine
-node --version
+node ake-universal-installer/src/cli.mjs install
 ```
 
-Use Node.js 22 or newer. No `npm install` or `npm ci` is needed to run AKE Universal Installer; it uses only Node.js built-ins. The package is available in the full clone or the [v1.0.0 release archive](https://github.com/EJprogrammer1231/agent-knowledge-engine/releases/tag/ake-universal-installer-v1.0.0).
+The wizard asks for a project name, a path to an existing project folder, and one or more agents: Codex, GitHub Copilot, or Claude Code. It previews the exact files and contents before writing. After reviewing the preview, confirm to create only the selected project-local files:
 
-### Run it
+| Agent | File created |
+|---|---|
+| Codex | `AGENTS.md` |
+| GitHub Copilot | `.github/copilot-instructions.md` |
+| Claude Code | `CLAUDE.md` |
 
-From the repository root, select the source checkout and optionally a target project:
+Commit the generated files if the other developers on the project should receive the same instructions. The wizard does not install the agent applications, create the project folder, copy AKE knowledge files, or change global settings. Existing selected instruction files are preserved and block the installation.
+
+### Connect remains separate
+
+Connect still performs syntax-only selection of an AKE checkout and optional target:
 
 ```sh
 node ake-universal-installer/src/cli.mjs connect --source /absolute/path/to/agent-knowledge-engine --target /absolute/path/to/project
 ```
 
-`--target` is optional. Connect validates absolute path syntax only and reports `CONNECT_SELECTED`; it does not verify that either path exists. Dependency preflight currently returns `PREFLIGHT_INCOMPLETE` with `DEPENDENCIES_UNKNOWN`, and host preview returns `HOST_CONFIG_UNSUPPORTED`, because their independent read boundaries and required evidence are not defined. See the [AKE Universal Installer guide](https://github.com/EJprogrammer1231/agent-knowledge-engine/blob/ake-universal-installer-v1.0.0/ake-universal-installer/README.md) for output, security limits, troubleshooting, and tests.
+It reports `CONNECT_SELECTED` without checking whether either path exists. Dependency preflight currently returns `PREFLIGHT_INCOMPLETE` with `DEPENDENCIES_UNKNOWN`, and host preview returns `HOST_CONFIG_UNSUPPORTED`, because their independent read boundaries and required evidence are not defined. See the [AKE Universal Installer guide](https://github.com/EJprogrammer1231/agent-knowledge-engine/blob/ake-universal-installer-v1.1.0/ake-universal-installer/README.md) for setup output, security limits, troubleshooting, and development checks.
 
-### Run the tests
-
-From the repository root:
+### Test the package
 
 ```sh
-node --test ake-universal-installer/test/cli.test.mjs
-node --check ake-universal-installer/src/cli.mjs
+npm --prefix ake-universal-installer test
+npm --prefix ake-universal-installer run check
 ```
 
 The root `npm ci` command is only needed when installing dependencies for the other repository workspaces.
 
-## Set up a project
+## Set up a project with the AI-SKILLS Universal Installer
 
-The installer can create a new project and local knowledge copy. It writes only after explicit confirmation and preserves existing files:
+The separate root `universal-installer` workspace can create a project and copy the AI-SKILLS knowledge package locally. It writes only after explicit confirmation and preserves existing files:
 
 ```powershell
 npm run setup:project -- --workspace "C:\work" --project-name demo --knowledge-source "C:\path\to\agent-knowledge-engine" --confirm
@@ -170,7 +176,7 @@ The repository does not silently enable production trust, automatic approval, un
 
 ## Release status
 
-The root package metadata identifies Agent Knowledge Engine version `1.4.0`, which remains the latest monorepo release. AKE Universal Installer is separately versioned at `1.0.0` in its [GitHub release](https://github.com/EJprogrammer1231/agent-knowledge-engine/releases/tag/ake-universal-installer-v1.0.0). See [all GitHub Releases](https://github.com/EJprogrammer1231/agent-knowledge-engine/releases) for the release history.
+The root package metadata identifies Agent Knowledge Engine version `1.4.0`, which remains the latest monorepo release. AKE Universal Installer is separately versioned at `1.1.0` in its [GitHub release](https://github.com/EJprogrammer1231/agent-knowledge-engine/releases/tag/ake-universal-installer-v1.1.0). See [all GitHub Releases](https://github.com/EJprogrammer1231/agent-knowledge-engine/releases) for the release history.
 
 ## Privacy and governance
 
