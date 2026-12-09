@@ -2418,8 +2418,8 @@
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Root developer documentation explains the product, setup, packages, Agent Skills, and support boundaries.",
       "integrity_mode": "text-lf",
-      "size_bytes": 9834,
-      "sha256": "bb0522354106ba87216e7f4e00931378218975a1c2cee5b26562672cb2e59b33"
+      "size_bytes": 10494,
+      "sha256": "d642ba7ee87890df2e7a854d15e60b442af34e489257770eea410d121ddf0078"
     },
     {
       "path": "REAL-AGENT-KNOWLEDGE-DELIVERY-REPORT.md",

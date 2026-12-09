@@ -82,13 +82,36 @@ AKE Universal Installer is a separately versioned, dependency-free CLI in this r
 
 It requires Node.js 22 or newer and has no runtime dependencies.
 
-From a full repository clone or the [v1.0.0 release archive](https://github.com/EJprogrammer1231/agent-knowledge-engine/releases/tag/ake-universal-installer-v1.0.0), run:
+### Set up from a fresh clone
+
+```sh
+git clone https://github.com/EJprogrammer1231/agent-knowledge-engine.git
+cd agent-knowledge-engine
+node --version
+```
+
+Use Node.js 22 or newer. No `npm install` or `npm ci` is needed to run AKE Universal Installer; it uses only Node.js built-ins. The package is available in the full clone or the [v1.0.0 release archive](https://github.com/EJprogrammer1231/agent-knowledge-engine/releases/tag/ake-universal-installer-v1.0.0).
+
+### Run it
+
+From the repository root, select the source checkout and optionally a target project:
 
 ```sh
 node ake-universal-installer/src/cli.mjs connect --source /absolute/path/to/agent-knowledge-engine --target /absolute/path/to/project
 ```
 
 `--target` is optional. Connect validates absolute path syntax only and reports `CONNECT_SELECTED`; it does not verify that either path exists. Dependency preflight currently returns `PREFLIGHT_INCOMPLETE` with `DEPENDENCIES_UNKNOWN`, and host preview returns `HOST_CONFIG_UNSUPPORTED`, because their independent read boundaries and required evidence are not defined. See the [AKE Universal Installer guide](https://github.com/EJprogrammer1231/agent-knowledge-engine/blob/ake-universal-installer-v1.0.0/ake-universal-installer/README.md) for output, security limits, troubleshooting, and tests.
+
+### Run the tests
+
+From the repository root:
+
+```sh
+node --test ake-universal-installer/test/cli.test.mjs
+node --check ake-universal-installer/src/cli.mjs
+```
+
+The root `npm ci` command is only needed when installing dependencies for the other repository workspaces.
 
 ## Set up a project
 
