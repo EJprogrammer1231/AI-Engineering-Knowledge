@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.1 - Project Setup Syntax Fix
+
+- Remove trailing literal `\n` characters from the shared project setup module and its regression test, which prevented both from parsing.
+- Keep the existing generated project configuration and supported-agent behavior unchanged.
+
 ## 1.4.0 - Codebase Map Architecture Review Skill
 
 - Add a reusable, review-only Skill for evaluating codebase map and source-index architecture proposals across source identity, containment, parser boundaries, cache integrity, freshness, query contracts, and acceptance evidence.

@@ -1241,8 +1241,8 @@
       "path": "08-governance/changelog.md",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Canonical reusable knowledge, governance, workflow, or template content referenced by the project entry points.",
-      "size_bytes": 7830,
-      "sha256": "132329f3854eaf12de76f02d081eb8437d2150f5c877b1b46cf9d8c7300dcb15",
+      "size_bytes": 8099,
+      "sha256": "fb562c6a51d18c395ab6e33c658530143d887ab3c780a50a6d6850250426c5df",
       "integrity_mode": "text-lf"
     },
     {
@@ -2370,8 +2370,8 @@
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Release metadata declares all workspaces, prerequisites, and the file-level distribution manifest.",
       "integrity_mode": "text-lf",
-      "size_bytes": 3550,
-      "sha256": "4e8897ff05cfe666800555e10ba63c7d74f6c4c1ed090d0a114aaec87e6686be"
+      "size_bytes": 3564,
+      "sha256": "dd1c33219b51a26ffba44b5c2d021d0dfaa4c998bf2b9c695b7f99ff4c5318b1"
     },
     {
       "path": "MASTER-PROMPT.md",
@@ -2449,8 +2449,8 @@
       "path": "ROADMAP.md",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
       "rationale": "Contribution or planning documentation.",
-      "size_bytes": 16761,
-      "sha256": "275f469bd0b9d76847f29a63cedeaf8d8a32e873c92910bb075cafceb24526e7",
+      "size_bytes": 17704,
+      "sha256": "98147f6b28bf6636a2fae583c344259683598b758cc24c1e42f22e808a879a64",
       "integrity_mode": "text-lf"
     },
     {
@@ -2755,7 +2755,7 @@
       "rationale": "Root npm lockfile for reproducible workspace installation.",
       "integrity_mode": "text-lf",
       "size_bytes": 3043,
-      "sha256": "1be269ee9941ceab208c9aace928a4a0468eee541592648ae7113c408b1f8aae"
+      "sha256": "25827924fc1422dc0beed8ed4651a6bc47faaeae618ee08393c33b39cae5d5a6"
     },
     {
       "path": "package.json",
@@ -2763,7 +2763,7 @@
       "rationale": "Root npm workspace manifest for centralized installation and aggregate developer commands.",
       "integrity_mode": "text-lf",
       "size_bytes": 1119,
-      "sha256": "e7e021bf1bed5d6d721e9b0448486515c0a6e05e898d99c43c663b1ddebce489"
+      "sha256": "9eac26cbd8c35abbeacdf218e8f2c7cf37334e082c5db04486b667cf0bd92ba3"
     },
     {
       "path": "project-bootstrap/README.md",
@@ -3394,8 +3394,8 @@
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Interactive sibling-project setup and shared Agent Knowledge Engine MCP connection workflow.",
       "integrity_mode": "text-lf",
-      "size_bytes": 19243,
-      "sha256": "71470a86ee68d0eb3c50dabe1dd716b4669810cc7b25dd56c49eaac14692535a"
+      "size_bytes": 19242,
+      "sha256": "788dc099c9edb6e2380c9cf1b3439e3fd94f4ece7fbfb7fdc6224bf14c824321"
     },
     {
       "path": "universal-installer/src/setup.mjs",
@@ -3442,8 +3442,8 @@
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Regression coverage for project creation, agent configuration, safe merges, reruns, and failure handling.",
       "integrity_mode": "text-lf",
-      "size_bytes": 16378,
-      "sha256": "921dacd41b32d1f62b891274bdd9dfb45252c2f53e33c6ca3a08f303c0f720a6"
+      "size_bytes": 16377,
+      "sha256": "77fc8d4f04ced87c62b0970cbc665d7f4379ca7715a960072b5a25445deee013"
     },
     {
       "path": "universal-installer/test/setup.test.mjs",

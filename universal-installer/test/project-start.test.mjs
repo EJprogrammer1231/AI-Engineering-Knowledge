@@ -325,4 +325,4 @@ test("CLI exposes project:start and rejects the removed setup:project interface"
   } finally {
     await rm(context.root, { recursive: true, force: true });
   }
-});\n
+});

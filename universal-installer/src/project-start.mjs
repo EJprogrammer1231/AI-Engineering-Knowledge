@@ -482,4 +482,4 @@ export async function startProject({
   output("To enter the project in PowerShell, run:\n");
   output(`${result.changeDirectoryCommand}\n`);
   return result;
-}\n
+}

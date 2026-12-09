@@ -7,7 +7,7 @@ Status values: `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED`, `PASSED`, `PASSED_WITH_D
 - Objective: publish a verified, sanitized AI-SKILLS release.
 - Status: `PASSED_WITH_DOCUMENTED_LIMITATIONS`
 - Exit criteria: reconstructed candidate, excluded-material contamination checks, security and rights evidence, integrity verification, authenticated GitHub push, tag, and release verification.
-- Evidence: public repository, `main` branch, annotated `v1.4.0` tag, and verified GitHub Release; see M25 and M26 for release evidence and limitations.
+- Evidence: public repository, `main` branch, annotated `v1.4.1` tag, and verified GitHub Release; see M25 through M27 for release evidence and limitations.
 - Limitation: independent file-by-file legal rights review remains a documented publication limitation.
 
 ## Intelligence Expansion
@@ -141,3 +141,12 @@ Status values: `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED`, `PASSED`, `PASSED_WITH_D
 - Security and authority: the Skill is review-only, declares no runtime dependencies or required capabilities, and does not bundle the local Codebase Map architecture documents. It does not approve D1, the architecture, Phase 1, or Phase 2.
 - Limitations: live Codex and GitHub Copilot discovery/invocation were not tested; repository paths and validation do not establish host runtime compatibility. Thirteen platform tests skipped because symlink creation or unreadable-file permission behavior was unavailable. D1 remains pending formal owner approval, Phase 1 is not approved, and Phase 2 remains unauthorized. Independent legal rights clearance remains outside this release evidence.
 - Outcome: `v1.4.0` was published after the required release gates passed. The existing `v1.3.0` and `v1.2.3` releases and tags remain unchanged.
+
+## M27 v1.4.1 Project Setup Syntax Fix and Release
+
+- Objective: fix the parser-breaking literal `\n` suffix in `project:start` and publish a patch release.
+- Status: `PASSED_WITH_DOCUMENTED_LIMITATIONS`
+- Scope: remove the literal suffix from the installer module and its regression test; synchronize root package, lockfile, manifest, changelog, roadmap, and generated public distribution/integrity metadata for v1.4.1.
+- Evidence: clean local checkout, `npm ci` (8 packages installed, 0 vulnerabilities), `npm run validate`, and `npm test` passed. The Universal Installer suite reported 92 passed, 2 platform-limited skips, and 0 failures.
+- Limitations: live host loading of `agentKnowledgeEngine` remains unverified; symlink tests are skipped when Windows denies symlink creation. No dependency versions changed.
+- Outcome: v1.4.1 was published after all release checks passed. Existing v1.4.0 and earlier releases remain unchanged.

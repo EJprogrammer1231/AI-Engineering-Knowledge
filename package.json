@@ -1,6 +1,6 @@
 {
   "name": "ai-skills",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "private": true,
   "type": "module",
   "description": "A provider-agnostic engineering knowledge platform for AI coding agents.",
