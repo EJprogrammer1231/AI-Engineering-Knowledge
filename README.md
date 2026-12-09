@@ -40,16 +40,26 @@ See the [AKE Universal Installer guide](ake-universal-installer/README.md) for d
 
 The repository also includes Codex and GitHub Copilot skills. See the [skill index](09-shared-knowledge/skill-index.md). Host discovery and invocation have not been verified for every agent.
 
-## Develop
+## Develop and test
 
-The root npm workspaces require Node.js 20 or newer and npm 9 or newer. Run `npm ci` when working on those packages. See each package README for its commands.
+The root npm workspaces require Node.js 20 or newer and npm 9 or newer. They are `knowledge-updater`, `universal-installer`, `project-bootstrap`, `intelligence-engine`, and `skill-engine`.
 
-The AKE installer is separate from the root workspaces. Test it from the repository root with:
+From the repository root, install the dependencies and run the tests and checks for those workspaces:
+
+```sh
+npm ci
+npm test
+npm run check
+```
+
+`npm ci` uses the root lockfile. The AKE Universal Installer is separate from these five workspaces and has no npm dependencies. If you are only using its project setup wizard, run `node ake-universal-installer/src/cli.mjs install`; `npm ci` is not required. To run the AKE installer's own tests and checks from the repository root, use:
 
 ```sh
 npm --prefix ake-universal-installer test
 npm --prefix ake-universal-installer run check
 ```
+
+The AKE installer requires Node.js 22 or newer. See its [guide](ake-universal-installer/README.md) for setup details.
 
 Optional local knowledge retrieval uses Ollama, which must be installed separately. See the [Universal Installer guide](universal-installer/README.md).
 
