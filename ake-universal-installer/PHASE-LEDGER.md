@@ -150,6 +150,15 @@ On 2026-12-09, the owner approved a separate interactive `install` command for v
 - **Acceptance:** Preview, cancellation, confirmation, agent selection, conflict preservation, project-local outputs, symlink/junction refusal, and terminal CLI flow are covered. The existing Connect tests continue to pass.
 - **Status:** `PASSED_WITH_DOCUMENTED_LIMITATIONS`.
 
+## Phase 12 — v1.1.0 publication
+
+- **Objective:** Publish the setup wizard as a separately versioned AKE release after local and CI validation.
+- **Actual implementation:** Committed `50343ad23488f0475649239cf6d1c5c8c94f6b39` (`feat(ake): add interactive project setup`), pushed it normally to `origin/main`, tagged it `ake-universal-installer-v1.1.0`, and published the GitHub release with `RELEASE_NOTES.md`.
+- **Checks and evidence:** GitHub Actions run `48227824277` passed all Node 22, 24, and 26 jobs. `gh release view` reports the release published, not draft/prerelease, at `https://github.com/EJprogrammer1231/agent-knowledge-engine/releases/tag/ake-universal-installer-v1.1.0`. `git ls-remote` confirms `origin/main` and the peeled release tag both resolve to `50343ad23488f0475649239cf6d1c5c8c94f6b39`. The release has no separately attached binary assets; GitHub provides source archives.
+- **Release state:** `gh release list` marks AKE Universal Installer v1.1.0 as the repository's Latest release. The monorepo's latest versioned release remains v1.4.0 in its own version stream.
+- **Limitations:** The workflow completed successfully with GitHub Actions annotations warning that pinned checkout/setup-node actions target Node 20 and are currently being forced to Node 24. This is a CI maintenance item; all jobs passed.
+- **Status:** `PASSED_WITH_DOCUMENTED_LIMITATIONS`.
+
 ## Reference repositories consulted
 
 - **Superpowers:** Applied requirements-first, test-first, systematic debugging, review, and verification practices.
@@ -179,3 +188,8 @@ On 2026-12-09, the owner approved a separate interactive `install` command for v
 - `node --test --test-isolation=none ake-universal-installer/test/cli.test.mjs ake-universal-installer/test/install.test.mjs ake-universal-installer/test/install-wizard.test.mjs` — 20 passed, 0 failed.
 - `npm run check` in `ake-universal-installer/` — passed for CLI and installer modules.
 - Actual `install` CLI smoke check with all three agents — created the previewed files in a temporary directory, then removed that temporary directory.
+- `npm pack --dry-run --ignore-scripts --cache <temporary-directory>` — passed for package `ake-universal-installer@1.1.0`, 14 files.
+- `node scripts/generate-release-integrity.mjs --check` — passed for all 281 required/optional distribution entries.
+- GitHub Actions run `48227824277` — successful for Node 22, 24, and 26.
+- `gh release view ake-universal-installer-v1.1.0` — published, not draft/prerelease, with no separately attached assets.
+- `git ls-remote origin refs/heads/main refs/tags/ake-universal-installer-v1.1.0 'refs/tags/ake-universal-installer-v1.1.0^{}'` — main and peeled tag resolve to `50343ad23488f0475649239cf6d1c5c8c94f6b39`.
