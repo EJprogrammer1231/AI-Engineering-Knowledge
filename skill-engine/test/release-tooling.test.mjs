@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { mkdtemp, mkdir, rm, symlink, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -30,6 +31,7 @@ import {
   computeReleasePayloadFingerprint,
   computeWorkingTreeFingerprint,
   createValidationEvidenceArtifact,
+  discoverTrackedRegularFiles,
   discoverRegularFiles,
   executeValidationCommand,
   validateDistributionCompleteness,
@@ -362,6 +364,46 @@ test("newly discovered eligible files cannot be omitted from the distribution ma
     [],
     { distributableClassifications: ["APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS"] }
   ), /omitted candidate file/i);
+});
+
+test("tracked release inventory excludes unrelated untracked files and rejects missing tracked files", async (t) => {
+  const root = await makeTempRoot(t);
+  execFileSync("git", ["init", "--quiet"], { cwd: root });
+  execFileSync("git", ["config", "core.autocrlf", "false"], { cwd: root });
+  await writeFile(path.join(root, "tracked.md"), "committed payload\n");
+  execFileSync("git", ["add", "tracked.md"], { cwd: root });
+  execFileSync("git", [
+    "-c", "user.name=Release Fixture",
+    "-c", "user.email=release-fixture@example.invalid",
+    "commit", "--quiet", "-m", "fixture"
+  ], { cwd: root });
+
+  const untrackedPath = "05-project-context/projects/local-only/README.md";
+  await mkdir(path.dirname(path.join(root, ...untrackedPath.split("/"))), { recursive: true });
+  await writeFile(path.join(root, ...untrackedPath.split("/")), "untracked local context\n");
+
+  const trackedPaths = await discoverTrackedRegularFiles(root);
+  assert.deepEqual(trackedPaths, ["tracked.md"]);
+  const discovered = trackedPaths.map((filePath) => ({
+    path: filePath,
+    classification: "OPTIONAL_PUBLIC_DOCUMENTATION"
+  }));
+  assert.doesNotThrow(() => validateDistributionCompleteness(
+    discovered,
+    discovered,
+    { distributableClassifications: ["OPTIONAL_PUBLIC_DOCUMENTATION"] }
+  ));
+  assert.throws(() => validateDistributionCompleteness(
+    discovered,
+    [...discovered, {
+      path: untrackedPath,
+      classification: "EXCLUDE_PRIVATE_OR_RUNTIME"
+    }],
+    { distributableClassifications: ["OPTIONAL_PUBLIC_DOCUMENTATION"] }
+  ), /unexpected manifest entry/i);
+
+  await rm(path.join(root, "tracked.md"));
+  await assert.rejects(discoverTrackedRegularFiles(root), /committed repository file is missing/i);
 });
 
 test("unexpected and duplicate distribution entries are rejected", () => {

@@ -29,6 +29,7 @@ import {
   governanceStorePath,
   listGovernanceRecords
 } from "../src/governance-store.mjs";
+import { DISTRIBUTION_MANIFEST_PATH } from "../src/release-evidence.mjs";
 
 const fixtureDirectory = path.join(repositoryRoot, ...SAMPLE_SKILL_PATH.split("/"));
 const pilotSkillId = "sample-skill";
@@ -237,7 +238,10 @@ test("verified engineering workflow is promoted consistently to approved host di
   assert.match(markdown, /^  host_scope:\s*CODEX_AND_GITHUB_COPILOT\s*$/m);
   assert.match(markdown, /^  provenance:\s*\S.+$/m);
 
-  const distribution = JSON.parse(await readFile(path.join(repositoryRoot, "06-audit", "PUBLIC-DISTRIBUTION-MANIFEST-20261205.json"), "utf8"));
+  const distribution = JSON.parse(await readFile(
+    path.join(repositoryRoot, ...DISTRIBUTION_MANIFEST_PATH.split("/")),
+    "utf8"
+  ));
   assert.equal(
     distribution.files.some((file) =>
       file.path === ".agents/skills/verified-engineering-workflow/SKILL.md" &&
@@ -255,7 +259,10 @@ test("verified engineering workflow is promoted consistently to approved host di
 });
 
 test("approved skill is distributed from host paths while its preserved source remains excluded", async () => {
-  const distribution = JSON.parse(await readFile(path.join(repositoryRoot, "06-audit", "PUBLIC-DISTRIBUTION-MANIFEST-20261205.json"), "utf8"));
+  const distribution = JSON.parse(await readFile(
+    path.join(repositoryRoot, ...DISTRIBUTION_MANIFEST_PATH.split("/")),
+    "utf8"
+  ));
   const release = JSON.parse(await readFile(path.join(repositoryRoot, "RELEASE-INTEGRITY-MANIFEST.json"), "utf8"));
   const excludedPaths = [
     "skill-library/skills/read-only-change-review/SKILL.md",
@@ -762,7 +769,7 @@ test("packaging preview describes Copilot and Codex outputs without transformati
   assert.equal(preview.approvalStatus, "proposed");
 });
 
-test("repository-inventory recognizes approved Codex and Copilot skills without treating their mirrors as conflicts", async () => {
+test("repository inventory recognizes all approved Codex and Copilot skills", async () => {
   const result = await inventorySkills(repositoryRoot);
   const manifest = JSON.parse(await readFile(path.join(repositoryRoot, "MANIFEST.json"), "utf8"));
   const hostSkillFiles = new Set([
@@ -825,10 +832,89 @@ test("repository-inventory recognizes approved Codex and Copilot skills without 
     assert.deepEqual(skill.approval.approvedHosts, ["codex", "copilot"]);
     assert.equal(skill.issues.some((entry) => entry.code === "APPROVAL_DISCOVERY_SCOPE_OVERLAP"), false);
   }
+});
 
+test("repository inventory isolates a proposed source fixture from approved host packages", async (t) => {
+  const root = await makeTempRoot(t);
+  const canonicalDirectory = ".agents/skills/read-only-change-review";
+  const copilotDirectory = ".github/skills/read-only-change-review";
   const preservedSkillFile = "skill-library/skills/read-only-change-review/SKILL.md";
   const preservedMetadataFile = "skill-library/skills/read-only-change-review/skill.json";
+  const approvalPath = "06-audit/APPROVED-AGENT-SKILLS-20261208.json";
+  const rootManifest = {
+    agent_skills: [],
+    approved_agent_skills: [`${canonicalDirectory}/SKILL.md`],
+    copilot_skill_mirrors: [`${copilotDirectory}/SKILL.md`],
+    approved_agent_skills_records: [approvalPath],
+    public_distribution_manifest: DISTRIBUTION_MANIFEST_PATH,
+    integrity_manifest: "RELEASE-INTEGRITY-MANIFEST.json"
+  };
+
+  for (const directory of [canonicalDirectory, copilotDirectory]) {
+    await mkdir(path.dirname(path.join(root, ...directory.split("/"))), { recursive: true });
+    await cp(
+      path.join(repositoryRoot, ...directory.split("/")),
+      path.join(root, ...directory.split("/")),
+      { recursive: true }
+    );
+  }
+  await mkdir(path.join(root, "06-audit"), { recursive: true });
+  await cp(
+    path.join(repositoryRoot, ...approvalPath.split("/")),
+    path.join(root, ...approvalPath.split("/"))
+  );
+  await writeFile(path.join(root, "MANIFEST.json"), `${JSON.stringify(rootManifest, null, 2)}\n`);
+  for (const relativePath of [DISTRIBUTION_MANIFEST_PATH, rootManifest.integrity_manifest]) {
+    await mkdir(path.dirname(path.join(root, ...relativePath.split("/"))), { recursive: true });
+    await cp(
+      path.join(repositoryRoot, ...relativePath.split("/")),
+      path.join(root, ...relativePath.split("/"))
+    );
+  }
+
+  const preservedDirectory = path.posix.dirname(preservedSkillFile);
+  const preservedSourceDirectory = await copySample(root, preservedDirectory);
+  const preservedMarkdownPath = path.join(preservedSourceDirectory, "SKILL.md");
+  const preservedMarkdown = await readFile(preservedMarkdownPath, "utf8");
+  await writeFile(
+    preservedMarkdownPath,
+    preservedMarkdown.replace("name: sample-skill", "name: read-only-change-review")
+  );
+  const preservedMetadata = await readMetadata(preservedSourceDirectory);
+  preservedMetadata.id = "read-only-change-review";
+  preservedMetadata.approval = { status: "proposed", scope: "none", approvedHosts: [] };
+  preservedMetadata.lifecycleStatus = "proposed";
+  preservedMetadata.provenance.record = "proposed and test-only fixture";
+  preservedMetadata.content.sha256 = "0".repeat(64);
+  await writeMetadata(preservedSourceDirectory, preservedMetadata);
+
+  const fixtureDistributionPath = path.join(root, ...DISTRIBUTION_MANIFEST_PATH.split("/"));
+  const fixtureDistribution = JSON.parse(await readFile(fixtureDistributionPath, "utf8"));
+  for (const sourcePath of [preservedSkillFile, preservedMetadataFile]) {
+    fixtureDistribution.files.push({
+      path: sourcePath,
+      classification: "EXCLUDE_UNRELATED_OR_UNAPPROVED",
+      rationale: "Proposed source fixture retained for inventory behavior coverage.",
+      integrity_mode: "text-lf",
+      size_bytes: null,
+      sha256: null
+    });
+    fixtureDistribution.classification_counts.EXCLUDE_UNRELATED_OR_UNAPPROVED += 1;
+  }
+  fixtureDistribution.files.sort((left, right) => left.path.localeCompare(right.path));
+  fixtureDistribution.file_count = fixtureDistribution.files.length;
+  await writeFile(fixtureDistributionPath, `${JSON.stringify(fixtureDistribution, null, 2)}\n`);
+
+  const result = await inventorySkills(root);
+  const hostSkillFiles = new Set([
+    ...rootManifest.approved_agent_skills,
+    ...rootManifest.copilot_skill_mirrors
+  ]);
+  const hostSkills = result.skills.filter((skill) => hostSkillFiles.has(skill.skillFile));
+  const newSkillEntries = hostSkills.filter((skill) => skill.id === "read-only-change-review");
   const preservedSource = result.skills.find((skill) => skill.skillFile === preservedSkillFile);
+  assert.equal(hostSkills.length, 2);
+  assert.equal(newSkillEntries.length, 2);
   assert.ok(preservedSource);
   assert.equal(hostSkillFiles.has(preservedSkillFile), false);
   assert.equal(preservedSource.approval.status, "proposed");
@@ -840,7 +926,6 @@ test("repository-inventory recognizes approved Codex and Copilot skills without 
   assert.ok(preservedSource.provenance.value.record.includes("proposed and test-only"));
   assert.ok(preservedSource.metadata.errors.some((entry) => entry.code === "CONTENT_HASH_MISMATCH"));
 
-  const preservedMetadata = JSON.parse(await readFile(path.join(repositoryRoot, preservedMetadataFile), "utf8"));
   assert.equal(preservedMetadata.approval.status, "proposed");
   assert.equal(preservedMetadata.approval.scope, "none");
   assert.deepEqual(preservedMetadata.approval.approvedHosts, []);
@@ -848,11 +933,11 @@ test("repository-inventory recognizes approved Codex and Copilot skills without 
   assert.ok(preservedMetadata.provenance.record.includes("proposed and test-only"));
 
   const distribution = JSON.parse(await readFile(
-    path.join(repositoryRoot, manifest.public_distribution_manifest),
+    path.join(root, ...rootManifest.public_distribution_manifest.split("/")),
     "utf8"
   ));
   const releaseIntegrity = JSON.parse(await readFile(
-    path.join(repositoryRoot, manifest.integrity_manifest),
+    path.join(root, ...rootManifest.integrity_manifest.split("/")),
     "utf8"
   ));
   for (const sourcePath of [preservedSkillFile, preservedMetadataFile]) {
@@ -871,6 +956,10 @@ test("repository-inventory recognizes approved Codex and Copilot skills without 
   assert.deepEqual(result.duplicateIds.map((entry) => entry.id), ["read-only-change-review"]);
   assert.deepEqual(result.conflictingDefinitions.map((entry) => entry.id), ["read-only-change-review"]);
   assert.deepEqual(result.potentialHostDiscoveryConflicts, []);
+
+  await rm(preservedMarkdownPath);
+  const withoutSource = await inventorySkills(root);
+  assert.equal(withoutSource.skills.some((skill) => skill.skillFile === preservedSkillFile), false);
 });
 
 test("pending approval requests persist, round-trip, and cannot overwrite historical IDs", async (t) => {

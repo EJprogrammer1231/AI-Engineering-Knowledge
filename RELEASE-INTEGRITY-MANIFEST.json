@@ -6,7 +6,7 @@
   "remote_verification": "NOT_VERIFIED_BY_LOCAL_INTEGRITY_CHECK",
   "inventory_scope": "Regular files classified REQUIRED_PUBLIC_DISTRIBUTION, OPTIONAL_PUBLIC_DOCUMENTATION, or APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS in the candidate snapshot; excludes local runtime caches, owner-review, secret/sensitive, MOPA, unrelated/unapproved files, .git/**, node_modules/**, and this inventory itself.",
   "file_count": 316,
-  "total_bytes": 1922162,
+  "total_bytes": 1909006,
   "self_hash_note": "This inventory does not hash itself. The file-level classification manifest omits its hash for the same non-recursive-integrity reason.",
   "skills": {
     "discovered_directory_count": 20,
@@ -873,8 +873,8 @@
     },
     {
       "path": "06-audit/PUBLIC-DISTRIBUTION-MANIFEST-20261205.json",
-      "size_bytes": 178841,
-      "sha256": "1bffaeea2957fbe6b8fbf2adc7aa3d3b2eeaff886c5c97819e448fd534d3896c",
+      "size_bytes": 157124,
+      "sha256": "ded5c79c432ffed64e129980367a1e751532702e91630d9f570e226d8c1c9cf6",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
       "integrity_mode": "text-lf"
     },
@@ -1818,8 +1818,8 @@
     },
     {
       "path": "scripts/generate-release-integrity.mjs",
-      "size_bytes": 49979,
-      "sha256": "ff573e1e08a077c8d2bf27c9ffbf45db2eb6a0e5bdc76a4731e70eb7109d2612",
+      "size_bytes": 51222,
+      "sha256": "18c9c8ccec12ec65229ec53f1d340094b09eea2d0dbae97b5767201d30ccbd57",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1832,15 +1832,15 @@
     },
     {
       "path": "scripts/validate-agent-skill-discovery.mjs",
-      "size_bytes": 19359,
-      "sha256": "6b5ddf97ad4c319a5ce00f06e9d94434728e45c7c6728f39e7224bcc5c029ec6",
+      "size_bytes": 19613,
+      "sha256": "97239d3b7978e9216547f714c15c1cd3ce06b5cee997a942cc2f304afefada82",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
     {
       "path": "scripts/validate-knowledge.mjs",
-      "size_bytes": 13041,
-      "sha256": "15b0c07caca782e8595bcfd09e0be79591746dba8ed48f9d0e5f52f2d5113d29",
+      "size_bytes": 13245,
+      "sha256": "1c4e1b823c9d76b86fc4719306d459cfb97b2deb04cc5f852d654a72a396dcba",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -2014,8 +2014,8 @@
     },
     {
       "path": "skill-engine/src/release-evidence.mjs",
-      "size_bytes": 40342,
-      "sha256": "ccac00d4a4c77e52890e7de77d90773e98c06b0e0da4d8ad625b928c68418cb1",
+      "size_bytes": 41340,
+      "sha256": "fe592a15175bf8d147e704661250a9effdcbbed2d395e838379f86d3bf7f7ae6",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -2119,22 +2119,22 @@
     },
     {
       "path": "skill-engine/test/m16-distribution.test.mjs",
-      "size_bytes": 1132,
-      "sha256": "5143597d22e6b227dd7ef775d3ca813386fafb1e7db3faaabed4c35ee232d383",
+      "size_bytes": 1190,
+      "sha256": "848d5c35f274497b4d66de376c2340c1952ba13bdfa4921243e91ada07259eb7",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
     {
       "path": "skill-engine/test/release-tooling.test.mjs",
-      "size_bytes": 24532,
-      "sha256": "5d9fd187ea84e87e67ad0d17e08ab2747a9b3d50fb2b67952cec68ae2ab36d67",
+      "size_bytes": 26345,
+      "sha256": "07207ca9b05bea9c9837f63444e1dff3c62f14babffd81e9d22ccce53c2e514d",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
     {
       "path": "skill-engine/test/skill-engine.test.mjs",
-      "size_bytes": 62649,
-      "sha256": "63e319e3cf86ccc7e5587e1a897a1c84ee26f2fc8c819e05d4c22d7247e7edde",
+      "size_bytes": 66640,
+      "sha256": "358cb01e799ecff1a07ff86d4d5b357034592e06c1388033e3fb8ba4786a324c",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },

@@ -3,19 +3,19 @@
   "generated_date": "2026-12-10",
   "repository": "EJprogrammer1231/agent-knowledge-engine",
   "purpose": "File-level classification of the current candidate snapshot for public developer distribution and approved Codex and GitHub Copilot Agent Skills.",
-  "scope": "Known classified candidate files present in this snapshot, plus retained explicit records for excluded or owner-review paths absent from the clone. New files under docs/architecture/, research/, and stage1d-planning/ are omitted unless individually classified or registered; excludes .git internals, node_modules, and local .knowledge-updater/.ai-skills-brain runtime caches.",
+  "scope": "Known classified files tracked in the committed Git tree, plus explicit required exclusions and previously recorded runtime exclusions absent from the clone. New untracked files are never release inventory inputs. New tracked files under docs/architecture/, research/, and stage1d-planning/ are omitted unless individually classified or registered; excludes .git internals, node_modules, and local .knowledge-updater/.ai-skills-brain runtime caches.",
   "snapshot_warning": "This inventory records explicitly classified candidate files and registered skill sources. Unclassified worktree files are not publication evidence. Explicit excluded or owner-review entries may be retained even when their source files are absent; such records are not proof that the files exist in a remote clone or are approved for publication.",
   "self_hash_note": "The file-level manifest and RELEASE-INTEGRITY-MANIFEST.json are not self-hashed here; the release inventory separately hashes this manifest.",
   "hash_policy": "Known UTF-8 text files use CRLF-to-LF canonical bytes; binary and unrecognized file types use exact raw bytes. SHA-256 and size are recorded for required, optional, and approved Codex/Copilot public files, except the two inventory files to avoid self-reference. Owner-review and excluded files have null SHA-256.",
-  "file_count": 447,
+  "file_count": 391,
   "classification_counts": {
     "REQUIRED_PUBLIC_DISTRIBUTION": 199,
     "OPTIONAL_PUBLIC_DOCUMENTATION": 46,
     "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS": 72,
-    "EXCLUDE_PRIVATE_OR_RUNTIME": 54,
+    "EXCLUDE_PRIVATE_OR_RUNTIME": 13,
     "EXCLUDE_SECRET_OR_SENSITIVE": 0,
     "EXCLUDE_MOPA": 0,
-    "EXCLUDE_UNRELATED_OR_UNAPPROVED": 17,
+    "EXCLUDE_UNRELATED_OR_UNAPPROVED": 2,
     "NEEDS_OWNER_REVIEW": 59
   },
   "classes": [
@@ -990,22 +990,6 @@
       "sha256": null
     },
     {
-      "path": "06-audit/AI-SKILLS-AUDIT-20261205-080004.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "06-audit/AI-SKILLS-BENCHMARK-RECOVERY-AND-BASELINE-20261205-2314.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
       "path": "06-audit/AI-SKILLS-DISTRIBUTION-VALIDATION-20261205.md",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
       "rationale": "Sanitized observed fresh-copy validation report for the unreleased candidate distribution.",
@@ -1020,22 +1004,6 @@
       "size_bytes": 8598,
       "sha256": "8f4f27bde8b1e4b669312a01c44f0400a9af88eaf119eb8d3c9498669a49b904",
       "integrity_mode": "text-lf"
-    },
-    {
-      "path": "06-audit/AI-SKILLS-RELIABILITY-AUDIT-20261205-081500.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "06-audit/AI-SKILLS-RELIABILITY-INTEGRATION-VALIDATION-20261205-082000.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
     },
     {
       "path": "06-audit/AI-SKILLS-RETRIEVAL-IMPROVEMENT-AND-FINAL-VALIDATION-20261205-2248.md",
@@ -1164,118 +1132,6 @@
       "size_bytes": 1035,
       "sha256": "39e01122c2c1cfeb15056bae81e149e9c92b02ff5930e2a87e00498e326dcbf3",
       "integrity_mode": "text-lf"
-    },
-    {
-      "path": "07-evaluation/real-agent-knowledge-delivery/A-codex-events.jsonl",
-      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
-      "rationale": "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails.",
-      "integrity_mode": "binary",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "07-evaluation/real-agent-knowledge-delivery/A-last-message.md",
-      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
-      "rationale": "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "07-evaluation/real-agent-knowledge-delivery/A-no-retrieval/README.md",
-      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
-      "rationale": "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "07-evaluation/real-agent-knowledge-delivery/A-no-retrieval/package.json",
-      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
-      "rationale": "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "07-evaluation/real-agent-knowledge-delivery/A-no-retrieval/src/registration-validation.mjs",
-      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
-      "rationale": "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "07-evaluation/real-agent-knowledge-delivery/A-no-retrieval/test/registration-validation.test.mjs",
-      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
-      "rationale": "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "07-evaluation/real-agent-knowledge-delivery/B-brain-retrieval/README.md",
-      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
-      "rationale": "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "07-evaluation/real-agent-knowledge-delivery/B-brain-retrieval/package.json",
-      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
-      "rationale": "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "07-evaluation/real-agent-knowledge-delivery/B-brain-retrieval/src/registration-validation.mjs",
-      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
-      "rationale": "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "07-evaluation/real-agent-knowledge-delivery/B-brain-retrieval/test/registration-validation.test.mjs",
-      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
-      "rationale": "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "07-evaluation/real-agent-knowledge-delivery/seed/README.md",
-      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
-      "rationale": "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "07-evaluation/real-agent-knowledge-delivery/seed/package.json",
-      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
-      "rationale": "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "07-evaluation/real-agent-knowledge-delivery/seed/src/registration-validation.mjs",
-      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
-      "rationale": "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "07-evaluation/real-agent-knowledge-delivery/seed/test/registration-validation.test.mjs",
-      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
-      "rationale": "Unaccepted real-agent experiment; each arm is a TODO implementation whose six-test suite fails.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
     },
     {
       "path": "07-evaluation/retrieval-benchmark-v1/dataset.json",
@@ -1974,14 +1830,6 @@
       "integrity_mode": "text-lf"
     },
     {
-      "path": "AGENT-INTEGRATION-SPEC.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
       "path": "AGENTS.md",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Core repository instructions, legal/privacy/safety notice, or configuration required for developer use.",
@@ -1990,44 +1838,12 @@
       "integrity_mode": "text-lf"
     },
     {
-      "path": "CODEX-MCP-INTEGRATION-TEST.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
       "path": "CONTRIBUTING.md",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
       "rationale": "Contribution or planning documentation.",
       "size_bytes": 1453,
       "sha256": "4ac5d591baaf6563bf6b0f314b6c58f745cdcf853dff87d1c3ba5f714abb4b6e",
       "integrity_mode": "text-lf"
-    },
-    {
-      "path": "COPILOT-KNOWLEDGE-DELIVERY-VALIDATION.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "COPILOT-MCP-CONNECTION-REPAIR-REPORT.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "FINAL-DOCUMENTATION-RESTRUCTURING-IMPLEMENTATION-REPORT.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Contains historical implementation and workstation-specific context; retained locally, excluded from public distribution.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
     },
     {
       "path": "INSTALLATION-FLOW.md",
@@ -2084,198 +1900,6 @@
       "size_bytes": 1475,
       "sha256": "64eb6a0f7b18bcb4f5fa5b4f2d86c7ea1bc9d6dd9a0e2bcccff10802273f20d2",
       "integrity_mode": "text-lf"
-    },
-    {
-      "path": "M10-PHASE1-INSPECTION.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "M10-PHASE2-CAPABILITY-FINDINGS.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "M10-PHASE3-VALIDATION.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "M11-CHECKPOINT-ARCHITECTURE-DECISION.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "M11-CNG-TPM-FINDINGS.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "M11-OWNER-AUTHENTICATION-DECISION.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "M11-PRODUCTION-PROVIDER-DECISION.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "M11-RECOVERY-ROTATION-PLAN.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "M11-SECURITY-GAP-MATRIX.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "M11-SECURITY-REVIEW.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "M12-ALGORITHM-AND-PLATFORM-DECISION.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "M12-CHECKPOINT-VALIDATION.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "M12-IMPLEMENTATION-ROADMAP.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "M12-OWNER-AUTHORIZATION-VALIDATION.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "M12-OWNER-SECURITY-DECISIONS.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "M12-RECOVERY-VALIDATION.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "M12-SECURITY-GAP-STATUS.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "M12-SECURITY-REVIEW.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "M13-CORE-ENGINE-PARALLEL-ROADMAP.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "M13-EXIT-CRITERIA.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "M13-IMPLEMENTATION-AUTHORIZATION-MATRIX.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "M13-OWNER-DECISION-REQUEST.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "M13-PROVIDER-IMPLEMENTATION-OPTIONS.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "M13-SECURITY-PREREQUISITES.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
     },
     {
       "path": "M14-COPILOT-INTEGRATION-VALIDATION.md",
@@ -2414,38 +2038,6 @@
       "sha256": "4114c044d97a8fe1509a8e9f341abd52938d2f2113415f5f7a66fe1f8bf7b34c"
     },
     {
-      "path": "M9-IMPLEMENTATION-ROADMAP.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "M9-PRODUCTION-PROVIDER-EVALUATION.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "M9-PROVIDER-ARCHITECTURE.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "M9-THREAT-MODEL.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
       "path": "MANIFEST.json",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Release metadata declares all workspaces, prerequisites, and the file-level distribution manifest.",
@@ -2462,44 +2054,12 @@
       "integrity_mode": "text-lf"
     },
     {
-      "path": "OLLAMA-COMPATIBILITY-REPORT.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
       "path": "OLLAMA-INTEGRATION-SPEC.md",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
       "rationale": "Related repository documentation or evidence; not required to run the core packages.",
       "size_bytes": 2761,
       "sha256": "0cf693825e526df7a3ffb7abfedd76cab8d53bc1e887948605d24b2cc17f4ae1",
       "integrity_mode": "text-lf"
-    },
-    {
-      "path": "OLLAMA-SETUP-GUIDE.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "OLLAMA-TEST-REPORT.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Contains local workstation, local service, external project, or session-state path details; retained locally, excluded from public distribution.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
-      "path": "OWNER-TRUST-ARCHITECTURE.md",
-      "classification": "EXCLUDE_PRIVATE_OR_RUNTIME",
-      "rationale": "Historical milestone or production-trust architecture evidence contains workstation, host, or owner-decision context and remains outside public distribution until separately sanitized.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
     },
     {
       "path": "README.md",
@@ -3054,20 +2614,12 @@
       "integrity_mode": "text-lf"
     },
     {
-      "path": "research/D1-PRIV-privileged-test-authorization-plan-20261208.md",
-      "classification": "EXCLUDE_UNRELATED_OR_UNAPPROVED",
-      "rationale": "Unrelated project-specific privileged-test planning research, restored to resolve an internal reference and excluded from the interactive-3d-web-engineering distribution; planning content does not authorize tests.",
-      "integrity_mode": "text-lf",
-      "size_bytes": null,
-      "sha256": null
-    },
-    {
       "path": "scripts/generate-release-integrity.mjs",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Reproducibly generates and checks file-level distribution hashes and the release integrity inventory.",
       "integrity_mode": "text-lf",
-      "size_bytes": 49979,
-      "sha256": "ff573e1e08a077c8d2bf27c9ffbf45db2eb6a0e5bdc76a4731e70eb7109d2612"
+      "size_bytes": 51222,
+      "sha256": "18c9c8ccec12ec65229ec53f1d340094b09eea2d0dbae97b5767201d30ccbd57"
     },
     {
       "path": "scripts/run-release-validation.mjs",
@@ -3082,15 +2634,15 @@
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Automated validation for approved Codex and GitHub Copilot skill metadata, discovery paths, and byte-identical mirrors.",
       "integrity_mode": "text-lf",
-      "size_bytes": 19359,
-      "sha256": "6b5ddf97ad4c319a5ce00f06e9d94434728e45c7c6728f39e7224bcc5c029ec6"
+      "size_bytes": 19613,
+      "sha256": "97239d3b7978e9216547f714c15c1cd3ce06b5cee997a942cc2f304afefada82"
     },
     {
       "path": "scripts/validate-knowledge.mjs",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Repository validator invoked by documented package scripts and release checks.",
-      "size_bytes": 13041,
-      "sha256": "15b0c07caca782e8595bcfd09e0be79591746dba8ed48f9d0e5f52f2d5113d29",
+      "size_bytes": 13245,
+      "sha256": "1c4e1b823c9d76b86fc4719306d459cfb97b2deb04cc5f852d654a72a396dcba",
       "integrity_mode": "text-lf"
     },
     {
@@ -3290,8 +2842,8 @@
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
       "integrity_mode": "text-lf",
-      "size_bytes": 40342,
-      "sha256": "ccac00d4a4c77e52890e7de77d90773e98c06b0e0da4d8ad625b928c68418cb1"
+      "size_bytes": 41340,
+      "sha256": "fe592a15175bf8d147e704661250a9effdcbbed2d395e838379f86d3bf7f7ae6"
     },
     {
       "path": "skill-engine/src/repository-path.mjs",
@@ -3410,24 +2962,24 @@
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
       "integrity_mode": "text-lf",
-      "size_bytes": 1132,
-      "sha256": "5143597d22e6b227dd7ef775d3ca813386fafb1e7db3faaabed4c35ee232d383"
+      "size_bytes": 1190,
+      "sha256": "848d5c35f274497b4d66de376c2340c1952ba13bdfa4921243e91ada07259eb7"
     },
     {
       "path": "skill-engine/test/release-tooling.test.mjs",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
       "integrity_mode": "text-lf",
-      "size_bytes": 24532,
-      "sha256": "5d9fd187ea84e87e67ad0d17e08ab2747a9b3d50fb2b67952cec68ae2ab36d67"
+      "size_bytes": 26345,
+      "sha256": "07207ca9b05bea9c9837f63444e1dff3c62f14babffd81e9d22ccce53c2e514d"
     },
     {
       "path": "skill-engine/test/skill-engine.test.mjs",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "rationale": "Repository implementation, schema, test, package, or architecture component required for the documented Universal Skills Engine.",
       "integrity_mode": "text-lf",
-      "size_bytes": 62649,
-      "sha256": "63e319e3cf86ccc7e5587e1a897a1c84ee26f2fc8c819e05d4c22d7247e7edde"
+      "size_bytes": 66640,
+      "sha256": "358cb01e799ecff1a07ff86d4d5b357034592e06c1388033e3fb8ba4786a324c"
     },
     {
       "path": "skill-engine/test/trust-registry.test.mjs",

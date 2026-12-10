@@ -1,6 +1,7 @@
 import { access, readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { DISTRIBUTION_MANIFEST_PATH } from "../skill-engine/src/release-evidence.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
@@ -80,9 +81,10 @@ async function findArchivedFiles(relativeDirectory = "12-archive/release-evidenc
 }
 
 const manifest = await readJson("MANIFEST.json");
-const distributionManifest = manifest?.public_distribution_manifest
-  ? await readJson(manifest.public_distribution_manifest)
-  : null;
+if (manifest?.public_distribution_manifest !== DISTRIBUTION_MANIFEST_PATH) {
+  errors.push(`MANIFEST.json: public_distribution_manifest must be ${DISTRIBUTION_MANIFEST_PATH}.`);
+}
+const distributionManifest = await readJson(DISTRIBUTION_MANIFEST_PATH);
 const distributionFiles = distributionManifest?.files || [];
 const seenDistributionPaths = new Set();
 const duplicateDistributionPaths = new Set();

@@ -8,6 +8,7 @@ import {
   listRepositoryDirectoryEntries,
   normalizeRepositoryRelativePath
 } from "../skill-engine/src/repository-path.mjs";
+import { DISTRIBUTION_MANIFEST_PATH } from "../skill-engine/src/release-evidence.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
@@ -119,7 +120,10 @@ async function contentHash(relativeDirectory) {
 }
 
 const manifest = await readJson("MANIFEST.json");
-const publicManifest = await readJson(manifest.public_distribution_manifest);
+if (manifest.public_distribution_manifest !== DISTRIBUTION_MANIFEST_PATH) {
+  errors.push(`MANIFEST.json public_distribution_manifest must be ${DISTRIBUTION_MANIFEST_PATH}.`);
+}
+const publicManifest = await readJson(DISTRIBUTION_MANIFEST_PATH);
 const releaseIntegrity = await readJson("RELEASE-INTEGRITY-MANIFEST.json");
 const publicFiles = Array.isArray(publicManifest.files)
   ? publicManifest.files.filter((entry) => entry && typeof entry === "object" && !Array.isArray(entry))

@@ -3,9 +3,10 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
 import { repositoryRoot } from "../src/skill-package.mjs";
+import { DISTRIBUTION_MANIFEST_PATH } from "../src/release-evidence.mjs";
 
 test("M16 M10 project-context files are explicitly excluded from public distribution", async () => {
-  const manifestPath = path.join(repositoryRoot, "06-audit", "PUBLIC-DISTRIBUTION-MANIFEST-20261205.json");
+  const manifestPath = path.join(repositoryRoot, ...DISTRIBUTION_MANIFEST_PATH.split("/"));
   const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
   const paths = [
     "05-project-context/projects/m10-windows-provider-prototype/README.md",

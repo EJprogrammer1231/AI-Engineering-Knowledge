@@ -11,7 +11,7 @@ import {
 import { assertApprovedSkillBaseline } from "../skill-engine/src/approved-skill-baseline.mjs";
 import { inspectRepositoryPath, normalizeRepositoryRelativePath } from "../skill-engine/src/repository-path.mjs";
 import {
-  discoverRegularFiles,
+  discoverTrackedRegularFiles,
   DISTRIBUTION_MANIFEST_PATH,
   INTEGRITY_MANIFEST_PATH,
   validateDistributionCompleteness,
@@ -130,8 +130,26 @@ const additions = new Map([
   ["07-evaluation/retrieval-benchmark-v1/results-20261205-final-snapshot.json", ["REQUIRED_PUBLIC_DISTRIBUTION", "Reproduced v1 benchmark results for the current candidate corpus snapshot, including source hashes and per-category metrics."]]
 ]);
 const requiredAbsentExclusions = new Map([
-  ["skill-library/skills/read-only-change-review/SKILL.md", "Owner-directed exclusion of a proposed, unapproved engine sample; retain source and validation evidence internally, with no public or host-discoverable package."],
-  ["skill-library/skills/read-only-change-review/skill.json", "Owner-directed exclusion of a proposed, unapproved engine sample; retain source and validation evidence internally, with no public or host-discoverable package."]
+  ["skill-library/skills/read-only-change-review/SKILL.md", {
+    classification: "EXCLUDE_UNRELATED_OR_UNAPPROVED",
+    rationale: "Owner-directed exclusion of a proposed, unapproved engine sample; retain source and validation evidence internally, with no public or host-discoverable package."
+  }],
+  ["skill-library/skills/read-only-change-review/skill.json", {
+    classification: "EXCLUDE_UNRELATED_OR_UNAPPROVED",
+    rationale: "Owner-directed exclusion of a proposed, unapproved engine sample; retain source and validation evidence internally, with no public or host-discoverable package."
+  }],
+  ...[
+    "README.md",
+    "change-log.md",
+    "implementation-plan.md",
+    "requirements-register.md"
+  ].map((file) => [
+    `05-project-context/projects/m10-windows-provider-prototype/${file}`,
+    {
+      classification: "EXCLUDE_PRIVATE_OR_RUNTIME",
+      rationale: "Project-specific context for an isolated prototype or implementation workflow; not reusable public canonical knowledge."
+    }
+  ])
 ]);
 
 function hash(content) {
@@ -252,6 +270,10 @@ async function loadReleaseContext() {
       !Array.isArray(rootManifest.root_files)) {
     throw new Error("MANIFEST.json must declare approval records and root files.");
   }
+  if (rootManifest.public_distribution_manifest !== distributionPath ||
+      !rootManifest.root_files.includes(distributionPath)) {
+    throw new Error(`MANIFEST.json must reference the canonical distribution manifest path: ${distributionPath}`);
+  }
 
   const baselineManifest = JSON.parse(execFileSync("git", ["show", "HEAD:MANIFEST.json"], {
     cwd: root,
@@ -325,7 +347,7 @@ async function buildDistributionManifest() {
     if (previous.has(entry.path)) throw new Error(`Duplicate distribution manifest path: ${entry.path}`);
     previous.set(entry.path, entry);
   }
-  const paths = (await discoverRegularFiles(root)).filter((file) => {
+  const paths = (await discoverTrackedRegularFiles(root)).filter((file) => {
     const isUnselectedWorktreeFile = unselectedWorktreeRoots.some((directory) => file.startsWith(directory));
     if (!isUnselectedWorktreeFile) return true;
     return previous.has(file) || updates.has(file) || additions.has(file) ||
@@ -351,14 +373,24 @@ async function buildDistributionManifest() {
     throw new Error(`Public distribution files are missing from the candidate worktree: ${missingPublic.join(", ")}`);
   }
   const absentExcludedEntries = [...previous.values()]
-    .filter((entry) => !current.has(entry.path) && !distributable.has(entry.classification))
-    .map((entry) => ({ ...entry, size_bytes: null, sha256: null }));
-  for (const [file, rationale] of requiredAbsentExclusions) {
+    .filter((entry) => !current.has(entry.path) && !distributable.has(entry.classification) &&
+      (entry.classification === "EXCLUDE_PRIVATE_OR_RUNTIME" && isIgnoredRuntimePath(entry.path) ||
+        requiredAbsentExclusions.has(entry.path)))
+    .map((entry) => {
+      const requiredExclusion = requiredAbsentExclusions.get(entry.path);
+      return {
+        ...entry,
+        ...(requiredExclusion || {}),
+        integrity_mode: integrityModeForPath(entry.path),
+        size_bytes: null,
+        sha256: null
+      };
+    });
+  for (const [file, exclusion] of requiredAbsentExclusions) {
     if (!current.has(file) && !previous.has(file)) {
       absentExcludedEntries.push({
         path: file,
-        classification: "EXCLUDE_UNRELATED_OR_UNAPPROVED",
-        rationale,
+        ...exclusion,
         integrity_mode: integrityModeForPath(file),
         size_bytes: null,
         sha256: null
@@ -481,7 +513,7 @@ async function buildDistributionManifest() {
     files,
     generated_date: new Date().toISOString().slice(0, 10),
     purpose: "File-level classification of the current candidate snapshot for public developer distribution and approved Codex and GitHub Copilot Agent Skills.",
-    scope: "Known classified candidate files present in this snapshot, plus retained explicit records for excluded or owner-review paths absent from the clone. New files under docs/architecture/, research/, and stage1d-planning/ are omitted unless individually classified or registered; excludes .git internals, node_modules, and local .knowledge-updater/.ai-skills-brain runtime caches.",
+    scope: "Known classified files tracked in the committed Git tree, plus explicit required exclusions and previously recorded runtime exclusions absent from the clone. New untracked files are never release inventory inputs. New tracked files under docs/architecture/, research/, and stage1d-planning/ are omitted unless individually classified or registered; excludes .git internals, node_modules, and local .knowledge-updater/.ai-skills-brain runtime caches.",
     approved_agent_skills_records: rootManifest.approved_agent_skills_records.map((recordPath) => path.posix.basename(recordPath)),
     file_count: files.length,
     classes: [...classes],
@@ -570,7 +602,8 @@ async function checkInventory(evidenceArtifactPath) {
       allowedMissingPaths: [
         ...requiredAbsentExclusions.keys(),
         ...manifest.files
-          .filter((entry) => !distributable.has(entry.classification) && isIgnoredRuntimePath(entry.path))
+          .filter((entry) => entry.classification === "EXCLUDE_PRIVATE_OR_RUNTIME" &&
+            isIgnoredRuntimePath(entry.path))
           .map((entry) => entry.path)
       ]
     }

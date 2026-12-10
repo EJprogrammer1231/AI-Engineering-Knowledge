@@ -137,6 +137,33 @@ export async function discoverRegularFiles(root, { excludedPaths = [] } = {}) {
   return regularFiles.sort();
 }
 
+export async function discoverTrackedRegularFiles(root, { excludedPaths = [] } = {}) {
+  const output = execFileSync("git", ["ls-tree", "-r", "--name-only", "-z", "HEAD"], {
+    cwd: root,
+    stdio: ["ignore", "pipe", "pipe"]
+  });
+  const trackedPaths = output.toString("utf8").split("\0").filter(Boolean);
+  const regularFiles = [];
+  for (const relativePath of trackedPaths) {
+    if (excludedPaths.includes(relativePath)) continue;
+    normalizeRepositoryRelativePath(relativePath);
+    let info;
+    try {
+      ({ info } = await inspectRepositoryPath(root, relativePath));
+    } catch (error) {
+      if (error.code === "ENOENT") {
+        throw new Error(`Committed repository file is missing from the working tree: ${relativePath}`);
+      }
+      throw error;
+    }
+    if (info.isSymbolicLink() || !info.isFile()) {
+      throw new Error(`Committed repository path is not a regular file: ${relativePath}`);
+    }
+    regularFiles.push(relativePath);
+  }
+  return regularFiles.sort();
+}
+
 export async function computeWorkingTreeFingerprint(root) {
   const files = (await walkFiles(root))
     .filter((relativePath) => !RELEASE_FINGERPRINT_EXCLUSIONS.includes(relativePath))
