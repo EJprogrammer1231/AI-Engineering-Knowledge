@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "baseline_revision": "d19cef3811b44b9dd52a770f801ea8c34edcc334",
+  "baseline_agent_skills": [
+    ".agents/skills/agent-skill-builder/SKILL.md",
+    ".agents/skills/knowledge-updater/SKILL.md"
+  ],
+  "baseline_agent_skill_files": [
+    {
+      "path": ".agents/skills/agent-skill-builder/SKILL.md",
+      "sha256": "90a231ade0d312651f086941c61bcbf1bb3af12830a8e3f354ead3d3032a7a83"
+    },
+    {
+      "path": ".agents/skills/knowledge-updater/SKILL.md",
+      "sha256": "2dc26da867c879982ef1da02371e7b537eb7a84d5ae1d5b65c7d6185c7800de5"
+    }
+  ],
+  "approved_skills": [
+    {
+      "name": "codebase-map-architecture-review",
+      "canonical_directory": ".agents/skills/codebase-map-architecture-review",
+      "copilot_directory": ".github/skills/codebase-map-architecture-review",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "4ad6b79d17091e17c645690ebb4d258de1f6642425e762aea69afcec94d23518"
+        },
+        {
+          "path": "skill.json",
+          "sha256": "c59a89247f272fed7f208ad6d6398130287b958cca645e2eacd38c4323a76684"
+        }
+      ]
+    },
+    {
+      "name": "project-evidence-documentation",
+      "canonical_directory": ".agents/skills/project-evidence-documentation",
+      "copilot_directory": ".github/skills/project-evidence-documentation",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "dfadd127c0df3c8d72bd159c3ef7aae8da8bbd6fec4e1b30e7bb2e2e5d86fab5"
+        }
+      ]
+    },
+    {
+      "name": "read-only-change-review",
+      "canonical_directory": ".agents/skills/read-only-change-review",
+      "copilot_directory": ".github/skills/read-only-change-review",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "afab59013149eaaae7506d9ea27487b645f2b0717aa68427f75b5d8bf612a9cc"
+        },
+        {
+          "path": "skill.json",
+          "sha256": "1e7963f79608edf5fc8bfb45fb5abdac0f3bb9eef35b4dbe5841e3310b47c1d1"
+        }
+      ]
+    },
+    {
+      "name": "verified-engineering-workflow",
+      "canonical_directory": ".agents/skills/verified-engineering-workflow",
+      "copilot_directory": ".github/skills/verified-engineering-workflow",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "e3ed3c498af53b23c439e208c81b058ffb6713acfae94f2ab5caddd79afbabc4"
+        }
+      ]
+    },
+    {
+      "name": "web-color-system",
+      "canonical_directory": ".agents/skills/web-color-system",
+      "copilot_directory": ".github/skills/web-color-system",
+      "files": [
+        {
+          "path": "EVALUATION.md",
+          "sha256": "9608b16f9046a053e7602308c74b0c39642d2c645118fff418af6cab6fca055d"
+        },
+        {
+          "path": "SKILL.md",
+          "sha256": "3aa1d9f6ad4b67f5f9b55a878c331bb6c8997ea7e4a24edf985f7f7c2f4015d5"
+        },
+        {
+          "path": "SOURCES.md",
+          "sha256": "e2d38d69a4674b3314e1b70229458e7d072e48626d9152991f6c4b15c62a63dc"
+        },
+        {
+          "path": "eval/check-contrast.mjs",
+          "sha256": "cadfd9afc2c70b57ef589d1bd654b4939c9c5cdf880744ee476578126cc9bcb4"
+        },
+        {
+          "path": "references/accessibility-and-charts.md",
+          "sha256": "c31f5f2fda9295ce38d3b7c2757de64c0a37552a69c84f5b57031671425023e8"
+        },
+        {
+          "path": "references/palette-and-theme-method.md",
+          "sha256": "8f61fda0977f1850af5725ba123d0f94372192d9c4208478d00fbdffb9e66268"
+        }
+      ]
+    },
+    {
+      "name": "web-content-clarity",
+      "canonical_directory": ".agents/skills/web-content-clarity",
+      "copilot_directory": ".github/skills/web-content-clarity",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "38a77fd54e62dfa6e5d31185a5197458ad7b2e5383fe8092bfc75cae2e9809f8"
+        },
+        {
+          "path": "SOURCES-AND-ATTRIBUTION.md",
+          "sha256": "a1a0c654cc218637101da36ce8fded4b5f7d01f8ae3e49b80940bb15f1702339"
+        },
+        {
+          "path": "references/EVALUATION.md",
+          "sha256": "bd5929366a1ef02faee1fead9e830e80f7f81115bc9fada121a8fdf8c1a5c75e"
+        },
+        {
+          "path": "references/accessibility.md",
+          "sha256": "20672ef60ebe93bcc65d675ff561aef77500a170c974767e8527e9cfa1919d98"
+        },
+        {
+          "path": "references/icon-discipline.md",
+          "sha256": "c7634e827f9acc613e5312ea97014a2214b74c1bee75f046729428e9625c3f07"
+        },
+        {
+          "path": "references/information-density.md",
+          "sha256": "c4a098e4b2c2d7af585985a0f814aa4f0698eb8be582d1f109201f19f78b68e7"
+        },
+        {
+          "path": "references/professional-ui-style.md",
+          "sha256": "6ab333c287c39452763dda951df197ffe86159941ad947eaf4d17b8b6b2372b2"
+        },
+        {
+          "path": "references/text-discipline.md",
+          "sha256": "6d140dec7d155e1a7d83fe7f92b0f47f3fa421f22d423dcbf0e386407505d2ed"
+        },
+        {
+          "path": "references/visual-hierarchy.md",
+          "sha256": "d65851354f7603115db016f6fa3f4e57a3297dcffb44abb2b64a35acab9b148a"
+        }
+      ]
+    },
+    {
+      "name": "web-responsive-design",
+      "canonical_directory": ".agents/skills/web-responsive-design",
+      "copilot_directory": ".github/skills/web-responsive-design",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "736c9f24bf899af983653d756bd45bd90b9aa1469fec7bf2fd0a56afe5545f7c"
+        },
+        {
+          "path": "references/EVALUATION.md",
+          "sha256": "9aab6a8a70791a5a6f8777978136f69997cc6384d7dc61160aa04898c2f9d384"
+        },
+        {
+          "path": "references/SOURCES-AND-ATTRIBUTION.md",
+          "sha256": "d7bb1f380d8e9ebfde9fa5406427982417d45c356537e1f92c3aa31adb7f4ec9"
+        },
+        {
+          "path": "references/framework-guidance.md",
+          "sha256": "1542b2004fccb9ba95c59d76b65112e1181f68a00542e64724d479fb54fcb2df"
+        },
+        {
+          "path": "references/intrinsic-layouts.md",
+          "sha256": "be6c9eb1702a581185ffb627f7f6a33538f91ae662140d0748ef7e9b74c96857"
+        },
+        {
+          "path": "references/mobile-first-design.md",
+          "sha256": "f8c0e0f31c73971c00b0bfda8448e2cd9a03cc7cc8b780122281c59a52de2ada"
+        },
+        {
+          "path": "references/responsive-components.md",
+          "sha256": "0bf050833169303819647403d2ea8fbbcbcafed4f8141c2c309ae687ad85bf88"
+        },
+        {
+          "path": "references/testing-and-verification.md",
+          "sha256": "f66e711000b94fe0ff7f3006706bc92d4b55480a686f445bcb41b6e609737ced"
+        }
+      ]
+    },
+    {
+      "name": "web-typography",
+      "canonical_directory": ".agents/skills/web-typography",
+      "copilot_directory": ".github/skills/web-typography",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "f25d6d4a7064c6dfc8df4b2f98c6f7f0f617b2b41751b7264f13f1333953a4b4"
+        },
+        {
+          "path": "SOURCES.md",
+          "sha256": "9698f516b8d7cdc1cf13ab504baaa7f73c07cd91dcaf8c8fe02b904e164880ec"
+        },
+        {
+          "path": "references/implementation-patterns.md",
+          "sha256": "3a6443d25239f2540e4023641e6134276b7d6f16c3a0056e1bfa3be251b6140c"
+        },
+        {
+          "path": "references/quality-checklist.md",
+          "sha256": "cd0715c16b48d0b31d952168677641f0a211dfe18ef84c7b9259dbe26799aac4"
+        }
+      ]
+    }
+  ]
+}

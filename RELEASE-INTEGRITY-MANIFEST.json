@@ -1,15 +1,15 @@
 {
   "format": "AI-SKILLS release integrity inventory v1",
-  "generated_date": "2026-12-09",
+  "generated_date": "2026-12-10",
   "intended_repository": "EJprogrammer1231/agent-knowledge-engine",
-  "candidate_status": "RELEASE_GATES_PENDING",
+  "candidate_status": "POST_COMMIT_VALIDATION_REQUIRED",
   "remote_verification": "NOT_VERIFIED_BY_LOCAL_INTEGRITY_CHECK",
   "inventory_scope": "Regular files classified REQUIRED_PUBLIC_DISTRIBUTION, OPTIONAL_PUBLIC_DOCUMENTATION, or APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS in the candidate snapshot; excludes local runtime caches, owner-review, secret/sensitive, MOPA, unrelated/unapproved files, .git/**, node_modules/**, and this inventory itself.",
-  "file_count": 298,
-  "total_bytes": 1734641,
+  "file_count": 316,
+  "total_bytes": 1922162,
   "self_hash_note": "This inventory does not hash itself. The file-level classification manifest omits its hash for the same non-recursive-integrity reason.",
   "skills": {
-    "discovered_directory_count": 18,
+    "discovered_directory_count": 20,
     "approved_baseline": [
       ".agents/skills/agent-skill-builder/SKILL.md",
       ".agents/skills/knowledge-updater/SKILL.md"
@@ -22,7 +22,8 @@
       ".agents/skills/web-typography/SKILL.md",
       ".agents/skills/verified-engineering-workflow/SKILL.md",
       ".agents/skills/read-only-change-review/SKILL.md",
-      ".agents/skills/codebase-map-architecture-review/SKILL.md"
+      ".agents/skills/codebase-map-architecture-review/SKILL.md",
+      ".agents/skills/interactive-3d-web-engineering/SKILL.md"
     ],
     "copilot_skill_mirrors": [
       ".github/skills/project-evidence-documentation/SKILL.md",
@@ -32,70 +33,10 @@
       ".github/skills/web-typography/SKILL.md",
       ".github/skills/verified-engineering-workflow/SKILL.md",
       ".github/skills/read-only-change-review/SKILL.md",
-      ".github/skills/codebase-map-architecture-review/SKILL.md"
+      ".github/skills/codebase-map-architecture-review/SKILL.md",
+      ".github/skills/interactive-3d-web-engineering/SKILL.md"
     ]
   },
-  "validation_results": [
-    {
-      "command": "node scripts/validate-knowledge.mjs",
-      "status": "PASS",
-      "details": "34 indexed Markdown references; 221 Markdown files checked; 7 canonical Agent Skills classified; manifest 1.2.2."
-    },
-    {
-      "command": "node scripts/validate-agent-skill-discovery.mjs",
-      "status": "PASS",
-      "details": "5 skills approved for Codex and GitHub Copilot; all five Copilot mirrors match their canonical sources."
-    },
-    {
-      "command": "npm run validate",
-      "status": "PASS",
-      "details": "Knowledge validation, skill discovery, workspace syntax checks, and release integrity check passed."
-    },
-    {
-      "command": "npm test",
-      "status": "PASS_WITH_SKIPS",
-      "passed": 333,
-      "failed": 0,
-      "skipped": 13,
-      "details": "346 tests total; platform-dependent filesystem and symlink tests were skipped on Windows."
-    },
-    {
-      "command": "knowledge-updater: npm test",
-      "status": "PASS",
-      "passed": 34,
-      "failed": 0,
-      "skipped": 0
-    },
-    {
-      "command": "knowledge-updater: npm run validate",
-      "status": "PASS"
-    },
-    {
-      "command": "project-bootstrap: npm test",
-      "status": "PASS_WITH_SKIPS",
-      "passed": 129,
-      "failed": 0,
-      "skipped": 11,
-      "details": "Platform-dependent test cases skipped where symlink creation or filesystem permission semantics were unavailable."
-    },
-    {
-      "command": "project-bootstrap: npm run check",
-      "status": "PASS"
-    },
-    {
-      "command": "npm run check",
-      "status": "PASS"
-    },
-    {
-      "command": "internal Markdown links",
-      "status": "PASS",
-      "details": "Checked by root knowledge validator across 221 Markdown files."
-    },
-    {
-      "command": "secret and private-data scan",
-      "status": "PASS_WITH_REVIEW"
-    }
-  ],
   "files": [
     {
       "path": ".agents/skills/agent-skill-builder/SKILL.md",
@@ -115,6 +56,27 @@
       "path": ".agents/skills/codebase-map-architecture-review/skill.json",
       "size_bytes": 1603,
       "sha256": "c59a89247f272fed7f208ad6d6398130287b958cca645e2eacd38c4323a76684",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".agents/skills/interactive-3d-web-engineering/EVALUATION.md",
+      "size_bytes": 1393,
+      "sha256": "51c12293879853633fc2e64ec48ef63868f578aacafe7e6f7a9ef2338bd962be",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".agents/skills/interactive-3d-web-engineering/SKILL.md",
+      "size_bytes": 6622,
+      "sha256": "52052635f90ffb49efcec91540cd2bab2f676f096d2db62b3eba7f2958c1bb12",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".agents/skills/interactive-3d-web-engineering/SOURCES.md",
+      "size_bytes": 3972,
+      "sha256": "dcf30afc38bdab159d04c1edbeeb15b2f5475bcdf0af96162847047f402b15a2",
       "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
@@ -374,6 +336,27 @@
       "path": ".github/skills/codebase-map-architecture-review/skill.json",
       "size_bytes": 1603,
       "sha256": "c59a89247f272fed7f208ad6d6398130287b958cca645e2eacd38c4323a76684",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/interactive-3d-web-engineering/EVALUATION.md",
+      "size_bytes": 1393,
+      "sha256": "51c12293879853633fc2e64ec48ef63868f578aacafe7e6f7a9ef2338bd962be",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/interactive-3d-web-engineering/SKILL.md",
+      "size_bytes": 6622,
+      "sha256": "52052635f90ffb49efcec91540cd2bab2f676f096d2db62b3eba7f2958c1bb12",
+      "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": ".github/skills/interactive-3d-web-engineering/SOURCES.md",
+      "size_bytes": 3972,
+      "sha256": "dcf30afc38bdab159d04c1edbeeb15b2f5475bcdf0af96162847047f402b15a2",
       "classification": "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS",
       "integrity_mode": "text-lf"
     },
@@ -855,8 +838,8 @@
     },
     {
       "path": "06-audit/APPROVED-AGENT-SKILLS-20261206.json",
-      "size_bytes": 7963,
-      "sha256": "d11535da6bdd6380bd39f97f7b432b04dcdca45dc0f909a400c6b34722e0766c",
+      "size_bytes": 8386,
+      "sha256": "1123142940ed3a79635599df43233d7ef48f84e3faa263dde3a3d3d9a497cb99",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
       "integrity_mode": "text-lf"
     },
@@ -875,6 +858,13 @@
       "integrity_mode": "text-lf"
     },
     {
+      "path": "06-audit/APPROVED-AGENT-SKILLS-20261210-INTERACTIVE-3D-WEB-ENGINEERING.json",
+      "size_bytes": 3724,
+      "sha256": "a6b32ab9568386b41fc2bb9ebe5015f6576899b22acd2caef26380218f799abc",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
+    },
+    {
       "path": "06-audit/FRESH-CLONE-VALIDATION-PLAN-20261205.md",
       "size_bytes": 6107,
       "sha256": "b9902b9fd416f399b42dc019abdf37a095690c0a7872f60eaaca38c1886ee5e7",
@@ -883,8 +873,8 @@
     },
     {
       "path": "06-audit/PUBLIC-DISTRIBUTION-MANIFEST-20261205.json",
-      "size_bytes": 170595,
-      "sha256": "effb525c7321f2c34150693f50819e8ca8621d8033cc767296c874aa5ce81113",
+      "size_bytes": 178841,
+      "sha256": "1bffaeea2957fbe6b8fbf2adc7aa3d3b2eeaff886c5c97819e448fd534d3896c",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
       "integrity_mode": "text-lf"
     },
@@ -897,9 +887,30 @@
     },
     {
       "path": "06-experience/candidates/README.md",
-      "size_bytes": 249,
-      "sha256": "12cd460beacb03d0129691bfee5ce85e544b30977441f792d1e161c74f1adb67",
+      "size_bytes": 829,
+      "sha256": "4540a3378d4599a3a92c5d77cdfaa9e164aa25e18a45d7b8dffb38cde963dfed",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "06-experience/candidates/interactive-3d-web-engineering/EVALUATION.md",
+      "size_bytes": 1393,
+      "sha256": "51c12293879853633fc2e64ec48ef63868f578aacafe7e6f7a9ef2338bd962be",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "06-experience/candidates/interactive-3d-web-engineering/SOURCES.md",
+      "size_bytes": 3972,
+      "sha256": "dcf30afc38bdab159d04c1edbeeb15b2f5475bcdf0af96162847047f402b15a2",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "06-experience/candidates/interactive-3d-web-engineering/interactive-3d-web-engineering.md",
+      "size_bytes": 6465,
+      "sha256": "6076572d36c250519a826e9f0cfc724173f6a2450790335898d62a10db78ecd6",
+      "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
       "integrity_mode": "text-lf"
     },
     {
@@ -967,8 +978,8 @@
     },
     {
       "path": "08-governance/changelog.md",
-      "size_bytes": 8099,
-      "sha256": "fb562c6a51d18c395ab6e33c658530143d887ab3c780a50a6d6850250426c5df",
+      "size_bytes": 9358,
+      "sha256": "fe71db56e831515ed7fbd15c3e9d002b5d668a3e548f150d795e098709fb02ae",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -988,8 +999,8 @@
     },
     {
       "path": "09-shared-knowledge/skill-index.md",
-      "size_bytes": 5574,
-      "sha256": "e8e224c95bdcd890caa6bb4cbae46e1f6c89a4cbcfd8f193333af5f0ff1e7802",
+      "size_bytes": 5969,
+      "sha256": "17de78d41dd3f13e7258637ab90112b985b75f0c0a1e75dc60dd5a38b5378aaf",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1310,8 +1321,8 @@
     },
     {
       "path": "MANIFEST.json",
-      "size_bytes": 3564,
-      "sha256": "dd1c33219b51a26ffba44b5c2d021d0dfaa4c998bf2b9c695b7f99ff4c5318b1",
+      "size_bytes": 4071,
+      "sha256": "ad6acf843252c29bcb24d043299b7f2980c21bdb0495ab7568227008d1c6a5e3",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1345,8 +1356,8 @@
     },
     {
       "path": "ROADMAP.md",
-      "size_bytes": 17704,
-      "sha256": "98147f6b28bf6636a2fae583c344259683598b758cc24c1e42f22e808a879a64",
+      "size_bytes": 19072,
+      "sha256": "7b7f106c42ec6655b796aa6479dac086efac6b439c71721a4536a22120ad9810",
       "classification": "OPTIONAL_PUBLIC_DOCUMENTATION",
       "integrity_mode": "text-lf"
     },
@@ -1612,14 +1623,14 @@
     {
       "path": "package-lock.json",
       "size_bytes": 3043,
-      "sha256": "25827924fc1422dc0beed8ed4651a6bc47faaeae618ee08393c33b39cae5d5a6",
+      "sha256": "66eed0659799b64000f9c168b982443e2c2000ce42d547da4a197ac10087c20f",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
     {
       "path": "package.json",
       "size_bytes": 1119,
-      "sha256": "9eac26cbd8c35abbeacdf218e8f2c7cf37334e082c5db04486b667cf0bd92ba3",
+      "sha256": "aeb2bf513cd12bc9213419276fbda332b6d3a2b764eb5e02da738d128dfafdc9",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1807,15 +1818,22 @@
     },
     {
       "path": "scripts/generate-release-integrity.mjs",
-      "size_bytes": 36959,
-      "sha256": "d2e7260aa18bc71c1a4aa619ad4f9254f8dc6fe7f6f4e82685efe8e872acddaf",
+      "size_bytes": 49979,
+      "sha256": "ff573e1e08a077c8d2bf27c9ffbf45db2eb6a0e5bdc76a4731e70eb7109d2612",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "scripts/run-release-validation.mjs",
+      "size_bytes": 2953,
+      "sha256": "adf585c5c6a688dc438f4a812197b272b1fffb5425ab0461c9b4d76b1ee4e32d",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
     {
       "path": "scripts/validate-agent-skill-discovery.mjs",
-      "size_bytes": 14984,
-      "sha256": "bb48b196ae3c9a256d1562b2831e4b88e36b3a83e7cc74c9910b8629962a330f",
+      "size_bytes": 19359,
+      "sha256": "6b5ddf97ad4c319a5ce00f06e9d94434728e45c7c6728f39e7224bcc5c029ec6",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1842,8 +1860,8 @@
     },
     {
       "path": "skill-engine/README.md",
-      "size_bytes": 14489,
-      "sha256": "ff00395ffd350d411794e8f6a06b16999f00006e01ca0ac0c7e2488e74f7c92e",
+      "size_bytes": 16211,
+      "sha256": "b899dd5bbe6b8d90b061a1e3a027d9231fa73872ae6d8ecd1e58e5cbe36ebb45",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1911,6 +1929,27 @@
       "integrity_mode": "text-lf"
     },
     {
+      "path": "skill-engine/src/approval-record.mjs",
+      "size_bytes": 8329,
+      "sha256": "f12cab916a3ee7eb020b7aabd36df59364a5ce054ee2665578de12c1074eb36b",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/src/approved-skill-baseline.json",
+      "size_bytes": 7384,
+      "sha256": "9f1fd2c8dd986ff69b23312b4597563162081c30b3ceb9b2891043da01cc84de",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/src/approved-skill-baseline.mjs",
+      "size_bytes": 7075,
+      "sha256": "82580cbbacca41718904bec1478f6a74b26f74696308af3ba73a75482267f936",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
       "path": "skill-engine/src/cli.mjs",
       "size_bytes": 3180,
       "sha256": "73ce19c2de537d7f24155aff5c64584cba25de1e6bcdfecf52de0e8bac550865",
@@ -1947,8 +1986,8 @@
     },
     {
       "path": "skill-engine/src/inventory.mjs",
-      "size_bytes": 24928,
-      "sha256": "e0ce9ecf2012b3548bbd3970d6b6b9885593990d5ffe5483c6f3acd2bcf026cb",
+      "size_bytes": 29939,
+      "sha256": "c48a52c4bd51595a603e4f2ad4db480018b190eb3cd91c0d76dc034737f25832",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -1970,6 +2009,20 @@
       "path": "skill-engine/src/preview.mjs",
       "size_bytes": 5183,
       "sha256": "4ada39b8160ec4118a9390ae0ba0eb8e8a1088b128d3a460ebdae896f08b4429",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/src/release-evidence.mjs",
+      "size_bytes": 40342,
+      "sha256": "ccac00d4a4c77e52890e7de77d90773e98c06b0e0da4d8ad625b928c68418cb1",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/src/repository-path.mjs",
+      "size_bytes": 3468,
+      "sha256": "03ec4b7967c0ee931eaf5fa1309c45e989d23b1128f617020d9a114ce3e7a487",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -2012,6 +2065,13 @@
       "path": "skill-engine/src/windows-provider-prototype.mjs",
       "size_bytes": 9442,
       "sha256": "abf5d4e332e176174cefde693c9698441d4e79b92244c69e2469b9e2177b86a6",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
+      "path": "skill-engine/test/approved-skill-baseline.test.mjs",
+      "size_bytes": 3235,
+      "sha256": "7770f8c543dfda07a23d61556c1a4b778dcef8ac385f9f4cb277ffe9c7661b66",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -2065,9 +2125,16 @@
       "integrity_mode": "text-lf"
     },
     {
+      "path": "skill-engine/test/release-tooling.test.mjs",
+      "size_bytes": 24532,
+      "sha256": "5d9fd187ea84e87e67ad0d17e08ab2747a9b3d50fb2b67952cec68ae2ab36d67",
+      "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
+      "integrity_mode": "text-lf"
+    },
+    {
       "path": "skill-engine/test/skill-engine.test.mjs",
-      "size_bytes": 50736,
-      "sha256": "b54e4001fc3478c54bf2747c3ffb83b69578056cec23649adda532b0c1106939",
+      "size_bytes": 62649,
+      "sha256": "63e319e3cf86ccc7e5587e1a897a1c84ee26f2fc8c819e05d4c22d7247e7edde",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -2087,8 +2154,8 @@
     },
     {
       "path": "universal-installer/README.md",
-      "size_bytes": 2898,
-      "sha256": "8a348fbc362db10781b8d07835925d755adb089a13daddbfdda4bc80a2b83c7d",
+      "size_bytes": 3431,
+      "sha256": "5ddaecbcb1dc14152ec514d4d4c94096c552489a3b0edf941e8ae274825ccdf4",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -2129,8 +2196,8 @@
     },
     {
       "path": "universal-installer/src/project-start.mjs",
-      "size_bytes": 19242,
-      "sha256": "788dc099c9edb6e2380c9cf1b3439e3fd94f4ece7fbfb7fdc6224bf14c824321",
+      "size_bytes": 20565,
+      "sha256": "37036471acb21e5b342c0f6a0ede234e094faed0e39d32bfe0344e2631658f22",
       "classification": "REQUIRED_PUBLIC_DISTRIBUTION",
       "integrity_mode": "text-lf"
     },
@@ -2260,7 +2327,6 @@
     "MANIFEST.json",
     "MASTER-PROMPT.md",
     "README.md",
-    "RELEASE-INTEGRITY-MANIFEST.json",
     "SECURITY-AND-SAFETY-SPEC.md",
     "UNIVERSAL-SKILLS-ENGINE-ARCHITECTURE.md",
     "ake-universal-installer/CHANGELOG.md",
@@ -2323,6 +2389,7 @@
     "project-bootstrap/test/resolve-templates.test.mjs",
     "project-bootstrap/test/validate-project.test.mjs",
     "scripts/generate-release-integrity.mjs",
+    "scripts/run-release-validation.mjs",
     "scripts/validate-agent-skill-discovery.mjs",
     "scripts/validate-knowledge.mjs",
     "skill-engine/GOVERNANCE.md",
@@ -2337,6 +2404,9 @@
     "skill-engine/schema/owner-trust-registry.v1.schema.json",
     "skill-engine/schema/release-manifest.v1.schema.json",
     "skill-engine/schema/skill-metadata.v1.schema.json",
+    "skill-engine/src/approval-record.mjs",
+    "skill-engine/src/approved-skill-baseline.json",
+    "skill-engine/src/approved-skill-baseline.mjs",
     "skill-engine/src/cli.mjs",
     "skill-engine/src/copilot-adapter.mjs",
     "skill-engine/src/governance-cli.mjs",
@@ -2346,12 +2416,15 @@
     "skill-engine/src/key-custody.mjs",
     "skill-engine/src/lifecycle.mjs",
     "skill-engine/src/preview.mjs",
+    "skill-engine/src/release-evidence.mjs",
+    "skill-engine/src/repository-path.mjs",
     "skill-engine/src/skill-package.mjs",
     "skill-engine/src/trust-bootstrap.mjs",
     "skill-engine/src/trust-registry.mjs",
     "skill-engine/src/trust-store.mjs",
     "skill-engine/src/trust-verification.mjs",
     "skill-engine/src/windows-provider-prototype.mjs",
+    "skill-engine/test/approved-skill-baseline.test.mjs",
     "skill-engine/test/fixtures/sample-skill/SKILL.md",
     "skill-engine/test/fixtures/sample-skill/references/checklist.md",
     "skill-engine/test/fixtures/sample-skill/skill.json",
@@ -2359,6 +2432,7 @@
     "skill-engine/test/m14-lifecycle.test.mjs",
     "skill-engine/test/m15-lifecycle.test.mjs",
     "skill-engine/test/m16-distribution.test.mjs",
+    "skill-engine/test/release-tooling.test.mjs",
     "skill-engine/test/skill-engine.test.mjs",
     "skill-engine/test/trust-registry.test.mjs",
     "skill-engine/test/windows-provider-prototype.test.mjs",
@@ -2386,8 +2460,12 @@
     "06-audit/APPROVED-AGENT-SKILLS-20261206.json",
     "06-audit/APPROVED-AGENT-SKILLS-20261208-CODEBASE-MAP-REVIEW.json",
     "06-audit/APPROVED-AGENT-SKILLS-20261208.json",
+    "06-audit/APPROVED-AGENT-SKILLS-20261210-INTERACTIVE-3D-WEB-ENGINEERING.json",
     "06-audit/FRESH-CLONE-VALIDATION-PLAN-20261205.md",
     "06-audit/PUBLIC-DISTRIBUTION-MANIFEST-20261205.json",
+    "06-experience/candidates/interactive-3d-web-engineering/EVALUATION.md",
+    "06-experience/candidates/interactive-3d-web-engineering/SOURCES.md",
+    "06-experience/candidates/interactive-3d-web-engineering/interactive-3d-web-engineering.md",
     "ACCEPTANCE-CRITERIA.md",
     "CONTRIBUTING.md",
     "INSTALLATION-FLOW.md",
@@ -2424,6 +2502,9 @@
   "approved_agent_skill_files": [
     ".agents/skills/codebase-map-architecture-review/SKILL.md",
     ".agents/skills/codebase-map-architecture-review/skill.json",
+    ".agents/skills/interactive-3d-web-engineering/EVALUATION.md",
+    ".agents/skills/interactive-3d-web-engineering/SKILL.md",
+    ".agents/skills/interactive-3d-web-engineering/SOURCES.md",
     ".agents/skills/project-evidence-documentation/SKILL.md",
     ".agents/skills/read-only-change-review/SKILL.md",
     ".agents/skills/read-only-change-review/skill.json",
@@ -2457,6 +2538,9 @@
     ".agents/skills/web-typography/references/quality-checklist.md",
     ".github/skills/codebase-map-architecture-review/SKILL.md",
     ".github/skills/codebase-map-architecture-review/skill.json",
+    ".github/skills/interactive-3d-web-engineering/EVALUATION.md",
+    ".github/skills/interactive-3d-web-engineering/SKILL.md",
+    ".github/skills/interactive-3d-web-engineering/SOURCES.md",
     ".github/skills/project-evidence-documentation/SKILL.md",
     ".github/skills/read-only-change-review/SKILL.md",
     ".github/skills/read-only-change-review/skill.json",
@@ -2488,5 +2572,9 @@
     ".github/skills/web-typography/SOURCES.md",
     ".github/skills/web-typography/references/implementation-patterns.md",
     ".github/skills/web-typography/references/quality-checklist.md"
-  ]
+  ],
+  "self_hash_excluded": true,
+  "required_file_count": 198,
+  "optional_file_count": 46,
+  "approved_skill_file_count": 72
 }

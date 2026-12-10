@@ -1,6 +1,6 @@
 {
   "name": "Agent Knowledge Engine",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "published_releases": [
     "v1.0.0",
     "v1.1.0",
@@ -12,7 +12,7 @@
     "v1.4.0",
     "v1.4.1"
   ],
-  "updated_date": "2026-12-09",
+  "updated_date": "2026-12-10",
   "status": "post-release-maintenance",
   "license": "MIT",
   "purpose": "A provider-agnostic engineering knowledge platform for AI coding agents, combining reusable skills, intelligent knowledge updates, project bootstrapping, governance, and universal integrations.",
@@ -43,7 +43,8 @@
     ".agents/skills/web-typography/SKILL.md",
     ".agents/skills/verified-engineering-workflow/SKILL.md",
     ".agents/skills/read-only-change-review/SKILL.md",
-    ".agents/skills/codebase-map-architecture-review/SKILL.md"
+    ".agents/skills/codebase-map-architecture-review/SKILL.md",
+    ".agents/skills/interactive-3d-web-engineering/SKILL.md"
   ],
   "copilot_skill_mirrors": [
     ".github/skills/project-evidence-documentation/SKILL.md",
@@ -53,7 +54,14 @@
     ".github/skills/web-typography/SKILL.md",
     ".github/skills/verified-engineering-workflow/SKILL.md",
     ".github/skills/read-only-change-review/SKILL.md",
-    ".github/skills/codebase-map-architecture-review/SKILL.md"
+    ".github/skills/codebase-map-architecture-review/SKILL.md",
+    ".github/skills/interactive-3d-web-engineering/SKILL.md"
+  ],
+  "approved_agent_skills_records": [
+    "06-audit/APPROVED-AGENT-SKILLS-20261206.json",
+    "06-audit/APPROVED-AGENT-SKILLS-20261208.json",
+    "06-audit/APPROVED-AGENT-SKILLS-20261208-CODEBASE-MAP-REVIEW.json",
+    "06-audit/APPROVED-AGENT-SKILLS-20261210-INTERACTIVE-3D-WEB-ENGINEERING.json"
   ],
   "candidate_agent_skills": [],
   "root_files": [
@@ -84,6 +92,7 @@
     "06-audit/APPROVED-AGENT-SKILLS-20261206.json",
     "06-audit/APPROVED-AGENT-SKILLS-20261208.json",
     "06-audit/APPROVED-AGENT-SKILLS-20261208-CODEBASE-MAP-REVIEW.json",
+    "06-audit/APPROVED-AGENT-SKILLS-20261210-INTERACTIVE-3D-WEB-ENGINEERING.json",
     "scripts/validate-agent-skill-discovery.mjs"
   ],
   "integrity_manifest": "RELEASE-INTEGRITY-MANIFEST.json",

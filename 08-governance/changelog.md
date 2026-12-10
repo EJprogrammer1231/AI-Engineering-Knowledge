@@ -2,8 +2,15 @@
 
 ## Unreleased
 
-- Make newly generated agent instructions point to the sibling Agent Knowledge Engine checkout and require reading its operating guidance and knowledge-updater skill before nontrivial work.
-- Require task-focused knowledge retrieval before planning or implementation, with a local CLI fallback when MCP tools are unavailable; existing project-owned instruction files remain preserved.
+## 1.5.0 - Interactive 3D Web Engineering Skill
+
+- Add the owner-approved `interactive-3d-web-engineering` skill with canonical Codex and byte-identical GitHub Copilot packages, source references, evaluation notes, and a separate approval record.
+- Preserve the eight previously approved skills with baseline enforcement; reject unregistered symlink entries during host discovery.
+- Add runner-owned validation results and a non-circular post-commit evidence workflow that requires a fresh run of the fixed validation allowlist.
+- Clarify that external JSON validation evidence is unsigned and does not independently authenticate historical output provenance; fresh-run verification is the local gate.
+- Make generated agent instructions point to the sibling Agent Knowledge Engine checkout and require reading its operating guidance and knowledge-updater skill before nontrivial work.
+- Require task-focused knowledge retrieval before planning or implementation, with a local CLI fallback when MCP tools are unavailable; preserve existing project-owned instruction files.
+- Live Codex and GitHub Copilot discovery/invocation remain unverified. Exact post-commit validation and separate owner authorization remain required before publication.
 
 ## 1.4.1 - Project Setup Syntax Fix
 

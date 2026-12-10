@@ -1,5 +1,7 @@
 import { lstat, readFile, readdir } from "node:fs/promises";
 import path from "node:path";
+import { approvalRecordMembers, validateApprovalRecord } from "./approval-record.mjs";
+import { normalizeRepositoryRelativePath } from "./repository-path.mjs";
 import {
   computeSkillContentHash,
   loadMetadataSchema,
@@ -42,6 +44,7 @@ function isWithin(relativePath, directory) {
 }
 
 async function inspectRootedPath(root, relativePath) {
+  normalizeRepositoryRelativePath(relativePath);
   const absolutePath = resolveWithinRoot(root, relativePath);
   const resolvedRoot = path.resolve(root);
   const relative = path.relative(resolvedRoot, absolutePath);
@@ -183,34 +186,93 @@ function isCodexOnlyApproval(approval) {
       !approval.approvedHosts.includes("copilot"));
 }
 
-function lookupLegacyApproval(skillFile, manifest, approvalRecord) {
+function selectApproval(metadataApproval, manifestRegisteredApproval, legacyApproval) {
+  if (legacyApproval.recordError) return legacyApproval;
+  return manifestRegisteredApproval ? legacyApproval : metadataApproval || legacyApproval;
+}
+
+function lookupLegacyApproval(skillFile, manifest, approvalRecords) {
   const approved = manifest?.approved_agent_skills || [];
   const copilotMirrors = manifest?.copilot_skill_mirrors || [];
   const codexOnly = manifest?.approved_codex_only_agent_skills || [];
   const baseline = manifest?.agent_skills || [];
   const candidates = manifest?.candidate_agent_skills || [];
-  const record = approvalRecord?.skills?.find((entry) =>
-    entry.skill_file === skillFile || `${entry.directory}/SKILL.md` === skillFile
-  );
-  if (approved.includes(skillFile) || copilotMirrors.includes(skillFile) ||
-      record?.host_scope === "CODEX_AND_GITHUB_COPILOT") {
+  const manifestRegistered = approved.includes(skillFile) || copilotMirrors.includes(skillFile) ||
+    codexOnly.includes(skillFile);
+  let matchedApproval;
+  for (const recordEntry of approvalRecords) {
+    const { path: recordPath, value: record } = recordEntry;
+    const members = approvalRecordMembers(record);
+    const skill = members.find((entry) => {
+      if (!entry || typeof entry !== "object" || Array.isArray(entry)) return false;
+      const canonicalFile = entry.canonical_skill_file || entry.skill_file ||
+        (entry.directory ? `${entry.directory}/SKILL.md` : null);
+      const mirrorDirectory = entry.copilot_mirror_path?.replace(/\/$/, "") ||
+        (canonicalFile?.startsWith(".agents/skills/")
+          ? `.github/skills/${path.posix.basename(path.posix.dirname(canonicalFile))}`
+          : null);
+      return canonicalFile === skillFile ||
+        (mirrorDirectory && `${mirrorDirectory}/SKILL.md` === skillFile);
+    });
+    if (skill) {
+      matchedApproval = { ...recordEntry, record, skill };
+      break;
+    }
+  }
+  const recordScope = matchedApproval?.skill.host_scope || matchedApproval?.record.approved_host_scope;
+  const recordPath = matchedApproval?.path || null;
+  const provenance = matchedApproval?.skill.provenance || null;
+  const expectedScope = approved.includes(skillFile) || copilotMirrors.includes(skillFile)
+    ? "CODEX_AND_GITHUB_COPILOT"
+    : codexOnly.includes(skillFile) ? "CODEX_COMPATIBLE_AGENTS_ONLY" : null;
+  const matchedRecordError = matchedApproval && (!matchedApproval.valid || matchedApproval.error)
+    ? matchedApproval.error || `Approval record ${recordPath} failed validation.`
+    : null;
+  if (manifestRegistered && (!matchedApproval || matchedRecordError ||
+      matchedApproval.skill.approval_status !== "APPROVED" || recordScope !== expectedScope)) {
+    const recordError = matchedRecordError || (!matchedApproval
+      ? `No valid registered approval record covers ${skillFile}.`
+      : `Approval record ${recordPath} does not approve ${skillFile} with scope ${expectedScope}.`);
     return {
-      status: record?.approval_status || "APPROVED",
-      scope: "CODEX_AND_GITHUB_COPILOT",
-      approvedHosts: ["codex", "copilot"],
-      record: "06-audit/APPROVED-AGENT-SKILLS-20261206.json",
-      provenance: record?.provenance || null,
-      source: "existing owner approval record"
+      status: "UNKNOWN",
+      scope: "UNKNOWN",
+      approvedHosts: [],
+      record: recordPath,
+      provenance,
+      source: "registered approval record unavailable or invalid",
+      recordError
     };
   }
-  if (codexOnly.includes(skillFile) || record?.host_scope === "CODEX_COMPATIBLE_AGENTS_ONLY") {
+  if (matchedApproval && matchedRecordError) {
     return {
-      status: record?.approval_status || "APPROVED",
+      status: "UNKNOWN",
+      scope: "UNKNOWN",
+      approvedHosts: [],
+      record: recordPath,
+      provenance,
+      source: "registered approval record unavailable or invalid",
+      recordError: matchedRecordError
+    };
+  }
+  if (approved.includes(skillFile) || copilotMirrors.includes(skillFile) ||
+      recordScope === "CODEX_AND_GITHUB_COPILOT") {
+    return {
+      status: matchedApproval?.skill.approval_status || "APPROVED",
+      scope: "CODEX_AND_GITHUB_COPILOT",
+      approvedHosts: ["codex", "copilot"],
+      record: recordPath || "MANIFEST.json:approved_agent_skills",
+      provenance,
+      source: matchedApproval ? "registered owner approval record" : "approved Agent Skill manifest path"
+    };
+  }
+  if (codexOnly.includes(skillFile) || recordScope === "CODEX_COMPATIBLE_AGENTS_ONLY") {
+    return {
+      status: matchedApproval?.skill.approval_status || "APPROVED",
       scope: "CODEX_COMPATIBLE_AGENTS_ONLY",
       approvedHosts: ["codex"],
-      record: "06-audit/APPROVED-CODEX-SKILLS-20261206.json",
-      provenance: record?.provenance || null,
-      source: "existing owner approval record"
+      record: recordPath || "MANIFEST.json:approved_codex_only_agent_skills",
+      provenance,
+      source: matchedApproval ? "registered owner approval record" : "approved Codex-only manifest path"
     };
   }
   if (baseline.includes(skillFile)) {
@@ -231,6 +293,17 @@ function lookupLegacyApproval(skillFile, manifest, approvalRecord) {
       record: "MANIFEST.json:candidate_agent_skills",
       provenance: null,
       source: "existing candidate manifest"
+    };
+  }
+  if (manifestRegistered) {
+    return {
+      status: "UNKNOWN",
+      scope: "UNKNOWN",
+      approvedHosts: [],
+      record: null,
+      provenance: null,
+      source: "registered approval record unavailable or invalid",
+      recordError: `No valid registered approval record covers ${skillFile}.`
     };
   }
   return {
@@ -285,7 +358,7 @@ async function provenanceReferenceStatus(root, skillDirectory, provenance) {
   };
 }
 
-async function inventoryOneSkill(root, candidate, manifest, approvalRecord) {
+async function inventoryOneSkill(root, candidate, manifest, approvalRecords) {
   const directoryPath = path.join(root, ...candidate.directory.split("/"));
   const markdownPath = path.join(root, ...candidate.skillFile.split("/"));
   let markdown = "";
@@ -310,7 +383,7 @@ async function inventoryOneSkill(root, candidate, manifest, approvalRecord) {
       errors: [{ code: "SKILL_VALIDATION_FAILED", message: error.message }]
     };
   }
-  const legacyApproval = lookupLegacyApproval(candidate.skillFile, manifest, approvalRecord);
+  const legacyApproval = lookupLegacyApproval(candidate.skillFile, manifest, approvalRecords);
   const metadataResult = await readOptionalJson(root, `${candidate.directory}/${SKILL_METADATA_FILE}`);
   const metadata = metadataResult.value;
   if (metadataResult.error) {
@@ -327,7 +400,10 @@ async function inventoryOneSkill(root, candidate, manifest, approvalRecord) {
     legacyApproval.provenance;
   const provenanceStatus = await provenanceReferenceStatus(root, directoryPath, provenance);
   const discovery = findDiscoveryEvidence(candidate.directory);
-  const approval = metadata?.approval || legacyApproval;
+  const manifestRegisteredApproval = (manifest?.approved_agent_skills || []).includes(candidate.skillFile) ||
+    (manifest?.copilot_skill_mirrors || []).includes(candidate.skillFile) ||
+    (manifest?.approved_codex_only_agent_skills || []).includes(candidate.skillFile);
+  const approval = selectApproval(metadata?.approval, manifestRegisteredApproval, legacyApproval);
   const skillName = frontmatter.values.name || path.posix.basename(candidate.directory);
   const contentHash = await computeSkillContentHash(directoryPath).catch((error) => {
     validation.errors.push({ code: "CONTENT_HASH_FAILED", message: error.message });
@@ -347,6 +423,7 @@ async function inventoryOneSkill(root, candidate, manifest, approvalRecord) {
     ownerReviewReasons.push("COPILOT_DISCOVERY_MAY_EXCEED_APPROVAL_SCOPE");
   }
   if (approval.status === "UNKNOWN") ownerReviewReasons.push("APPROVAL_STATUS_UNKNOWN");
+  if (legacyApproval.recordError) ownerReviewReasons.push("APPROVAL_RECORD_INVALID");
   if (validation.errors.some((entry) => entry.code === "CONTENT_HASH_MISMATCH")) {
     ownerReviewReasons.push("CONTENT_HASH_MISMATCH");
   }
@@ -382,6 +459,9 @@ async function inventoryOneSkill(root, candidate, manifest, approvalRecord) {
   }
   if (!discovery.roots.length) {
     issues.push({ code: "NONSTANDARD_DISCOVERY_LOCATION", message: "Skill is outside the recognized project skill roots." });
+  }
+  if (legacyApproval.recordError) {
+    issues.push({ code: "APPROVAL_RECORD_INVALID", message: legacyApproval.recordError });
   }
 
   return {
@@ -497,12 +577,24 @@ export async function inventorySkills(root) {
     throw new Error("Inventory root must be a regular directory.");
   }
 
-  const [manifestResult, approvalResult] = await Promise.all([
-    readOptionalJson(resolvedRoot, "MANIFEST.json"),
-    readOptionalJson(resolvedRoot, "06-audit/APPROVED-AGENT-SKILLS-20261206.json")
-  ]);
+  const manifestResult = await readOptionalJson(resolvedRoot, "MANIFEST.json");
   const manifest = manifestResult.value;
-  const approvalRecord = approvalResult.value;
+  const approvalRecordPaths = manifest?.approved_agent_skills_records?.length
+    ? manifest.approved_agent_skills_records
+    : ["06-audit/APPROVED-AGENT-SKILLS-20261206.json"];
+  const approvalRecords = await Promise.all(approvalRecordPaths.map(async (recordPath) => {
+    const loaded = await readOptionalJson(resolvedRoot, recordPath);
+    const recordErrors = [];
+    if (!loaded.present) recordErrors.push(`Approval record ${recordPath} is missing.`);
+    if (loaded.error) recordErrors.push(loaded.error);
+    else if (loaded.present) recordErrors.push(...validateApprovalRecord(loaded.value));
+    return {
+      path: recordPath,
+      ...loaded,
+      valid: recordErrors.length === 0,
+      error: recordErrors.length ? recordErrors.join(" ") : null
+    };
+  }));
   const scan = await discoverSkillFiles(resolvedRoot);
   const candidates = [...scan.results];
 
@@ -516,7 +608,7 @@ export async function inventorySkills(root) {
   const skills = [];
   for (const candidate of candidates) {
     if (!candidate.missingSkillFile) {
-      skills.push(await inventoryOneSkill(resolvedRoot, candidate, manifest, approvalRecord));
+      skills.push(await inventoryOneSkill(resolvedRoot, candidate, manifest, approvalRecords));
       continue;
     }
     const metadataResult = await readOptionalJson(resolvedRoot, `${candidate.directory}/${SKILL_METADATA_FILE}`);
@@ -531,8 +623,11 @@ export async function inventorySkills(root) {
     } else {
       metadataErrors.push({ code: "MISSING_ENGINE_METADATA", message: "No canonical skill.json metadata file exists." });
     }
-    const legacyApproval = lookupLegacyApproval(candidate.skillFile, manifest, approvalRecord);
-    const approval = metadata?.approval || legacyApproval;
+    const legacyApproval = lookupLegacyApproval(candidate.skillFile, manifest, approvalRecords);
+    const manifestRegisteredApproval = (manifest?.approved_agent_skills || []).includes(candidate.skillFile) ||
+      (manifest?.copilot_skill_mirrors || []).includes(candidate.skillFile) ||
+      (manifest?.approved_codex_only_agent_skills || []).includes(candidate.skillFile);
+    const approval = selectApproval(metadata?.approval, manifestRegisteredApproval, legacyApproval);
     const provenance = metadata?.provenance || legacyApproval.provenance;
     const provenanceStatus = await provenanceReferenceStatus(
       resolvedRoot,
@@ -548,10 +643,14 @@ export async function inventorySkills(root) {
       ownerReviewReasons.push("COPILOT_DISCOVERY_MAY_EXCEED_APPROVAL_SCOPE");
     }
     if (approval.status === "UNKNOWN") ownerReviewReasons.push("APPROVAL_STATUS_UNKNOWN");
+    if (legacyApproval.recordError) ownerReviewReasons.push("APPROVAL_RECORD_INVALID");
     const issues = [
       { code: "MISSING_SKILL_MD", message: "Skill directory is missing SKILL.md." },
       ...metadataErrors
     ];
+    if (legacyApproval.recordError) {
+      issues.push({ code: "APPROVAL_RECORD_INVALID", message: legacyApproval.recordError });
+    }
     if (!provenanceStatus.present) {
       issues.push({ code: "MISSING_PROVENANCE", message: "No provenance reference was found." });
     } else if (!provenanceStatus.valid) {
@@ -617,7 +716,7 @@ export async function inventorySkills(root) {
     scanWarnings: scan.warnings,
     manifestErrors: [
       ...(manifestResult.error ? [manifestResult.error] : []),
-      ...(approvalResult.error ? [approvalResult.error] : [])
+      ...approvalRecords.filter((entry) => entry.error).map((entry) => entry.error)
     ],
     skills
   };

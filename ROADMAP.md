@@ -150,3 +150,12 @@ Status values: `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED`, `PASSED`, `PASSED_WITH_D
 - Evidence: clean local checkout, `npm ci` (8 packages installed, 0 vulnerabilities), `npm run validate`, and `npm test` passed. The Universal Installer suite reported 92 passed, 2 platform-limited skips, and 0 failures.
 - Limitations: live host loading of `agentKnowledgeEngine` remains unverified; symlink tests are skipped when Windows denies symlink creation. No dependency versions changed.
 - Outcome: v1.4.1 was published after all release checks passed. Existing v1.4.0 and earlier releases remain unchanged.
+
+## M28 v1.5.0 Interactive 3D Web Engineering Release Candidate
+
+- Objective: prepare the approved interactive 3D Web Engineering skill and release-gate remediation as the next minor release without publishing it.
+- Status: `PASSED_WITH_DOCUMENTED_LIMITATIONS`
+- Scope: add the canonical Codex skill and byte-identical GitHub Copilot mirror, retain the accepted candidate and approval record, preserve the eight existing approved skills, and synchronize v1.5.0 package, lockfile, manifest, changelog, roadmap, and generated integrity metadata.
+- Evidence: focused release-tooling tests passed 38/38; focused approval/inventory tests passed 17 with 1 platform-limited skip; the full suite reported 422 tests, 408 passed, 14 platform-limited skips, and 0 failures. Knowledge validation checked 268 Markdown files; discovery validation confirmed 9 approved skills and matching mirrors. The release inventory contains 316 payload files.
+- Limitations: external JSON evidence is unsigned and does not independently authenticate historical output provenance; only fresh fixed-allowlist execution is the local gate. Exact post-commit validation remains required. Live Codex and GitHub Copilot discovery/invocation were not tested.
+- Outcome: the local candidate is prepared for separate owner review. No commit, tag, GitHub Release, or publication is part of this milestone.

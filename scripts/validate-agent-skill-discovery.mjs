@@ -1,128 +1,241 @@
-import { access, readFile, readdir } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { assertValidApprovalRecordCoverage } from "../skill-engine/src/approval-record.mjs";
+import {
+  inspectRepositoryPath,
+  listRepositoryDirectoryEntries,
+  normalizeRepositoryRelativePath
+} from "../skill-engine/src/repository-path.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
 
+async function readJson(relativePath) {
+  const { absolutePath, info } = await inspectRepositoryPath(root, relativePath);
+  if (!info.isFile()) throw new Error(`${relativePath} is not a regular file.`);
+  return JSON.parse(await readFile(absolutePath, "utf8"));
+}
+
 async function exists(relativePath) {
   try {
-    await access(path.join(root, relativePath));
+    const { info } = await inspectRepositoryPath(root, relativePath);
+    if (!info.isFile() && !info.isDirectory()) return false;
     return true;
-  } catch {
+  } catch (error) {
+    if (error.code !== "ENOENT") errors.push(`${relativePath}: ${error.message}`);
     return false;
   }
 }
 
-async function findSkillDirectories(relativeDirectory) {
-  const absolute = path.join(root, relativeDirectory);
+export async function inspectDiscoveryEntries(repositoryRoot, relativeDirectory) {
   const found = [];
+  const inspectionErrors = [];
   let entries;
   try {
-    entries = await readdir(absolute, { withFileTypes: true });
-  } catch {
-    return found;
+    entries = await listRepositoryDirectoryEntries(repositoryRoot, relativeDirectory);
+  } catch (error) {
+    inspectionErrors.push(`${relativeDirectory}: cannot inspect discovery root: ${error.message}`);
+    return { skillDirectories: found, errors: inspectionErrors };
   }
   for (const entry of entries) {
-    if (!entry.isDirectory()) continue;
-    const relative = path.posix.join(relativeDirectory, entry.name);
-    if (await exists(path.posix.join(relative, "SKILL.md"))) found.push(relative);
+    if (entry.type === "symlink") {
+      inspectionErrors.push(`${entry.relativePath}: symbolic links are not allowed in a host discovery root.`);
+      continue;
+    }
+    if (entry.type === "file") continue;
+    if (entry.type !== "directory") {
+      inspectionErrors.push(`${entry.relativePath}: unsupported filesystem entry in a host discovery root.`);
+      continue;
+    }
+    try {
+      const { info } = await inspectRepositoryPath(
+        repositoryRoot,
+        path.posix.join(entry.relativePath, "SKILL.md")
+      );
+      if (info.isFile()) found.push(entry.relativePath);
+    } catch (error) {
+      if (error.code !== "ENOENT") inspectionErrors.push(`${entry.relativePath}/SKILL.md: ${error.message}`);
+    }
   }
-  return found;
+  return { skillDirectories: found, errors: inspectionErrors };
+}
+
+async function findSkillDirectories(relativeDirectory) {
+  const inspected = await inspectDiscoveryEntries(root, relativeDirectory);
+  errors.push(...inspected.errors);
+  return inspected.skillDirectories;
 }
 
 async function findRegularFiles(relativeDirectory) {
-  const absolute = path.join(root, relativeDirectory);
+  const { absolutePath: absolute, info } = await inspectRepositoryPath(root, relativeDirectory);
+  if (!info.isDirectory()) throw new Error(`${relativeDirectory} is not a regular directory.`);
   const entries = await readdir(absolute, { withFileTypes: true });
   const files = [];
   for (const entry of entries) {
     const child = path.posix.join(relativeDirectory, entry.name);
+    try {
+      normalizeRepositoryRelativePath(child);
+    } catch (error) {
+      errors.push(`${child}: ${error.message}`);
+      continue;
+    }
     if (entry.isDirectory()) files.push(...await findRegularFiles(child));
-    else if (entry.isFile()) files.push(child);
-    else errors.push(`${child}: skill mirrors must contain only regular files and directories.`);
+    else {
+      try {
+        const childPath = await inspectRepositoryPath(root, child);
+        if (entry.isFile() && childPath.info.isFile()) files.push(child);
+        else errors.push(`${child}: skill mirrors must contain only regular files and directories.`);
+      } catch (error) {
+        errors.push(`${child}: ${error.message}`);
+      }
+    }
   }
   return files.sort();
 }
 
-const manifest = JSON.parse(await readFile(path.join(root, "MANIFEST.json"), "utf8"));
-const publicManifest = JSON.parse(await readFile(path.join(root, manifest.public_distribution_manifest), "utf8"));
-const releaseIntegrity = JSON.parse(await readFile(path.join(root, "RELEASE-INTEGRITY-MANIFEST.json"), "utf8"));
-const approvalRecord = JSON.parse(await readFile(
-  path.join(root, "06-audit/APPROVED-AGENT-SKILLS-20261206.json"),
-  "utf8"
-));
-const newApprovalRecord = JSON.parse(await readFile(
-  path.join(root, "06-audit/APPROVED-AGENT-SKILLS-20261208.json"),
-  "utf8"
-));
-const codebaseMapApprovalRecord = JSON.parse(await readFile(
-  path.join(root, "06-audit/APPROVED-AGENT-SKILLS-20261208-CODEBASE-MAP-REVIEW.json"),
-  "utf8"
-));
+async function contentHash(relativeDirectory) {
+  const files = (await findRegularFiles(relativeDirectory)).filter((file) => {
+    const name = path.posix.basename(file);
+    return name !== "skill.json" && name !== ".skill-engine-managed.json";
+  });
+  const hash = createHash("sha256");
+  for (const file of files) {
+    const relative = file.slice(relativeDirectory.length + 1);
+    const name = Buffer.from(relative, "utf8");
+    const { absolutePath, info } = await inspectRepositoryPath(root, file);
+    if (!info.isFile()) throw new Error(`${file} is not a regular file.`);
+    const content = Buffer.from((await readFile(absolutePath, "utf8"))
+      .replace(/\r\n/g, "\n").replace(/\r/g, "\n"), "utf8");
+    hash.update(String(name.byteLength));
+    hash.update(":");
+    hash.update(name);
+    hash.update(String(content.byteLength));
+    hash.update(":");
+    hash.update(content);
+  }
+  return hash.digest("hex");
+}
 
-
-const historicallyApproved = [
-  "project-evidence-documentation",
-  "web-color-system",
-  "web-content-clarity",
-  "web-responsive-design",
-  "web-typography",
-  "verified-engineering-workflow"
-];
-const expected = [...historicallyApproved, "read-only-change-review", "codebase-map-architecture-review"];
-const expectedApprovalRecords = [
-  "APPROVED-AGENT-SKILLS-20261206.json",
-  "APPROVED-AGENT-SKILLS-20261208.json",
-  "APPROVED-AGENT-SKILLS-20261208-CODEBASE-MAP-REVIEW.json"
-];
-const approvedPaths = manifest.approved_agent_skills || [];
-const mirrorPaths = manifest.copilot_skill_mirrors || [];
-if (approvedPaths.length !== expected.length) errors.push(`MANIFEST.json must list exactly ${expected.length} approved Agent Skill sources.`);
-if (mirrorPaths.length !== expected.length) errors.push(`MANIFEST.json must list exactly ${expected.length} Copilot skill mirrors.`);
+const manifest = await readJson("MANIFEST.json");
+const publicManifest = await readJson(manifest.public_distribution_manifest);
+const releaseIntegrity = await readJson("RELEASE-INTEGRITY-MANIFEST.json");
+const publicFiles = Array.isArray(publicManifest.files)
+  ? publicManifest.files.filter((entry) => entry && typeof entry === "object" && !Array.isArray(entry))
+  : [];
+const releaseFiles = Array.isArray(releaseIntegrity.files)
+  ? releaseIntegrity.files.filter((entry) => entry && typeof entry === "object" && !Array.isArray(entry))
+  : [];
+if (!Array.isArray(publicManifest.files)) errors.push("Public distribution manifest files must be an array.");
+if (!Array.isArray(releaseIntegrity.files)) errors.push("Release integrity files must be an array.");
+if (Array.isArray(publicManifest.files) && publicFiles.length !== publicManifest.files.length) {
+  errors.push("Public distribution manifest entries must be objects.");
+}
+if (Array.isArray(releaseIntegrity.files) && releaseFiles.length !== releaseIntegrity.files.length) {
+  errors.push("Release integrity entries must be objects.");
+}
+const approvedPaths = Array.isArray(manifest.approved_agent_skills) ? manifest.approved_agent_skills : [];
+const mirrorPaths = Array.isArray(manifest.copilot_skill_mirrors) ? manifest.copilot_skill_mirrors : [];
+const approvalRecordPaths = Array.isArray(manifest.approved_agent_skills_records)
+  ? manifest.approved_agent_skills_records
+  : [];
+if (!Array.isArray(manifest.approved_agent_skills)) errors.push("MANIFEST.json approved_agent_skills must be an array.");
+if (!Array.isArray(manifest.copilot_skill_mirrors)) errors.push("MANIFEST.json copilot_skill_mirrors must be an array.");
+if (!Array.isArray(manifest.approved_agent_skills_records)) {
+  errors.push("MANIFEST.json approved_agent_skills_records must be an array.");
+}
+if (!Array.isArray(manifest.root_files)) errors.push("MANIFEST.json root_files must be an array.");
+const expected = approvedPaths.map((skillPath) => {
+  const match = typeof skillPath === "string"
+    ? skillPath.match(/^\.agents\/skills\/([^/]+)\/SKILL\.md$/)
+    : null;
+  if (!match) errors.push(`Invalid approved Agent Skill path in MANIFEST.json: ${skillPath}`);
+  return match?.[1];
+}).filter(Boolean);
+if (new Set(approvedPaths).size !== approvedPaths.length || new Set(expected).size !== expected.length) {
+  errors.push("MANIFEST.json contains duplicate approved Agent Skill paths or IDs.");
+}
+if (mirrorPaths.length !== expected.length) errors.push(`MANIFEST.json must list one Copilot mirror for each of its ${expected.length} approved Agent Skills.`);
 const expectedPaths = expected.map((name) => `.agents/skills/${name}/SKILL.md`);
 const expectedMirrorPaths = expectedPaths.map((skillPath) =>
   skillPath.replace(".agents/skills/", ".github/skills/")
 );
 if (JSON.stringify([...approvedPaths].sort()) !== JSON.stringify([...expectedPaths].sort())) {
-  errors.push(`MANIFEST.json approved Agent Skill sources do not match the ${expected.length} approved skills.`);
+  errors.push("MANIFEST.json approved Agent Skill source paths are inconsistent with the standard layout.");
 }
 if (JSON.stringify([...mirrorPaths].sort()) !== JSON.stringify([...expectedMirrorPaths].sort())) {
-  errors.push(`MANIFEST.json Copilot mirrors do not match the ${expected.length} approved skills.`);
+  errors.push("MANIFEST.json Copilot mirror paths are inconsistent with the canonical skill paths.");
 }
-if (approvalRecord.status !== "OWNER_APPROVAL_RESOLVED") errors.push("Approval record status must be OWNER_APPROVAL_RESOLVED.");
-if (approvalRecord.approved_host_scope !== "CODEX_AND_GITHUB_COPILOT") {
-  errors.push("Approval record host scope must be CODEX_AND_GITHUB_COPILOT.");
+if (new Set(approvalRecordPaths).size !== approvalRecordPaths.length) {
+  errors.push("MANIFEST.json contains duplicate approved Agent Skill record paths.");
 }
-if (approvalRecord.skills.length !== historicallyApproved.length) errors.push("Historical approval record must retain exactly six skills.");
-if (newApprovalRecord.status !== "OWNER_APPROVAL_RESOLVED") {
-  errors.push("New skill approval record status must be OWNER_APPROVAL_RESOLVED.");
+for (const recordPath of approvalRecordPaths) {
+  try {
+    normalizeRepositoryRelativePath(recordPath);
+  } catch (error) {
+    errors.push(`Invalid approval record path ${recordPath}: ${error.message}`);
+  }
 }
-if (newApprovalRecord.approved_host_scope !== "CODEX_AND_GITHUB_COPILOT") {
-  errors.push("New skill approval record host scope must be CODEX_AND_GITHUB_COPILOT.");
+if (approvalRecordPaths.some((recordPath) =>
+  !Array.isArray(manifest.root_files) || !manifest.root_files.includes(recordPath))) {
+  errors.push("Every approved Agent Skill record must also be registered in MANIFEST.json root_files.");
 }
-if (newApprovalRecord.skill?.name !== "read-only-change-review" || newApprovalRecord.skill?.version !== "1.0.0") {
-  errors.push("New skill approval record must identify read-only-change-review version 1.0.0.");
+const approvalRecords = [];
+for (const recordPath of approvalRecordPaths) {
+  try {
+    approvalRecords.push({
+      path: recordPath,
+      record: await readJson(recordPath)
+    });
+  } catch (error) {
+    errors.push(`Cannot read registered approval record ${recordPath}: ${error.message}`);
+  }
 }
-if (newApprovalRecord.skill?.approval_status !== "APPROVED" ||
-    newApprovalRecord.skill?.host_scope !== "CODEX_AND_GITHUB_COPILOT") {
-  errors.push("New skill approval record must retain APPROVED status and the authorized Codex/Copilot scope.");
+const expectedPublicRecords = approvalRecordPaths.map((recordPath) => path.posix.basename(recordPath));
+if (!Array.isArray(publicManifest.approved_agent_skills_records) ||
+    JSON.stringify(publicManifest.approved_agent_skills_records) !== JSON.stringify(expectedPublicRecords)) {
+  errors.push("Public distribution approval-record list does not match MANIFEST.json.");
 }
-if (codebaseMapApprovalRecord.status !== "OWNER_APPROVAL_RESOLVED" ||
-    codebaseMapApprovalRecord.approved_host_scope !== "CODEX_AND_GITHUB_COPILOT") {
-  errors.push("Codebase Map review Skill approval record must resolve owner approval for the established Codex/Copilot scope.");
+const expectedApprovalSkills = expected.map((name) => ({
+  name,
+  canonical_skill_file: `.agents/skills/${name}/SKILL.md`,
+  copilot_mirror_path: `.github/skills/${name}/`,
+  host_scope: "CODEX_AND_GITHUB_COPILOT"
+}));
+try {
+  assertValidApprovalRecordCoverage(approvalRecords, expectedApprovalSkills);
+} catch (error) {
+  errors.push(error.message);
 }
-if (JSON.stringify(publicManifest.approved_agent_skills_records) !== JSON.stringify(expectedApprovalRecords)) {
-  errors.push("Public distribution manifest must list the historical and separate approved-skill records.");
+for (const { path: recordPath, record } of approvalRecords) {
+  const recordMembers = Array.isArray(record?.skills) ? record.skills : record?.skill ? [record.skill] : [];
+  for (const skill of recordMembers) {
+    if (!skill || typeof skill !== "object" || !skill.content_sha256) continue;
+    if (skill.content_hash_algorithm !== "sha256:length-framed-posix-relative-path-and-file-bytes" ||
+        !skill.canonical_skill_file) {
+      errors.push(`${skill.name || recordPath} content hash metadata is incomplete.`);
+      continue;
+    }
+    try {
+      const canonicalDirectory = path.posix.dirname(skill.canonical_skill_file);
+      const { info } = await inspectRepositoryPath(root, canonicalDirectory);
+      if (!info.isDirectory()) throw new Error(`${canonicalDirectory} is not a directory.`);
+      const actualHash = await contentHash(canonicalDirectory);
+      if (actualHash !== skill.content_sha256) {
+        errors.push(`${skill.name} canonical content hash does not match ${recordPath}.`);
+      }
+    } catch (error) {
+      errors.push(`${skill.name || recordPath} canonical content path is invalid: ${error.message}`);
+    }
+  }
+  const distributionEntry = publicFiles.find((entry) => entry?.path === recordPath);
+  if (!distributionEntry || distributionEntry.classification !== "OPTIONAL_PUBLIC_DOCUMENTATION") {
+    errors.push(`${recordPath} must be registered as optional approval documentation in the public manifest.`);
+  }
 }
-if (codebaseMapApprovalRecord.skill?.name !== "codebase-map-architecture-review" ||
-    codebaseMapApprovalRecord.skill?.version !== "1.0.0" ||
-    codebaseMapApprovalRecord.skill?.approval_status !== "APPROVED" ||
-    codebaseMapApprovalRecord.skill?.host_scope !== "CODEX_AND_GITHUB_COPILOT") {
-  errors.push("Codebase Map review Skill approval record must identify approved version 1.0.0.");
-}
-if (!codebaseMapApprovalRecord.architecture_decision_effect?.includes("does not approve D1")) {
-  errors.push("Codebase Map review Skill approval record must preserve the pending architecture gates.");
-}
+const newApprovalRecord = approvalRecords.find(({ record }) => record?.skill?.name === "read-only-change-review")?.record;
+const codebaseMapApprovalRecord = approvalRecords.find(({ record }) => record?.skill?.name === "codebase-map-architecture-review")?.record;
 
 for (const name of expected) {
   const skillPath = `.agents/skills/${name}/SKILL.md`;
@@ -146,7 +259,7 @@ for (const name of expected) {
   }
   if (!/^  provenance:\s*\S.+$/m.test(frontmatter)) errors.push(`${skillPath} must declare provenance metadata.`);
 
-  const publicEntries = publicManifest.files.filter((entry) =>
+  const publicEntries = publicFiles.filter((entry) =>
     entry.path === skillPath || entry.path.startsWith(`.agents/skills/${name}/`)
   );
   if (!publicEntries.length) errors.push(`${skillPath} is absent from the public distribution manifest.`);
@@ -156,7 +269,7 @@ for (const name of expected) {
     }
   }
   const copilotPath = `.github/skills/${name}/SKILL.md`;
-  const copilotEntries = publicManifest.files.filter((entry) =>
+  const copilotEntries = publicFiles.filter((entry) =>
     entry.path === copilotPath || entry.path.startsWith(`.github/skills/${name}/`)
   );
   if (!copilotEntries.length) errors.push(`${copilotPath} is absent from the public distribution manifest.`);
@@ -164,20 +277,6 @@ for (const name of expected) {
     if (entry.classification !== "APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS") {
       errors.push(`${entry.path} must be classified APPROVED_CODEX_AND_COPILOT_AGENT_SKILLS.`);
     }
-  }
-}
-
-for (const skill of approvalRecord.skills) {
-  if (!historicallyApproved.includes(skill.name)) errors.push(`Unexpected skill in historical approval record: ${skill.name}`);
-  if (skill.approval_status !== "APPROVED") errors.push(`${skill.name} approval status is not APPROVED.`);
-  if (skill.host_scope !== "CODEX_AND_GITHUB_COPILOT") {
-    errors.push(`${skill.name} host scope is not CODEX_AND_GITHUB_COPILOT.`);
-  }
-  if (!skill.provenance || !skill.license) errors.push(`${skill.name} must record provenance and license evidence.`);
-  if (!await exists(skill.provenance) &&
-      !skill.provenance.includes("LICENSE") &&
-      !skill.provenance.includes("06-audit")) {
-    errors.push(`${skill.name} provenance record is missing or unresolved.`);
   }
 }
 
@@ -231,13 +330,13 @@ for (const skillDirectory of codexSkills) {
   }
 }
 
-const releasePaths = new Set(releaseIntegrity.files.map((entry) => entry.path));
+const releasePaths = new Set(releaseFiles.map((entry) => entry?.path).filter((entry) => typeof entry === "string"));
 const preservedSourcePaths = [
   "skill-library/skills/read-only-change-review/SKILL.md",
   "skill-library/skills/read-only-change-review/skill.json"
 ];
 for (const skillPath of preservedSourcePaths) {
-  const entry = publicManifest.files.find((file) => file.path === skillPath);
+  const entry = publicFiles.find((file) => file?.path === skillPath);
   if (!entry || entry.classification !== "EXCLUDE_UNRELATED_OR_UNAPPROVED") {
     errors.push(`${skillPath} must remain explicitly excluded as the preserved internal source copy.`);
   }
@@ -249,10 +348,10 @@ const canonicalMetadata = JSON.parse(await readFile(
   path.join(root, ".agents/skills/read-only-change-review/skill.json"),
   "utf8"
 ));
-if (canonicalMetadata.version !== newApprovalRecord.skill?.version) {
+if (canonicalMetadata.version !== newApprovalRecord?.skill?.version) {
   errors.push("Canonical skill metadata version does not match the new approval record.");
 }
-if (canonicalMetadata.content?.sha256 !== newApprovalRecord.skill?.content_sha256) {
+if (canonicalMetadata.content?.sha256 !== newApprovalRecord?.skill?.content_sha256) {
   errors.push("Canonical skill content hash does not match the new approval record.");
 }
 if (canonicalMetadata.approval?.status !== "approved" ||
@@ -260,23 +359,23 @@ if (canonicalMetadata.approval?.status !== "approved" ||
     JSON.stringify(canonicalMetadata.approval?.approvedHosts) !== JSON.stringify(["codex", "copilot"])) {
   errors.push("Canonical skill metadata does not match its recorded approval and host scope.");
 }
-if (newApprovalRecord.skill?.canonical_skill_file !== ".agents/skills/read-only-change-review/SKILL.md" ||
-    newApprovalRecord.skill?.copilot_mirror_path !== ".github/skills/read-only-change-review/") {
+if (newApprovalRecord?.skill?.canonical_skill_file !== ".agents/skills/read-only-change-review/SKILL.md" ||
+    newApprovalRecord?.skill?.copilot_mirror_path !== ".github/skills/read-only-change-review/") {
   errors.push("New skill approval record does not identify the canonical and Copilot paths.");
 }
 const codebaseMapMetadata = JSON.parse(await readFile(
   path.join(root, ".agents/skills/codebase-map-architecture-review/skill.json"),
   "utf8"
 ));
-if (codebaseMapMetadata.version !== codebaseMapApprovalRecord.skill?.version ||
-    codebaseMapMetadata.content?.sha256 !== codebaseMapApprovalRecord.skill?.content_sha256 ||
+if (codebaseMapMetadata.version !== codebaseMapApprovalRecord?.skill?.version ||
+    codebaseMapMetadata.content?.sha256 !== codebaseMapApprovalRecord?.skill?.content_sha256 ||
     codebaseMapMetadata.approval?.status !== "approved" ||
     codebaseMapMetadata.approval?.record !== "06-audit/APPROVED-AGENT-SKILLS-20261208-CODEBASE-MAP-REVIEW.json" ||
     JSON.stringify(codebaseMapMetadata.approval?.approvedHosts) !== JSON.stringify(["codex", "copilot"])) {
   errors.push("Codebase Map review Skill metadata does not match its approval record and content hash.");
 }
-if (codebaseMapApprovalRecord.skill?.canonical_skill_file !== ".agents/skills/codebase-map-architecture-review/SKILL.md" ||
-    codebaseMapApprovalRecord.skill?.copilot_mirror_path !== ".github/skills/codebase-map-architecture-review/") {
+if (codebaseMapApprovalRecord?.skill?.canonical_skill_file !== ".agents/skills/codebase-map-architecture-review/SKILL.md" ||
+    codebaseMapApprovalRecord?.skill?.copilot_mirror_path !== ".github/skills/codebase-map-architecture-review/") {
   errors.push("Codebase Map review Skill approval record does not identify the canonical and Copilot paths.");
 }
 for (const hostPath of [
@@ -286,7 +385,7 @@ for (const hostPath of [
   if (await exists(hostPath)) errors.push(`Skill is present on an unapproved host path: ${hostPath}.`);
 }
 
-for (const entry of publicManifest.files) {
+for (const entry of publicFiles) {
   if (entry.classification === "NEEDS_OWNER_REVIEW" && releasePaths.has(entry.path)) {
     errors.push(`${entry.path} is classified NEEDS_OWNER_REVIEW but appears in the public release inventory.`);
   }

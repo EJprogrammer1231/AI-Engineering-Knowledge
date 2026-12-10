@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { cp, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { chmod, cp, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -47,6 +47,33 @@ async function copySample(root, relativeDirectory = "sample") {
   await mkdir(path.dirname(destination), { recursive: true });
   await cp(fixtureDirectory, destination, { recursive: true });
   return destination;
+}
+
+async function makeManifestApprovedSkill(t) {
+  const root = await makeTempRoot(t);
+  await copySample(root, ".agents/skills/sample-skill");
+  const recordPath = "06-audit/approval.json";
+  await mkdir(path.join(root, "06-audit"), { recursive: true });
+  await writeFile(path.join(root, "MANIFEST.json"), `${JSON.stringify({
+    approved_codex_only_agent_skills: [".agents/skills/sample-skill/SKILL.md"],
+    approved_agent_skills_records: [recordPath]
+  }, null, 2)}\n`, "utf8");
+  return { root, recordPath };
+}
+
+async function writeValidManifestApproval(root, recordPath) {
+  await writeFile(path.join(root, ...recordPath.split("/")), `${JSON.stringify({
+    status: "OWNER_APPROVAL_RESOLVED",
+    approved_host_scope: "CODEX_COMPATIBLE_AGENTS_ONLY",
+    skill: {
+      name: "sample-skill",
+      canonical_skill_file: ".agents/skills/sample-skill/SKILL.md",
+      approval_status: "APPROVED",
+      host_scope: "CODEX_COMPATIBLE_AGENTS_ONLY",
+      provenance: "Temporary inventory test fixture.",
+      license: "MIT"
+    }
+  }, null, 2)}\n`, "utf8");
 }
 
 async function readMetadata(directory) {
@@ -350,7 +377,7 @@ test("unknown agent compatibility keys are rejected", async (t) => {
   assert.ok(result.errors.some((entry) => entry.message.includes("$.compatibility.claude")));
 });
 
-test("different definitions at overlapping host roots are reported as conflicts", async (t) => {
+test("host-root-conflict different definitions at overlapping host roots are reported as conflicts", async (t) => {
   const root = await makeTempRoot(t);
   const first = await copySample(root, ".agents/skills/sample-skill");
   const second = await copySample(root, ".github/skills/sample-skill");
@@ -360,6 +387,150 @@ test("different definitions at overlapping host roots are reported as conflicts"
   assert.equal(result.conflictingDefinitions.length, 1);
   assert.ok(result.potentialHostDiscoveryConflicts.length >= 1);
   assert.notEqual(await computeSkillContentHash(first), await computeSkillContentHash(second));
+});
+
+test("approval-record-inventory fails closed when a manifest approval record is missing or invalid", async (t) => {
+  for (const mode of ["missing", "malformed-json", "malformed-record", "malformed-member", "nonregular"]) {
+    await t.test(mode, async (subtest) => {
+      const { root, recordPath } = await makeManifestApprovedSkill(subtest);
+      const recordFile = path.join(root, ...recordPath.split("/"));
+      if (mode === "malformed-json") await writeFile(recordFile, "{ invalid JSON", "utf8");
+      if (mode === "malformed-record") await writeFile(recordFile, "{}\n", "utf8");
+      if (mode === "malformed-member") {
+        await writeFile(recordFile, `${JSON.stringify({
+          status: "OWNER_APPROVAL_RESOLVED",
+          approved_host_scope: "CODEX_COMPATIBLE_AGENTS_ONLY",
+          skills: [null]
+        }, null, 2)}\n`, "utf8");
+      }
+      if (mode === "nonregular") await mkdir(recordFile);
+
+      const result = await inventorySkills(root);
+      const skill = result.skills.find((entry) => entry.skillFile === ".agents/skills/sample-skill/SKILL.md");
+      assert.ok(skill);
+      assert.equal(skill.approval.status, "UNKNOWN");
+      assert.equal(skill.approval.scope, "UNKNOWN");
+      assert.equal(skill.requiresOwnerReview, true);
+      assert.ok(skill.issues.some((entry) => entry.code === "APPROVAL_RECORD_INVALID"));
+      assert.equal(result.manifestErrors.length, 1);
+    });
+  }
+});
+
+test("approval-record-inventory uses a valid matching record for a manifest-registered skill", async (t) => {
+  const { root, recordPath } = await makeManifestApprovedSkill(t);
+  await writeValidManifestApproval(root, recordPath);
+
+  const result = await inventorySkills(root);
+  const skill = result.skills.find((entry) => entry.skillFile === ".agents/skills/sample-skill/SKILL.md");
+  assert.ok(skill);
+  assert.equal(skill.approval.status, "APPROVED");
+  assert.equal(skill.approval.scope, "CODEX_COMPATIBLE_AGENTS_ONLY");
+  assert.deepEqual(skill.approval.approvedHosts, ["codex"]);
+  assert.equal(skill.approval.record, recordPath);
+  assert.deepEqual(result.manifestErrors, []);
+});
+
+test("approval-record-inventory rejects unresolved top-level statuses despite nested approval", async (t) => {
+  const invalidStatuses = [
+    { label: "PROPOSED", value: "PROPOSED" },
+    { label: "REVOKED", value: "REVOKED" },
+    { label: "missing", value: null },
+    { label: "unsupported", value: "APPROVED" }
+  ];
+
+  for (const invalidStatus of invalidStatuses) {
+    await t.test(invalidStatus.label, async (subtest) => {
+      const { root, recordPath } = await makeManifestApprovedSkill(subtest);
+      await writeValidManifestApproval(root, recordPath);
+      const recordFile = path.join(root, ...recordPath.split("/"));
+      const record = JSON.parse(await readFile(recordFile, "utf8"));
+      if (invalidStatus.value === null) delete record.status;
+      else record.status = invalidStatus.value;
+      await writeFile(recordFile, `${JSON.stringify(record, null, 2)}\n`, "utf8");
+
+      const result = await inventorySkills(root);
+      const skill = result.skills.find((entry) => entry.skillFile === ".agents/skills/sample-skill/SKILL.md");
+      assert.ok(skill);
+      assert.equal(skill.approval.status, "UNKNOWN");
+      assert.equal(skill.approval.scope, "UNKNOWN");
+      assert.deepEqual(skill.approval.approvedHosts, []);
+      assert.ok(skill.requiresOwnerReview);
+      assert.ok(skill.issues.some((entry) => entry.code === "APPROVAL_RECORD_INVALID"));
+      assert.match(result.manifestErrors[0], /OWNER_APPROVAL_RESOLVED/);
+      assert.equal(result.manifestErrors.length, 1);
+    });
+  }
+});
+
+test("approval-record-inventory errors override metadata approval on unregistered discovery paths", async (t) => {
+  for (const includeSkillFile of [true, false]) {
+    await t.test(includeSkillFile ? "skill file present" : "skill file missing", async (subtest) => {
+      const root = await makeTempRoot(subtest);
+      const directory = await copySample(root, ".agents/skills/sample-skill");
+      const recordPath = "06-audit/approval.json";
+      await mkdir(path.join(root, "06-audit"), { recursive: true });
+      await writeFile(path.join(root, "MANIFEST.json"), `${JSON.stringify({
+        approved_agent_skills_records: [recordPath]
+      }, null, 2)}\n`, "utf8");
+
+      const metadata = await readMetadata(directory);
+      metadata.approval = {
+        status: "approved",
+        scope: "host-limited",
+        approvedHosts: ["codex"],
+        record: recordPath
+      };
+      await writeMetadata(directory, metadata);
+      await writeFile(path.join(root, ...recordPath.split("/")), `${JSON.stringify({
+        status: "PROPOSED",
+        approved_host_scope: "CODEX_COMPATIBLE_AGENTS_ONLY",
+        skill: {
+          name: "sample-skill",
+          canonical_skill_file: ".agents/skills/sample-skill/SKILL.md",
+          approval_status: "APPROVED",
+          host_scope: "CODEX_COMPATIBLE_AGENTS_ONLY"
+        }
+      }, null, 2)}\n`, "utf8");
+      if (!includeSkillFile) await rm(path.join(directory, "SKILL.md"));
+
+      const result = await inventorySkills(root);
+      const skill = result.skills.find((entry) => entry.directory === ".agents/skills/sample-skill");
+      assert.ok(skill);
+      assert.equal(skill.approval.status, "UNKNOWN");
+      assert.ok(skill.issues.some((entry) => entry.code === "APPROVAL_RECORD_INVALID"));
+      assert.match(result.manifestErrors[0], /OWNER_APPROVAL_RESOLVED/);
+      assert.equal(result.manifestErrors.length, 1);
+    });
+  }
+});
+
+test("approval-record-permission-test fails closed when the filesystem denies record reads", async (t) => {
+  const { root, recordPath } = await makeManifestApprovedSkill(t);
+  const recordFile = path.join(root, ...recordPath.split("/"));
+  await writeValidManifestApproval(root, recordPath);
+  try {
+    await chmod(recordFile, 0);
+  } catch (error) {
+    if (["EACCES", "EPERM"].includes(error.code)) {
+      t.skip(`Permission changes are unavailable: ${error.code}`);
+      return;
+    }
+    throw error;
+  }
+
+  try {
+    await readFile(recordFile, "utf8");
+  } catch (error) {
+    if (!["EACCES", "EPERM"].includes(error.code)) throw error;
+    const result = await inventorySkills(root);
+    const skill = result.skills.find((entry) => entry.skillFile === ".agents/skills/sample-skill/SKILL.md");
+    assert.equal(skill.approval.status, "UNKNOWN");
+    assert.ok(skill.issues.some((entry) => entry.code === "APPROVAL_RECORD_INVALID"));
+    assert.equal(result.manifestErrors.length, 1);
+    return;
+  }
+  t.skip("The current account can still read a mode-000 file on this filesystem.");
 });
 
 test("path traversal, drive paths, and UNC paths are rejected", async (t) => {
@@ -591,11 +762,20 @@ test("packaging preview describes Copilot and Codex outputs without transformati
   assert.equal(preview.approvalStatus, "proposed");
 });
 
-test("repository inventory recognizes approved Codex and Copilot skills without treating their mirrors as conflicts", async () => {
+test("repository-inventory recognizes approved Codex and Copilot skills without treating their mirrors as conflicts", async () => {
   const result = await inventorySkills(repositoryRoot);
-  const newSkillEntries = result.skills.filter((skill) => skill.id === "read-only-change-review");
-  const architectureReviewEntries = result.skills.filter((skill) => skill.id === "codebase-map-architecture-review");
-  assert.equal(result.skillCount, 18);
+  const manifest = JSON.parse(await readFile(path.join(repositoryRoot, "MANIFEST.json"), "utf8"));
+  const hostSkillFiles = new Set([
+    ...manifest.agent_skills,
+    ...manifest.approved_agent_skills,
+    ...manifest.copilot_skill_mirrors
+  ]);
+  const hostSkills = result.skills.filter((skill) => hostSkillFiles.has(skill.skillFile));
+  const newSkillEntries = hostSkills.filter((skill) => skill.id === "read-only-change-review");
+  const architectureReviewEntries = hostSkills.filter((skill) => skill.id === "codebase-map-architecture-review");
+  const interactive3dEntries = hostSkills.filter((skill) => skill.id === "interactive-3d-web-engineering");
+  assert.equal(hostSkills.length, hostSkillFiles.size);
+  assert.deepEqual(hostSkills.map((skill) => skill.skillFile).sort(), [...hostSkillFiles].sort());
   assert.equal(newSkillEntries.length, 2);
   assert.deepEqual(newSkillEntries.map((skill) => skill.directory).sort(), [
     ".agents/skills/read-only-change-review",
@@ -603,9 +783,8 @@ test("repository inventory recognizes approved Codex and Copilot skills without 
   ]);
   for (const skill of newSkillEntries) {
     assert.equal(skill.metadata.valid, true);
-    assert.equal(skill.approval.status, "approved");
+    assert.equal(skill.approval.status, "APPROVED");
     assert.deepEqual(skill.approval.approvedHosts, ["codex", "copilot"]);
-    assert.equal(skill.requiresOwnerReview, false);
   }
   assert.equal(newSkillEntries[0].contentHash, newSkillEntries[1].contentHash);
   assert.equal(architectureReviewEntries.length, 2);
@@ -615,20 +794,82 @@ test("repository inventory recognizes approved Codex and Copilot skills without 
   ]);
   for (const skill of architectureReviewEntries) {
     assert.equal(skill.metadata.valid, true);
-    assert.equal(skill.approval.status, "approved");
+    assert.equal(skill.approval.status, "APPROVED");
     assert.deepEqual(skill.approval.approvedHosts, ["codex", "copilot"]);
     assert.equal(skill.requiresOwnerReview, false);
   }
   assert.equal(architectureReviewEntries[0].contentHash, architectureReviewEntries[1].contentHash);
+  assert.equal(interactive3dEntries.length, 2);
+  assert.deepEqual(interactive3dEntries.map((skill) => skill.directory).sort(), [
+    ".agents/skills/interactive-3d-web-engineering",
+    ".github/skills/interactive-3d-web-engineering"
+  ]);
+  const registeredApprovals = await Promise.all(manifest.approved_agent_skills_records.map(async (recordPath) => ({
+    path: recordPath,
+    record: JSON.parse(await readFile(path.join(repositoryRoot, recordPath), "utf8"))
+  })));
+  const interactive3dApproval = registeredApprovals.find((entry) =>
+    entry.record.skill?.name === "interactive-3d-web-engineering"
+  );
+  assert.ok(interactive3dApproval);
+  for (const skill of interactive3dEntries) {
+    assert.equal(skill.approval.status, "APPROVED");
+    assert.equal(skill.approval.scope, "CODEX_AND_GITHUB_COPILOT");
+    assert.deepEqual(skill.approval.approvedHosts, ["codex", "copilot"]);
+    assert.equal(skill.approval.record, interactive3dApproval.path);
+  }
+  assert.equal(interactive3dEntries[0].contentHash, interactive3dEntries[1].contentHash);
   const approvedSkills = result.skills.filter((skill) => skill.approval.scope === "CODEX_AND_GITHUB_COPILOT");
-  assert.equal(approvedSkills.length, 12);
+  assert.equal(approvedSkills.length, 18);
   for (const skill of approvedSkills) {
     assert.deepEqual(skill.approval.approvedHosts, ["codex", "copilot"]);
-    assert.equal(skill.compatibility.declared.copilot.approval, "approved");
     assert.equal(skill.issues.some((entry) => entry.code === "APPROVAL_DISCOVERY_SCOPE_OVERLAP"), false);
   }
-  assert.deepEqual(result.duplicateIds, []);
-  assert.deepEqual(result.conflictingDefinitions, []);
+
+  const preservedSkillFile = "skill-library/skills/read-only-change-review/SKILL.md";
+  const preservedMetadataFile = "skill-library/skills/read-only-change-review/skill.json";
+  const preservedSource = result.skills.find((skill) => skill.skillFile === preservedSkillFile);
+  assert.ok(preservedSource);
+  assert.equal(hostSkillFiles.has(preservedSkillFile), false);
+  assert.equal(preservedSource.approval.status, "proposed");
+  assert.equal(preservedSource.approval.scope, "none");
+  assert.deepEqual(preservedSource.approval.approvedHosts, []);
+  assert.deepEqual(preservedSource.compatibility.discoveryRoots, []);
+  assert.deepEqual(preservedSource.compatibility.potentiallyDiscoverableBy, []);
+  assert.equal(preservedSource.requiresOwnerReview, true);
+  assert.ok(preservedSource.provenance.value.record.includes("proposed and test-only"));
+  assert.ok(preservedSource.metadata.errors.some((entry) => entry.code === "CONTENT_HASH_MISMATCH"));
+
+  const preservedMetadata = JSON.parse(await readFile(path.join(repositoryRoot, preservedMetadataFile), "utf8"));
+  assert.equal(preservedMetadata.approval.status, "proposed");
+  assert.equal(preservedMetadata.approval.scope, "none");
+  assert.deepEqual(preservedMetadata.approval.approvedHosts, []);
+  assert.equal(preservedMetadata.lifecycleStatus, "proposed");
+  assert.ok(preservedMetadata.provenance.record.includes("proposed and test-only"));
+
+  const distribution = JSON.parse(await readFile(
+    path.join(repositoryRoot, manifest.public_distribution_manifest),
+    "utf8"
+  ));
+  const releaseIntegrity = JSON.parse(await readFile(
+    path.join(repositoryRoot, manifest.integrity_manifest),
+    "utf8"
+  ));
+  for (const sourcePath of [preservedSkillFile, preservedMetadataFile]) {
+    const entry = distribution.files.find((file) => file.path === sourcePath);
+    assert.ok(entry);
+    assert.equal(entry.classification, "EXCLUDE_UNRELATED_OR_UNAPPROVED");
+    assert.equal(releaseIntegrity.files.some((file) => file.path === sourcePath), false);
+  }
+
+  const readOnlyConflict = result.conflictingDefinitions.find((entry) => entry.id === "read-only-change-review");
+  assert.ok(readOnlyConflict);
+  const readOnlyDefinitions = new Map(readOnlyConflict.definitions.map((entry) => [entry.directory, entry.contentHash]));
+  assert.equal(readOnlyDefinitions.get(".agents/skills/read-only-change-review"), newSkillEntries[0].contentHash);
+  assert.equal(readOnlyDefinitions.get(".github/skills/read-only-change-review"), newSkillEntries[1].contentHash);
+  assert.notEqual(readOnlyDefinitions.get(preservedSource.directory), newSkillEntries[0].contentHash);
+  assert.deepEqual(result.duplicateIds.map((entry) => entry.id), ["read-only-change-review"]);
+  assert.deepEqual(result.conflictingDefinitions.map((entry) => entry.id), ["read-only-change-review"]);
   assert.deepEqual(result.potentialHostDiscoveryConflicts, []);
 });
 

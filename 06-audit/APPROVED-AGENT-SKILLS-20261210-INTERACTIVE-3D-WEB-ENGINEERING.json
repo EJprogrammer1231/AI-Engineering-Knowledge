@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "status": "OWNER_APPROVAL_RESOLVED",
+  "approved_date": "2026-12-10",
+  "owner_decision": "The owner explicitly authorized local promotion of interactive-3d-web-engineering from the accepted candidate collection into approved Agent Skills for OpenAI Codex and GitHub Copilot. This approval is limited to the local workspace changes described in that request.",
+  "authorization_source": "Owner authorization in the 2026-12-10 implementation request. This record documents that request and is not a cryptographic identity assertion.",
+  "distribution_effect": "Local package registration does not authorize publication, external distribution, a release, or deployment.",
+  "approved_host_scope": "CODEX_AND_GITHUB_COPILOT",
+  "host_scope_rationale": "The owner authorized the repository's established multi-host layout: a canonical .agents/skills entry and a byte-identical .github/skills mirror.",
+  "skill": {
+    "name": "interactive-3d-web-engineering",
+    "version": "1.0.0",
+    "canonical_path": ".agents/skills/interactive-3d-web-engineering/",
+    "copilot_mirror_path": ".github/skills/interactive-3d-web-engineering/",
+    "canonical_skill_file": ".agents/skills/interactive-3d-web-engineering/SKILL.md",
+    "candidate_skill_file": "06-experience/candidates/interactive-3d-web-engineering/interactive-3d-web-engineering.md",
+    "source_material": "Accepted candidate at 06-experience/candidates/interactive-3d-web-engineering/. The original candidate files remain preserved there.",
+    "source_reference": "06-experience/candidates/interactive-3d-web-engineering/SOURCES.md",
+    "evaluation_reference": "06-experience/candidates/interactive-3d-web-engineering/EVALUATION.md",
+    "content_hash_algorithm": "sha256:length-framed-posix-relative-path-and-file-bytes",
+    "content_sha256": "83772b40a8f70d59ef8906f54f42f7f3b60372edde14b1ecd4830ff66ff54a7e",
+    "provenance": "First-party generalized engineering guidance informed by the referenced technical sources. No upstream prose, source code, models, textures, or other assets were copied. Third-party license terms remain those stated in the source notes.",
+    "license": "MIT for repository-authored package content under the root LICENSE; third-party materials remain subject to their own licenses and are referenced, not copied.",
+    "approval_status": "APPROVED",
+    "host_scope": "CODEX_AND_GITHUB_COPILOT",
+    "risk_classification": "low",
+    "dependencies": [],
+    "compatibility": {
+      "codex": "Not runtime-tested; live discovery, invocation, and comparative effectiveness have not been evaluated.",
+      "github_copilot": "Not runtime-tested; live discovery and invocation have not been evaluated."
+    },
+    "security_review": {
+      "result": "Guidance-only skill with no scripts, dependencies, or external operations. No unsafe command execution or implicit approval behavior was identified.",
+      "controls": [
+        "Inspect the existing project and compatibility guidance before changing packages.",
+        "Measure performance before tuning and report checks and limitations accurately.",
+        "Keep semantic content and essential actions available outside WebGL."
+      ]
+    },
+    "rollback": "Remove the two registered package directories and this approval record, then revert the corresponding MANIFEST.json, skill-index.md, candidate README, distribution manifest, release-integrity inventory, and validator/generator changes. Preserve the original candidate directory and unrelated working-tree changes.",
+    "release_boundary": "This approval authorizes local promotion only. Publication, external distribution, release, and deployment require separate authorization."
+  }
+}

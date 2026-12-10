@@ -152,3 +152,11 @@ M14 reports are:
 - [M14-ROLLBACK-VALIDATION.md](../M14-ROLLBACK-VALIDATION.md)
 - [M14-SECURITY-AND-PROVENANCE-REPORT.md](../M14-SECURITY-AND-PROVENANCE-REPORT.md)
 - [M14-IMPLEMENTATION-GAPS.md](../M14-IMPLEMENTATION-GAPS.md)
+
+## Release validation evidence lifecycle
+
+The release integrity manifest contains the distribution inventory and hashes only. It does not contain validation results or a success-shaped candidate status. Run the fixed validation allowlist with `node scripts/run-release-validation.mjs --phase pre-commit --output <absolute-path>` before a commit for diagnostic evidence; this artifact is not publication evidence.
+
+After an independently authorized release commit, run `node scripts/run-release-validation.mjs --phase post-commit --output <absolute-path>` from a clean working tree. The JSON artifact is written outside the repository and binds the commit, working-tree and dependency fingerprints, release payload fingerprint, toolchain, fixed command allowlist, actual exit codes, and captured stdout/stderr bytes with recomputed hashes. Verify it with `node scripts/run-release-validation.mjs --verify <absolute-path>` or `node scripts/generate-release-integrity.mjs --check --evidence-artifact <absolute-path>`. Verification checks artifact structure and binding, then reruns the fixed validation commands and requires matching statuses and test totals. The integrity generator's ordinary `--check` validates only the payload inventory and does not declare release readiness.
+
+External JSON evidence is unsigned and does not independently authenticate historical output provenance. The verifier checks its binding and structure, then reruns the fixed validation allowlist; only that fresh process execution is the local validation gate. Remote CI provenance, owner release authorization, and publication remain separate. Pre-commit results cannot satisfy post-commit verification, and no command commits or publishes.
